@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.rec-frame-colour",
+  "name": "Recording Frame Colour",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Change Sony's Emphasized Recording Frame border colour inside appFw.so view_rec_frame::draw.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "example.rec-frame-colour alext/1 reference option schema",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Replaced placeholder example addresses with verified view_rec_frame::draw MOVZ W1 colour instructions across 5 real camera firmwares."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "options": [
+    {
+      "id": "colour",
+      "label": "Frame Colour",
+      "help": "Choose the Emphasized Recording Frame border colour (disable the extension for stock Sony crimson red #BA1100).",
+      "type": "choice",
+      "default": "amber",
+      "choices": [
+        {
+          "id": "amber",
+          "label": "Amber",
+          "help": "High-visibility amber border (#FF9900)."
+        },
+        {
+          "id": "green",
+          "label": "Tally Green",
+          "help": "Emerald tally-style green border (#00D040)."
+        },
+        {
+          "id": "cyan",
+          "label": "Cyan",
+          "help": "Cool cyan border (#00C8FF)."
+        },
+        {
+          "id": "magenta",
+          "label": "Magenta",
+          "help": "Bright magenta border (#E820A0)."
+        },
+        {
+          "id": "white",
+          "label": "White",
+          "help": "Neutral off-white border (#F0F0F0)."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "test"
+    }
+  ]
+}
