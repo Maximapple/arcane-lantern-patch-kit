@@ -19,8 +19,9 @@ For each target firmware's `libmpr.so` (first executable segment, file offset eq
 3. Guarded the `libmpr.so` ELF header (`0x0..0x10`) and all non-overlapping byte slices
    of the compare helper and `GetMediaTransferRateInh` around Site 1 and Site 2.
 4. Verified stock vs `scope=high-speed` vs `scope=all` behavior under Unicorn AArch64 emulation
-   on all 6 targets (`ILME-FX2@1.01`, `ILCE-7CM2@2.01`, `ZV-E1@2.02`, `ILCE-7RM5@4.00`,
-   `ILCE-6700@2.00`, `ILME-FX30@6.01`).
+   across all 10 targets (`ILME-FX2@1.01`, `ILCE-7CM2@2.01`, `ILCE-7M4@6.02`, `ILCE-7SM3@5.01`,
+   `ZV-E1@2.02`, `ILCE-7RM5@4.00`, `ILCE-6700@2.00`, `ILME-FX3@7.02`, `ILME-FX30@6.01`,
+   `ZV-E10M2@1.02`).
 
 ## Options
 

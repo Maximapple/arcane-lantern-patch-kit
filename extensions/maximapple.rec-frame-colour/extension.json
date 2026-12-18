@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Replaced placeholder example addresses with verified view_rec_frame::draw MOVZ W1 colour instructions across 5 real camera firmwares."
+      "changes": "Replaced placeholder example addresses with verified view_rec_frame::draw MOVZ W1 colour instructions across 8 real camera firmwares."
     }
   ],
   "class": "code",

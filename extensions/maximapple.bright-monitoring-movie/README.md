@@ -27,6 +27,8 @@ above `code_hi` from `platform.json`):
    - `ILCE-7CM2@2.01`: `col=9/19`, `didx=1299`, slot `0x3e4eef8`, column `0x3e4ef7a`
    - `ILCE-7RM5@4.00`: `col=16/20`, `didx=1335`, slot `0x3ea1908`, column `0x3ea19ec`
    - `ILCE-6700@2.00`: `col=3/10`, `didx=1119`, slot `0x3770b3c`, column `0x3770b6a`
+   - `ILCE-7M4@6.02`: write sites `0x3f35a0c`, `0x3f35a0d`, `0x3f35a11` (`targets/ILCE-7M4_6.02.json`)
+   - `ILCE-7SM3@5.01`: write sites `0x3eb191e`, `0x3eb191f`, `0x3eb1923` (`targets/ILCE-7SM3_5.01.json`)
 2. Guarded the `appFw.so` ELF header (`0x0..0x10`) and every remaining byte of the
    `Bright Monitoring` custom-key slot around offsets `+6`, `+7`, and `+11`.
 3. Flips offsets `+6`, `+7` (when `keys=all-movie`), and `+11` from `00` to `01`,

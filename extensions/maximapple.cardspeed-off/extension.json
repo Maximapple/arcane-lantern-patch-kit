@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Packaged as an alext/1 extension with scope selection across six camera firmwares."
+      "changes": "Packaged as an alext/1 extension with scope selection across ten camera firmwares."
     }
   ],
   "class": "code",
