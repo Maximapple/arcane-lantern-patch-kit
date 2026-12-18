@@ -74,6 +74,18 @@
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "test"
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated"
     }
   ]
 }
