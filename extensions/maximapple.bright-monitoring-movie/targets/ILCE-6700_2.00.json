@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "bright_mon_movie",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3770b3c",
+          "bytes": "5f040000010100000001000000000000000001010000000100000000000000000101000000010000000000000000010100000001"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3770b72",
+          "bytes": "000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3770b76",
+          "bytes": "0000010100000001000000000000000001010000000100000000000000000101000000010000000000000000010100000001000000000000000001010000000100000000000000000101000000010000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3770b70",
+          "old": "00",
+          "new": "01"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "keys",
+            "is": "all-movie"
+          },
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3770b71",
+          "old": "00",
+          "new": "01"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3770b75",
+          "old": "00",
+          "new": "01"
+        }
+      ]
+    }
+  ]
+}
