@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.cardspeed-off",
+  "name": "Disable Card Speed Check",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Bypass Sony SD/CFexpress transfer-rate inhibit checks for high-bitrate video modes.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "RateCheck::GetMediaTransferRateInh two-site NOP research",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged as an alext/1 extension with scope selection across six camera firmwares."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "options": [
+    {
+      "id": "scope",
+      "label": "Bypass Scope",
+      "help": "Choose whether to bypass all speed-class checks (Class 10 through V90/VPG) or only high-speed V60/V90/VPG checks.",
+      "type": "choice",
+      "default": "all",
+      "choices": [
+        {
+          "id": "all",
+          "label": "All speed-class checks",
+          "help": "Bypass both Site 1 (0x800/0x1000) and Site 2 (0x2000/0x4000/0x8000)."
+        },
+        {
+          "id": "high-speed",
+          "label": "High-speed only (V60/V90/VPG)",
+          "help": "Bypass Site 2 only while keeping Class 10 / V30 baseline checks."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "test"
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "test"
+    }
+  ]
+}
