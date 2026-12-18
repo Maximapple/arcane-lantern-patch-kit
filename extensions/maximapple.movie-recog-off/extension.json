@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.movie-recog-off",
+  "name": "AF Recognition Off in Movie Keys",
+  "version": "1.0.0",
+  "category": "menu",
+  "summary": "Allow assigning Tracking + Subject Recog. Off and Subject Recognition Off (Toggle) to Movie custom keys.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "appFw.so custom-key 14-byte per-column capability table layout",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Enabled Movie custom-key slots (+6, +7, +11) for Tracking + Recognition Off and Subject Recognition Off toggle items."
+    }
+  ],
+  "class": "data",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "options": [
+    {
+      "id": "items",
+      "label": "Custom Key Items",
+      "help": "Choose which AF/Subject Recognition Off toggle items to unlock for Movie custom keys.",
+      "type": "choice",
+      "default": "both",
+      "choices": [
+        {
+          "id": "both",
+          "label": "Both items",
+          "help": "Unlock both Tracking + Subject Recog. Off and Subject Recognition Off (Toggle)."
+        },
+        {
+          "id": "tracking-plus-recog",
+          "label": "Tracking + Subject Recog. Off only",
+          "help": "Unlock EVENT_FUNC_CUSTOM_TRACKING_FACE_OFF_TOGGLE_ON only."
+        },
+        {
+          "id": "recog-only",
+          "label": "Subject Recognition Off only",
+          "help": "Unlock EVENT_FUNC_CUSTOM_FACE_EYE_PRIO_OFF_TOGGLE_ON only."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "test"
+    }
+  ]
+}
