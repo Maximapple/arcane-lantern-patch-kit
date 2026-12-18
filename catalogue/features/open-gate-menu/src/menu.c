@@ -981,10 +981,25 @@ __attribute__((noinline)) static u32 install(void)
 #endif
 
 /* Movie Settings' visibility function (+0x20), called by Sony each time it builds the main menu: the first call installs the item. */
+#define CACHE_AT 0x3e0
+#define CACHE_TTL_MS 1000u
+#define NR_CLOCK_GETTIME 113
+#define CLK_MONOTONIC 1
+static volatile u32 *cache_words(void) { return (volatile u32 *)(H.data + CACHE_AT); }
+static void cache_clear(void) { cache_words()[0] = 0; }
+static long mono_ms(void)
+{
+    long ts[2] = { 0, 0 };
+    if (sc2(NR_CLOCK_GETTIME, CLK_MONOTONIC, (long)ts) != 0) return -1;
+    if (ts[0] < 0 || ts[1] < 0 || ts[1] >= 1000000000L || (u64)ts[0] > 0x7fffffffffffffffUL / 1000UL - 1UL) return -1;
+    return (long)((u64)ts[0] * 1000UL + (u64)ts[1] / 1000000UL);
+}
+
 u32 og_page_vis(void)
 {
     volatile struct data *d = DATA();
     d->vis++;
+    cache_clear();
     if (!d->label) {
         d->label = 9;
         d->label = install();
@@ -1057,15 +1072,56 @@ u32 og_avail(void) { return 0; }                 /* +0xa8: never greyed (see BLO
 /* +0x70: the leaf's own predicate (Sony's tests file format and frame rate): always listed */
 u32 og_cond(void) { return 1; }
 
-/* +0x78: the value staged while browsing, else the state level 5 holds (the sensor side decides what is recorded). */
+/* Cache for og_get(): avoids reopening /dev/mem, allocating a DMA buffer and running synchronous sen_dma_transfer reads on every
+ * menu redraw while scrolling Movie Settings. Data page +0x3e0..0x3ef (immediately before wake at +0x3f0):
+ *   [0] valid (1 when holding a clean settled state), [1] state (0..NST-1), [2..3] CLOCK_MONOTONIC ms stamp (u64, lo/hi).
+ * Only clean settled states (r == E_OK, all three levels equal and < NST) are cached; errors, half states and mixed/unknown states
+ * never are. Expires after CACHE_TTL_MS of awake time, cleared on og_page_vis() and at commit_core() entry (updated on r == E_OK),
+ * left cleared after wake_repair, and skipped when clock_gettime(CLOCK_MONOTONIC) fails. */
+static u32 cache_get(volatile struct data *d, u32 *out)
+{
+    volatile u32 *c = cache_words();
+    if (!c[0] || c[1] >= NST || wake_word()[1]) return 0;
+    long now = mono_ms();
+    if (now < 0) return 0;
+    u64 stamp = (u64)c[2] | (u64)c[3] << 32;
+    if ((u64)now < stamp || (u64)now - stamp >= CACHE_TTL_MS) return 0;
+    u32 s = c[1];
+    d->lv[0] = d->lv[1] = d->lv[2] = s;
+    d->last = s;
+    d->gerr = E_OK;
+    *out = s;
+    return 1;
+}
+static void cache_put(u32 s)
+{
+    if (s >= NST) return;
+    long now = mono_ms();
+    if (now < 0) return;
+    volatile u32 *c = cache_words();
+    c[0] = 0;
+    c[1] = s;
+    c[2] = (u32)(u64)now;
+    c[3] = (u32)((u64)now >> 32);
+    c[0] = 1u;
+}
+
+/* +0x78: the value staged while browsing, else the cached settled state within CACHE_TTL_MS, else the state level 5 holds. */
 u32 og_get(void)
 {
     volatile struct data *d = DATA();
     label();
     d->gets++;
     if (d->staged) return VALUE[d->staged - 1];
+    u32 s;
+    if (cache_get(d, &s)) {
+#if HAVE_SUBPAGE
+        cache_value(VALUE[s]);
+#endif
+        return VALUE[s];
+    }
     struct io io;
-    u32 lv[3] = { NONE, NONE, NONE }, r = io_open(&io, 0);
+    u32 lv[3] = { NONE, NONE, NONE }, r = io_open(&io, 0), repaired = 0;
     if (r == E_OK) {
         decode(&io);
         if (read_now(&io, lv)) r = E_MEM;
@@ -1076,14 +1132,16 @@ u32 og_get(void)
         if (r == E_OK) {
             decode(&io);
             if (read_now(&io, lv)) r = E_MEM;
-            else if (HALF(lv)) wake_repair(&io, lv, d, 0);
+            else if (HALF(lv)) { wake_repair(&io, lv, d, 0); repaired = 1; }
         }
     }
     io_close(&io);
     for (u32 l = 0; l < 3; l++) d->lv[l] = lv[l];
-    u32 s = lv[2] < NST ? lv[2] : 0;
+    s = lv[2] < NST ? lv[2] : 0;
     d->last = s;
     d->gerr = r;
+    if (r == E_OK && !repaired && lv[0] < NST && lv[0] == lv[1] && lv[1] == lv[2]) cache_put(lv[0]);
+    else cache_clear();
 #if HAVE_SUBPAGE
     cache_value(VALUE[s]);
 #endif
@@ -1120,6 +1178,7 @@ static u32 commit_core(u32 alias, u32 *tp)
     for (u32 k = 0; k < NST; k++)
         if (ALIAS[k] == alias) t = k;
     d->staged = 0;
+    cache_clear();
     *tp = t;
     d->commits = ((d->commits + 1) & 0xffffu) | (alias << 16);
     d->wrote = 0;
@@ -1152,6 +1211,7 @@ static u32 commit_core(u32 alias, u32 *tp)
     d->err = r;
     d->last = lv[2];
     if (RELAYOUT && r == E_OK && d->pad == 11 && sysmode() == 3) relayout();   /* the screen words were written (pad = 10 + 1) in movie mode: lay out again */
+    if (r == E_OK && t < NST) cache_put(t);
     return r == E_OK;
 }
 u32 og_commit(u32 alias)
