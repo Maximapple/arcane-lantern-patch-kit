@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX2",
+  "firmware": "1.01",
+  "version_txt": "45002_02.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lens_af_fx2",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb377d8",
+          "bytes": "41f23a40c0f29c1000787047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb377d8",
+          "old": "41f23a40",
+          "new": "00207047"
+        }
+      ]
+    }
+  ]
+}

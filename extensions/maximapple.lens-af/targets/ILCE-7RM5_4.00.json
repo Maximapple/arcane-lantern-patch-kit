@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7RM5",
+  "firmware": "4.00",
+  "version_txt": "31180_08.2025103103",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lens_af_a7r5",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa6bce2",
+          "bytes": "4ef2b150c0f29c1000787047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa6bce2",
+          "old": "4ef2b150",
+          "new": "00207047"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lens_af_zve1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa7ae3e",
+          "bytes": "49f60a50c0f2a51000787047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa7ae3e",
+          "old": "49f60a50",
+          "new": "00207047"
+        }
+      ]
+    }
+  ]
+}
