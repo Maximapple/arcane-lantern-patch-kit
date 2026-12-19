@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.ftp-bkclamp",
+  "name": "FTP Backup Clamp (ftp-v2)",
+  "version": "1.0.0",
+  "category": "other",
+  "summary": "RAM-only Backup_write clamp forcing FTP_FUNCTION and AUTO_FTP_TRANSFER OFF (0x01) in flash Backup on non-FTP BIONZ XR bodies.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ZV-E1 ftpbkclamp (pr-ftp-v2), ILCE-6700 ftpbkclamp (1cd8618), ZV-E10M2 ftpbkclamp (bacac6c)",
+      "by": "Maximapple / Arcane Lantern community",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged static chunk-before-hook appFw.so Backup_write clamp patches as an alext/1 extension."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "options": [],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY via alext/1 (original USB-kit steps f36/f37/f38 hardware-verified on PAL ZV-E1 2.02, 2026-12-03; 19/19 Unicorn checks)."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 19/19 Unicorn checks (incl. co-residency with bkclamp3)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 16/16 Unicorn checks."
+    }
+  ]
+}
