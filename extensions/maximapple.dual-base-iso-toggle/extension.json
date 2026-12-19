@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.dual-base-iso-toggle",
+  "name": "Dual Base ISO Toggle",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "One-button Dual Base ISO toggle in Movie mode (Trash/Delete button) with volatile RAM-only Backup_write clamp.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Wave 3.1 dual-base-iso-toggle (ZV-E1, ILCE-7SM3, ILME-FX3)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged as alext/1 extension and ported to ILME-FX3A 2.02 (+0x44 cave BL relocations, +0x3c Backup hooks)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "options": [],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle (Trash/Delete), Backup_write clamp."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 640<->12800 toggle (Trash/Delete), Backup_write clamp."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle (Trash/Delete C4), Backup_write clamp."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle ported from FX3 7.02 (+0x44 cave BLs, +0x3c Backup hooks)."
+    }
+  ]
+}
