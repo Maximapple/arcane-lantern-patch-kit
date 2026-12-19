@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.native-3dlut",
+  "name": "Native 3D-LUT and VFX MLUT (RAM-Only)",
+  "version": "1.0.0",
+  "category": "look",
+  "summary": "RAM-only built-in VFX MLUT lookname override (ILCE-7SM3 5.01, 4 options) and native 17^3 3D-LUT/PPLUT hooks (ILCE-7M4 6.02, zero /cert/lut).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified RAM-only VFX MLUT override (ILCE-7SM3 5.01) and native 3D-LUT/PPLUT hooks (ILCE-7M4 6.02) as an alext/1 extension."
+    },
+    {
+      "what": "a7iv-video-extensions (native 3D-LUT / Log Shooting / PPLUT1-4 offsets & payload)",
+      "by": "xcsilent",
+      "url": "https://github.com/xcsilent/a7iv-video-extensions",
+      "licence": "Apache-2.0",
+      "changes": "Audited for ILCE-7M4 6.02 RAM-only scope; removed /cert/lut flash patches, superseded .rela.dyn writes, and isolated boot-only hook 0x00150a66."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "options": [
+    {
+      "id": "look",
+      "label": "A7S III built-in MLUT look",
+      "help": "Selects the built-in MLUT_LOOKNAME override byte at 0x0145f3bd on ILCE-7SM3 5.01 (strict 00000000 sibling-byte guard on 0x0145f3bc). Unused on ILCE-7M4 6.02.",
+      "type": "choice",
+      "default": "s709",
+      "choices": [
+        {
+          "id": "s709",
+          "label": "S709 (enum 0x19)"
+        },
+        {
+          "id": "vintage709",
+          "label": "Vintage709 (enum 0x10)"
+        },
+        {
+          "id": "aces",
+          "label": "ACES (enum 0x16)"
+        },
+        {
+          "id": "tando",
+          "label": "TANDO (enum 0x1a)"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "lut3d-a7iv-cp-mlut",
+      "file": "resources/lut3d_a7iv_cp_mlut.bin",
+      "type": "bin",
+      "sha256": "4ed964b49f53dc1383c46690cbaa997e430d33002c56fff6ff40291a2dbb89e2"
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    }
+  ]
+}
