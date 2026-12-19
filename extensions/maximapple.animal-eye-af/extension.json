@@ -22,7 +22,8 @@
   ],
   "class": "data",
   "when": [
-    "session"
+    "session",
+    "wake"
   ],
   "routes": [
     "card",
