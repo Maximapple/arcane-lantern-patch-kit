@@ -38,11 +38,10 @@ every other body is `test`.
 
 The FX6 has no stills mode: its block writes the kit's steps while the picture runs (its USB kit writes with the picture
 stopped), in the kit's order, and puts them back in the reverse order. No menu yet on the A1, A1 II and A9 III (no open-gate
-state that has not failed on a camera; verified offline that all three lack `src/bodies/*.toml` definitions, `libmpr.so` and
-`av-cam.bin` in the unpacked firmware root, and `expected_*` state tables, and none contain `Open Gate` / `OPEN_GATE` strings),
+state that has not failed on a camera; `libmpr.so` and `av-cam.bin` are now present in the unpacked firmware root, but all three still lack `src/bodies/*.toml` definitions, `expected_*` state tables, and any `Open Gate` / `OPEN_GATE` strings in `appFw.so`),
 the A7C (no open-gate state) and the A7 III (no start-up loader). `ILCE-1M2 4.00` contains the key-event pair
 `0x21600a0`/`0x21600a1` in `appFw.so` (`ILCE-1 4.00` and `ILCE-9M3 4.00` do not), so menu-table wiring awaits a working
-open-gate state and the missing `libmpr.so` / `av-cam.bin` / `expected_*` tables. `loader/DESIGN.md` section 29 has the details.
+open-gate state and the missing `expected_*` tables. `loader/DESIGN.md` section 29 has the details.
 
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
