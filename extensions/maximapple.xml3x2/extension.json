@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.xml3x2",
+  "name": "Scoped 3:2 XML Sidecar (xml3x2)",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Scoped 3:2 NRT XML sidecar metadata and Long-GOP XAVC S AVC level fix inside libmpr.so for open-gate recordings across 7 BIONZ XR bodies.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Per-camera xml3x2 libmpr.so designs (scoped NRT XML cave and hook)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified 8-patch libmpr.so designs into alext/1 extension format across 7 BIONZ XR bodies."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_a6700_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_c2_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_a7r5_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_s3_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_fx3_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_zv_v1) emulated offline. Not yet run on a camera."
+    }
+  ]
+}
