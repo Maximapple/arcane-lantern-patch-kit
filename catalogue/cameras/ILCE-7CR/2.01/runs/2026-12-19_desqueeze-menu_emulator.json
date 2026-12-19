@@ -1,0 +1,21 @@
+{
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "desqueeze-menu",
+ "design": "dsqmenu_cr_v1",
+ "date": "2026-12-19",
+ "on": "emulator",
+ "who": "offline-emulation",
+ "route": null,
+ "result": "passes",
+ "seen": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Unicorn ARM64 emulation of dsqmenu_cr_v1's DSQR block against ILCE-7CR 2.01's own cpapp-b.bin: all 9 modes (0..8) apply with identical normalized coprocessor diffs to dsqmenu_c2_v1 on ILCE-7CM2 2.01 (mode 0: 0 bytes; modes 1..4: 8 DMA writes, 14 modified bytes; modes 5..8: 8 DMA writes, 17 modified bytes) and modes 1..8 restore cleanly to stock on apply(0). avail() matches (movie sysmode 3 -> 0, stills sysmode 1 -> 1); all 22 appFw.so ptr ops, 16 row handler prologues (+0xe0), saved prologues at 0x1ba4750/0x1c2740c, libObj.so signature (bit-for-bit identical to ILCE-7CM2), and column 8 leaf/item writes (0x3eae210, 0x5a10c44, 0x599e798..0x59ab718) re-verified by desqueeze-menu/recipe.py against appFw.so.",
+ "ref": "Unicorn ARM64 offline emulation of dsqmenu_cr_v1 vs dsqmenu_c2_v1, 2026-12-19"
+}
