@@ -40,6 +40,9 @@
   "requires": {
     "core_api": 4
   },
+  "conflicts": [
+    "maximapple.cine-ei"
+  ],
   "options": [
     {
       "id": "look",

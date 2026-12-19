@@ -35,7 +35,7 @@ Strict 32-bit stock guard `0x0145f3bc == 00000000` refuses the write if sibling 
 - **Page-tail RX cave:** 7 RX writes (`0x50bba58..0x50bba9c`) lie in the zero-filled 4 KiB page tail of `appFw.so` `PT_LOAD[0]` (`filesz=0x50bba57`, mapped through `0x50bc000`).
 - **Sibling coexistence on `ILCE-7M4 6.02`:**
   - `0x404b4da`, `0x404b55a`, and `0x590ab2a` share identical benign `00 -> 01` writes with `maximapple.cine-ei` (`cineei2_a7iv_v1`).
-  - **Conflict:** `0x56147e0` (8-byte `R_AARCH64_RELATIVE` HAITA pointer) is also patched by `maximapple.cine-ei` (`cineei2_a7iv_v1` redirects to `init-code+0x20`, whereas `lut3d_a7iv_v1` redirects to `appFw.so+0x50bba58`). Do not stack both on `ILCE-7M4 6.02` on the same card.
+  - **Conflict (declared in `extension.json` as `"conflicts": ["maximapple.cine-ei"]`):** `0x56147e0` (8-byte `R_AARCH64_RELATIVE` HAITA pointer) is also patched by `maximapple.cine-ei` (`cineei2_a7iv_v1` redirects to `init-code+0x20`, whereas `lut3d_a7iv_v1` redirects to `appFw.so+0x50bba58`). This conflict applies specifically on **`ILCE-7M4 6.02`** (manifest-level `conflicts` in `alext/1` is per-extension, not per-target); **`ILCE-7SM3 5.01` has `0` byte overlap with `maximapple.cine-ei`**. Do not stack both on `ILCE-7M4 6.02` on the same card.
   - On `ILCE-7SM3 5.01`, zero byte overlap with `maximapple.cine-ei`, `maximapple.hdmi32`, `maximapple.desqueeze-af`, `maximapple.ddxbase`, `maximapple.ibis-roll-lock`, `maximapple.hfr-fallback`, and `pr10` extensions.
 
 ## Required `inputs.coprocessor.windows` (64-byte aligned)

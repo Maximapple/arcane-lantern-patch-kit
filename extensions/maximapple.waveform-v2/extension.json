@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.waveform-v2",
+  "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "RAM-only Waveform V2 CP payload/MMU-stub staging and AP/CP hook guards for ILCE-7M4 6.02 and ILCE-7RM5 4.00 (no UXC menu row; live hooks need runtime CP XN=1->0 and AP env init).",
+  "authors": [{ "name": "Maximapple" }],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged RAM-only Waveform V2 CP staging payloads, MMU unlock stubs, and stock AP/CP hook guards for ILCE-7M4 6.02 and ILCE-7RM5 4.00 as an alext/1 extension."
+    },
+    {
+      "what": "Waveform V2 live exposure display design (Erlla Method 20 for ILCE-7M4 6.02/6.39)",
+      "by": "Erlla",
+      "licence": "GPL-3.0-only",
+      "changes": "Re-implemented strictly RAM-only with zero UXC edits and relocated caves for ILCE-7M4 6.02 (a7iv-open-gate-test@68874e6)."
+    },
+    {
+      "what": "waveform-display-v2 (ILCE-7RM5 4.00)",
+      "by": "Hearts-Ace",
+      "url": "https://github.com/hearts-ace/sony-a7r5-custom-firmware",
+      "licence": "GPL-3.0-only",
+      "changes": "Ported strictly RAM-only with disjoint CP/AP caves for ILCE-7RM5 4.00 (a7rv-open-gate-test@862e054)."
+    }
+  ],
+  "class": "code",
+  "when": ["session", "wake"],
+  "routes": ["card", "ram"],
+  "requires": { "core_api": 4 },
+  "resources": [
+    {
+      "name": "wfm2-cp-mmu-stub-a7iv",
+      "file": "resources/wfm2_cp_mmu_stub_a7iv.bin",
+      "type": "bin",
+      "sha256": "e416d466785112be591d435a6b9380d35878e2025482bec6bb2b80fe46d0317a"
+    },
+    {
+      "name": "wfm2-cp-ram-a7iv",
+      "file": "resources/wfm2_cp_ram_a7iv.bin",
+      "type": "bin",
+      "sha256": "26ff5e7afe5692f7ca94fc2099fb4a1e276fb9b1c5e7b8d9f1e9e18b5d196056"
+    },
+    {
+      "name": "wfm2-cp-mmu-stub-a7rv",
+      "file": "resources/wfm2_cp_mmu_stub_a7rv.bin",
+      "type": "bin",
+      "sha256": "69823dfc0bc8d49a4a016419f435c0a6b53a12da2971612611c3d0ce5e0c2c79"
+    },
+    {
+      "name": "wfm2-cp-ram-a7rv",
+      "file": "resources/wfm2_cp_ram_a7rv.bin",
+      "type": "bin",
+      "sha256": "085052099dd4a552f720408d1930266a9ed652fc86d6b8e984f74c4366c7d674"
+    }
+  ],
+  "targets": [
+    { "model": "ILCE-7M4", "firmware": "6.02", "file": "targets/ILCE-7M4_6.02.json", "status": "emulated" },
+    { "model": "ILCE-7RM5", "firmware": "4.00", "file": "targets/ILCE-7RM5_4.00.json", "status": "emulated" }
+  ]
+}
