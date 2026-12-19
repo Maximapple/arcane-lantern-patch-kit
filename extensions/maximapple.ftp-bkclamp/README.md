@@ -10,8 +10,8 @@ Volatile RAM-only `appFw.so` `Backup_write` safety clamp from the hardened Wi-Fi
 
 | Body | Firmware | Module | Cave | Hooks | Status |
 |---|---|---|---|---|---|
-| ZV-E1 | 2.02 | `ftpbkclamp_zv_v1` | `0x17d4208..0x17d4268` | 5 callers + Backup thread (`0x3479228`) | Offline-emulated (`alext/1`; USB-kit HW-verified) |
-| ILCE-6700 | 2.00 | `ftpbkclamp_a6700_v1` | `0x1752010..0x1752070` | 3 callers + Backup thread (`0x356ee4c`) | Offline-emulated only |
+| ZV-E1 | 2.02 | `ftpbkclamp_zv_v1` | `0x17d4310..0x17d4370` | 5 callers + Backup thread (`0x3479228`) | Offline-emulated (`alext/1`; USB-kit HW-verified; relocated from `0x17d4208` to avoid `camid_bkclamp_zv_v1`) |
+| ILCE-6700 | 2.00 | `ftpbkclamp_a6700_v1` | `0x1753000..0x1753060` | 3 callers + Backup thread (`0x356ee4c`) | Offline-emulated only (relocated from `0x1752010` to avoid `aspect_bkclamp_a6700_v1`) |
 | ZV-E10M2 | 1.02 | `ftpbkclamp_zve10m2_v1` | `0x15f8010..0x15f8070` | 4 callers + Backup thread (`0x31b4974`) | Offline-emulated only |
 
 ### Skipped — native FTP Transfer bodies

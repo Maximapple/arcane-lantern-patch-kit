@@ -64,6 +64,13 @@
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY via alext/1 \u2014 not yet tested on physical hardware through ALPK. v2 + native inhibit_bypass 0x1c3a5c0."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. v2 + inhibit_bypass 0x1bd6ed4, camid_bkclamp at 0x165ec24 (STUB+4, 0 overlap w/ bkclamp3)."
     }
   ]
 }

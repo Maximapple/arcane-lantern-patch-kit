@@ -78,6 +78,13 @@
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 15->16 ratios (16:9), Backup_write clamp 0x02cf0328/29."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 15->16 ratios (16:9 val=15), Backup_write clamp 0x02cf0323/24."
     }
   ]
 }

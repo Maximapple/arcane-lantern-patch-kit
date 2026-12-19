@@ -57,6 +57,20 @@
       "file": "targets/ILME-FX3A_2.02.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle ported from FX3 7.02 (+0x44 cave BLs, +0x3c Backup hooks)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (q36/q37/q38, 0f06d54), Backup_write clamp."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->4000 toggle (q36/q37/q38, 5c2982a), Backup_write clamp."
     }
   ]
 }
