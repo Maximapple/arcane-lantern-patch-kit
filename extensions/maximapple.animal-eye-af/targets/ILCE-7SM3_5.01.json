@@ -1,0 +1,145 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7SM3",
+  "firmware": "5.01",
+  "version_txt": "39183_16.2026041504",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "animaleye_appfw_s3_v1",
+      "kind": "data",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x17f83f0",
+          "bytes": "600d029001288fb920f900f000a01a91"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x371f6a8",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x371f6b8",
+          "bytes": "0000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x371f6c4",
+          "bytes": "01000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x444dcd0",
+          "bytes": "00000000b7440000b944000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x50efee0",
+          "bytes": "170700007a010000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5158d10",
+          "bytes": "0100000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5158d24",
+          "bytes": "00000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5158d30",
+          "bytes": "0100000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x371f6c0",
+          "old": "01000000",
+          "new": "00000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5158d20",
+          "old": "02000000",
+          "new": "00000000"
+        }
+      ]
+    },
+    {
+      "name": "animaleye_cp_s3_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x799788",
+          "bytes": "0c0003f035f9016800240a6c00219047"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x79979c",
+          "bytes": "2df90168c96c8847044688f80e4003f0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x7997ac",
+          "bytes": "25f904462068c16c20468847"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x7997bc",
+          "bytes": "0fe0206801210125026c2046904740b9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x799798",
+          "old": "28b903f0",
+          "new": "05e003f0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x7997b8",
+          "old": "08b10025",
+          "new": "01e00025"
+        }
+      ]
+    }
+  ]
+}

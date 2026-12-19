@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.animal-eye-af",
+  "name": "Animal Eye AF in Movie",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Enables Animal Eye AF in movie recording on gen-1 BIONZ XR bodies (appFw.so feature matrix + HAITA rule + cpapp-b.bin gate bypass).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ILCE-7SM3 5.01 (65f1267) and ILME-FX3 7.02 (1d0b1b0) animal-eye-af ports",
+      "by": "Maximapple / Arcane Lantern community",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged as alext/1 extension (app + cp, core API 4) with dedicated FX3A 2.02 +0x30 .rodata matrix shift fix."
+    }
+  ],
+  "class": "data",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "options": [],
+  "targets": [
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified appFw.so (2 writes, 11 guards) + cpapp-b.bin (2 writes, 4 guards)."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified appFw.so (2 writes, 11 guards) + cpapp-b.bin (2 writes, 4 guards)."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified appFw.so (2 writes, 10 guards) + cpapp-b.bin (2 writes, 4 guards)."
+    }
+  ]
+}
