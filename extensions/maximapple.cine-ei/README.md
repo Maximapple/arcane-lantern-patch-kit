@@ -25,6 +25,7 @@ Every `alext/1` target below has status **`test`** (not yet run through the ALPK
 | ILCE-7SM3 | 5.01 | `39183_16.2026041504` | `a7siii-open-gate-test` (`50b3239`) | `0x5577708` (`D-pred[0]`) | 76 / 7 | Offline-emulated only |
 | ILCE-7RM5 | 4.00 | `31180_08.2025103103` | `a7rv-open-gate-test` (`3800b78`) | `0x5563760` (`PRED[0x849]`) | 76 / 0 | Offline-emulated only |
 | ZV-E10M2 | 1.02 | `33002_03.2025101101` | `zve10ii-open-gate-test` (`2e7bb1e`) | `0x4aafba0` (`D-pred[0]`) | 75 / 6 (+ `B-bih` `0x13`) | Offline-emulated only |
+| ILCE-7CR | 2.01 | `32013_05.2025101101` | Dedicated port from `ILCE-7CM2 2.01` | `0x56cc590` (`D-pred[0]`) | 75 / 7 | Offline-emulated only |
 
 ### Skipped — native Cinema Line bodies
 
@@ -32,7 +33,6 @@ Every `alext/1` target below has status **`test`** (not yet run through the ALPK
 
 ### Checked — not yet ported
 
-- `ILCE-7CR 2.01`: shares the same `appFw.so` size (`99,960,744` B), `LOAD[1]` layout, `ceiiso` table, and `D-ui` bytes (`57/57`) with `ILCE-7CM2 2.01`, but `.text` shifts split across functions (`+0xe0` at `Backup_write@PLT` and hook 1, `+0x3cc` at `D-pred`, different layouts at hooks 2–4), so it requires a dedicated body-specific port rather than a uniform offset shift.
 - `ILCE-1 4.00`, `ILCE-1M2 4.00`, `ILCE-9M3 4.00`: Cine EI tokens and `BKID_APP_SETTING_LOG_SHOOTING` are present in `appFw.so`, with no verified per-body port yet.
 
 ## Rebuild & verify
