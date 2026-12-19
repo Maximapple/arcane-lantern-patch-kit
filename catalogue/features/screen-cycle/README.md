@@ -23,4 +23,6 @@ loader's own converters from the kit's generated tables, and imported with `cata
 
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
+**Remaining 10 XR bodies not added here (verified offline):** `ILCE-6700`, `ILCE-7CR`, `ILCE-7RM5`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ILME-FX6` and `ZV-E10M2` all have `inputs.coprocessor = null` in `platform.json` (no runtime coprocessor facts read on hardware), and `catalogue.py` refuses any `space: "avcam"` guard when coprocessor facts are `null`. In addition, `av-cam.bin` is not present in the unpacked firmware root for any of these bodies, so the two `avcam` guards required by `lcdcycle_*` cannot be derived or verified offline. All ten have all-zero `exec_tail` padding in `appFw.so` (`275` to `3025` bytes) once runtime coprocessor and `av-cam.bin` facts are available.
+
     python catalogue/features/screen-cycle/recipe.py build ILCE-7M4/6.02 --firmware <extracted update> --inputs inputs.json
