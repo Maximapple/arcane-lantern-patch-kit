@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-9M3",
+  "firmware": "4.00",
+  "version_txt": "32005_07.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "ntsc30hevc_a9m3",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3368280",
+          "bytes": "802740b9200400341f04007120030054"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3361a88",
+          "bytes": "75feff97000c40b9800200b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3368270",
+          "old": "bf7f04b9",
+          "new": "a0008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3368274",
+          "old": "b7ffff17",
+          "new": "b6ffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3368278",
+          "old": "40008052",
+          "new": "e0008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3361ac4",
+          "old": "7f0200b9",
+          "new": "a0008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3361ac8",
+          "old": "f5ffff17",
+          "new": "f4ffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3361a94",
+          "old": "40008052",
+          "new": "e0008052"
+        }
+      ]
+    }
+  ]
+}

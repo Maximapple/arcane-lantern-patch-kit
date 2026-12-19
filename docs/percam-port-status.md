@@ -1,14 +1,15 @@
 # Per-Camera Feature Port Pack Status
 
-Summary of the 6 per-camera features evaluated for `arcane-lantern-patch-kit`:
+Summary of the 7 per-camera features evaluated for `arcane-lantern-patch-kit`:
 
 | Feature | Format | Bodies Covered | Bodies Skipped / Pending | Status |
 |---|---|---|---|---|
-| `shutter-angle` | `alcat/1` (`catalogue/features/shutter-angle/`) | 7 non-native (`ILCE-6700`, `ILCE-7CM2`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ZV-E1`, `ZV-E10M2`) | Native skipped: `ILME-FX2`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ILME-FX6`, `ILCE-1M2`. Pending cave/build: `ILCE-1`, `ILCE-7CR`, `ILCE-9M3`. | Emulated (`appFw.so`, Core API 1) |
-| `xml3x2` | `alext/1` (`extensions/maximapple.xml3x2/`) | 7 (`ILCE-6700`, `ILCE-7CM2`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ILME-FX3`, `ZV-E1`) | Other 9 BIONZ XR bodies (unique `libmpr.so` SHA-256 each, no design yet) | Emulated (`libmpr.so`; awaits non-`appFw.so` loader write support) |
-| `ibis-roll-lock` | `alext/1` (`extensions/maximapple.ibis-roll-lock/`) | 8 (`ILCE-6700`, `ILCE-7CM2`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX30`, `ZV-E1`) | No IBIS: `ZV-E10M2`, `ILME-FX6`. Pending: `ILCE-1`, `ILCE-1M2`, `ILCE-7CR`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX3A`. | Emulated (`space: "cp"`, Core API 4; awaits `platform.json` windows) |
-| `ddxbase` | `alext/1` (`extensions/maximapple.ddxbase/`) | 6 (`ILCE-7CM2`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX30`) | `ZV-E1` 2.02 generator-only (`0xc0ff40..0xc10000`, `0x8c1b80..0x8c1bc0`); `ILCE-6700` pending JSON export. | Emulated (`space: "cp"`, Core API 4; awaits `platform.json` windows) |
-| `lens-af` | `alext/1` (`extensions/maximapple.lens-af/`) | 11 (`ILCE-1M2`, `ILCE-6700`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX30`, `ZV-E1`, `ZV-E10M2`) | 5 gen-1 (`ILCE-1`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX6`): `NO_MODEL_ID_FILTER`. | Emulated (`space: "cp"`, Core API 4; awaits `platform.json` windows) |
+| `shutter-angle` | `alcat/1` (`catalogue/features/shutter-angle/`) | 8/10 non-native (`ILCE-6700`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ZV-E1`, `ZV-E10M2`) | Native skipped: `ILME-FX2`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ILME-FX6`, `ILCE-1M2`. Divergent (binary proof): `ILCE-1`, `ILCE-9M3`. | Emulated (`appFw.so`, Core API 1) |
+| `xml3x2` | `alext/1` (`extensions/maximapple.xml3x2/`) | 16/16 BIONZ XR (all bodies incl. `ILME-FX6`) | None | Emulated (`libmpr.so`, Core API 1; awaits non-`appFw.so` loader write support) |
+| `ntsc30-hevc` | `alext/1` (`extensions/maximapple.ntsc30-hevc/`) | 15/16 BIONZ XR (all bodies except `ILME-FX6`) | Divergent cinema build (binary proof): `ILME-FX6` 6.02. | Emulated (`appFw.so`, Core API 1) |
+| `ibis-roll-lock` | `alext/1` (`extensions/maximapple.ibis-roll-lock/`) | 12/14 IBIS (`ILCE-1`, `ILCE-6700`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ILCE-9M3`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ZV-E1`) | No IBIS: `ZV-E10M2`, `ILME-FX6`. Refactored 2025 CP (binary proof): `ILME-FX2`, `ILCE-1M2`. | Emulated (`space: "cp"`, Core API 4; awaits `platform.json` windows) |
+| `ddxbase` | `alext/1` (`extensions/maximapple.ddxbase/`) | 12/16 (`ILCE-6700`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ILME-FX2`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ZV-E1`, `ZV-E10M2`) | Other 4 bodies (`ILCE-1`, `ILCE-1M2`, `ILCE-9M3`, `ILME-FX6`). | Emulated (`space: "cp"`, Core API 4; awaits `platform.json` windows) |
+| `lens-af` | `alext/1` (`extensions/maximapple.lens-af/`) | 11/16 (`ILCE-1M2`, `ILCE-6700`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX30`, `ZV-E1`, `ZV-E10M2`) | 5 gen-1 (`ILCE-1`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX6`): `NO_MODEL_ID_FILTER`. | Emulated (`space: "cp"`, Core API 4; awaits `platform.json` windows) |
 | `avdec32` | Deferred (no package emitted) | 0 | All bodies (3 kit designs exist: `avdec32_zv_v2`, `avdec32_s3_v2`, `avdec32_fx3_v1`) | Blocked by ALPK Core API 4 read-only `avcam` policy |
 
 ## Why `avdec32` is deferred
