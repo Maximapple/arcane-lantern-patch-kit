@@ -1,0 +1,21 @@
+{
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "poweroff-curtain",
+ "design": "poweroff_curtain_a67_v1",
+ "date": "2026-12-19",
+ "on": "emulator",
+ "who": "Arcane Lantern",
+ "route": null,
+ "result": "passes",
+ "seen": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Verified all 9 static appFw.so bytes (2 in .rodata PID-support init table at 0x03f17334/0x03f1773c, 7 in PT_LOAD[1] menu-mask rows) and all 6 exclusion slot pointers against stock ILCE-6700 2.00 appFw.so. Unicorn-emulated is_pid_supported (0x2fada4c): pid 0x4bb returns 0->1 and pid 0x6b2 returns 0->1.",
+ "ref": "catalogue/tests/test_wildcard_unlocks.py (Unicorn ARM64 offline emulation)"
+}
