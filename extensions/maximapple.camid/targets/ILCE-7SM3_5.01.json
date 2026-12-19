@@ -685,7 +685,7 @@
           "op": "write",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x58b01c6",
+          "addr": "0x58c01c6",
           "old": "0000",
           "new": "0100"
         },
@@ -693,7 +693,7 @@
           "op": "write",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x5879a3e",
+          "addr": "0x5889a3e",
           "old": "0000",
           "new": "0100"
         },
@@ -701,7 +701,7 @@
           "op": "write",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x5876466",
+          "addr": "0x5886466",
           "old": "0000",
           "new": "0100"
         },
@@ -709,7 +709,7 @@
           "op": "write",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x58a3806",
+          "addr": "0x58b3806",
           "old": "0000",
           "new": "0100"
         },

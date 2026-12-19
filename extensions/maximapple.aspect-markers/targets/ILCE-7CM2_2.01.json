@@ -257,14 +257,14 @@
           "op": "guard",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x59d836e",
+          "addr": "0x59e836e",
           "bytes": "00000000010000000000000000000000"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x59d8380",
+          "addr": "0x59e8380",
           "bytes": "00000000000000000000000000000000"
         },
         {
@@ -313,7 +313,7 @@
           "op": "write",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x59d837e",
+          "addr": "0x59e837e",
           "old": "0000",
           "new": "0100"
         },
