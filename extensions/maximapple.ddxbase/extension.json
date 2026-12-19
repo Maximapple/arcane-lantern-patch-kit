@@ -5,7 +5,7 @@
   "name": "Open-Gate Dead/Hot-Pixel Fix (ddxbase)",
   "version": "1.0.0",
   "category": "sensor",
-  "summary": "Redirects open-gate movie defect-pixel lookup to the full-sensor BASE DDX table inside cpapp-b.bin RAM (Core API 4) across 6 BIONZ XR bodies.",
+  "summary": "Redirects open-gate movie defect-pixel lookup to the full-sensor BASE DDX table inside cpapp-b.bin RAM (Core API 4) across 12 BIONZ XR bodies.",
   "authors": [
     {
       "name": "Maximapple"
@@ -31,11 +31,25 @@
   ],
   "targets": [
     {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "All 43 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 61b7fe5c0ce2...); source design ddxbase_a6700_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
       "evidence": "All 40 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "All 40 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 216060324796...); ported from 61MP ILCE-7RM5 4.00 ddxbase_a7r5 (threshold 0xa84) with relocated A7CR 2.01 targets (0x8dffa2, 0x8df334, 0x8dfe42), passed offline Unicorn Thumb-2 emulation (4/4 cases). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
     },
     {
       "model": "ILCE-7M4",
@@ -59,6 +73,13 @@
       "evidence": "All 45 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
     },
     {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "All 30 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 eba723db6571...); source design ddxbase_fx2_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
@@ -71,6 +92,27 @@
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
       "evidence": "All 135 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "All 45 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 7dd27e9d1b2e...); byte-identical match to ILME-FX3 7.02 ddxbase_fx3. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "All 45 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 8e1ee4c48ee1...); extracted from ddxbase_zv_v1 (origin/pr-ddxbase @ b8ad165, includes Issue #30 4224x2816 +8-row vertical origin fix). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "All 42 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 99a1d5ac2f1c...); source design ddxbase_zve10m2_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
     }
   ]
 }
