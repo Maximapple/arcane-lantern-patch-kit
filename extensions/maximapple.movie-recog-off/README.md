@@ -9,7 +9,7 @@ Sony's `appFw.so` custom-key matrix restricts both to Stills
 
 Because both leaf descriptors already set `modal = 0x101` (Stills + Movie), permit
 Movie mode in their availability checks, and are handled in all shooting-mode
-key-event dispatchers in `.text` across all 6 bodies, only the `.rodata`
+key-event dispatchers in `.text` across all 7 bodies, only the `.rodata`
 custom-key capability bytes need updating (`class: "data"`).
 
 ## How addresses and bytes were found
@@ -26,6 +26,7 @@ strictly above `code_hi` from `platform.json`):
    - `ILCE-7RM5@4.00`: `col=16/20`, `didx=1384` (`0x3ec6edc`) & `didx=1393` (`0x3ec82e0`)
    - `ILCE-6700@2.00`: `col=3/10`, `didx=1168` (`0x377eae0`) & `didx=1177` (`0x377f2cc`)
    - `ILCE-7M4@6.02`: write sites `0x3f5afe0..5` & `0x3f5c3e4..9` (`targets/ILCE-7M4_6.02.json`)
+   - `ILCE-7CR@2.01`: `col=8/19`, `didx=1348` (`0x3e713c8`) & `didx=1357` (`0x3e726f4`)
 2. Verified every shooting-mode key-event dispatcher in `.text` switches on both event IDs.
 3. Guarded the `appFw.so` ELF header (`0x0..0x10`) and every remaining byte of each
    slot around column offsets `+6`, `+7`, and `+11`, flipping `00` -> `01` to match

@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Used custom-key column stride and movie key-slot indices to enable Bright Monitoring in Movie custom keys."
+      "changes": "Used custom-key column stride and movie key-slot indices to enable Bright Monitoring in Movie custom keys across 7 camera firmwares."
     }
   ],
   "class": "data",
@@ -85,6 +85,12 @@
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated"
     }
   ]

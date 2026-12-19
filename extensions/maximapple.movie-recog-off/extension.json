@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Enabled Movie custom-key slots (+6, +7, +11) for Tracking + Recognition Off and Subject Recognition Off toggle items."
+      "changes": "Enabled Movie custom-key slots (+6, +7, +11) for Tracking + Recognition Off and Subject Recognition Off toggle items across 7 camera firmwares."
     }
   ],
   "class": "data",
@@ -90,6 +90,12 @@
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated"
     }
   ]
