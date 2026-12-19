@@ -5,7 +5,7 @@
   "name": "Scoped 3:2 XML Sidecar (xml3x2)",
   "version": "1.0.0",
   "category": "recording",
-  "summary": "Scoped 3:2 NRT XML sidecar metadata and Long-GOP XAVC S AVC level fix inside libmpr.so for open-gate recordings across 7 BIONZ XR bodies.",
+  "summary": "Scoped 3:2 NRT XML sidecar metadata and Long-GOP XAVC S AVC level fix inside libmpr.so for open-gate recordings across all 16 BIONZ XR bodies.",
   "authors": [
     {
       "name": "Maximapple"
@@ -17,7 +17,7 @@
       "what": "Per-camera xml3x2 libmpr.so designs (scoped NRT XML cave and hook)",
       "by": "Maximapple",
       "licence": "GPL-3.0-only",
-      "changes": "Packaged verified 8-patch libmpr.so designs into alext/1 extension format across 7 BIONZ XR bodies."
+      "changes": "Packaged verified 8-patch libmpr.so designs into alext/1 extension format across all 16 BIONZ XR bodies."
     }
   ],
   "class": "code",
@@ -29,6 +29,20 @@
     "ram"
   ],
   "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (bf2bb4f92dbe...) verified against stock libmpr.so; cave (0x6e030), branch (0x21e814), hook (0x24f028), and rodata slot (0x2cd5b4) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (a19209d3e40f...) verified against stock libmpr.so; cave (0x6f430), branch (0x223d14), hook (0x254560), and rodata slot (0x2d2cac) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
@@ -42,6 +56,13 @@
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
       "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_c2_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (f6f8682705bf...) verified against stock libmpr.so; cave (0x6e6c0), branch (0x21ee44), hook (0x24f64c), and rodata slot (0x2cdb0c) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7M4",
@@ -65,6 +86,20 @@
       "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_s3_v1) emulated offline. Not yet run on a camera."
     },
     {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (b06e09a6bccb...) verified against stock libmpr.so; cave (0x6e060), branch (0x21f918), hook (0x24fa78), and rodata slot (0x2ce3dc) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (c749bfaf0bf6...) verified against stock libmpr.so; cave (0x6e6c0), branch (0x21ef9c), hook (0x24f7a4), and rodata slot (0x2cdc5c) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
+    {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
@@ -72,11 +107,39 @@
       "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_fx3_v1) emulated offline. Not yet run on a camera."
     },
     {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (2ba4e927c2f9...) verified against stock libmpr.so; cave (0x6f180), branch (0x21fb38), hook (0x2502a8), and rodata slot (0x2cb13c) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (db4e1734f0f4...) verified against stock libmpr.so; cave (0x6f180), branch (0x21fb0c), hook (0x25027c), and rodata slot (0x2cb10c) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (f3c0e3c8c124...) verified against stock libmpr.so; cave (0xdd470), branch (0x29a268), hook (0xc5ec74), and rodata slot (0xcca01c) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
+    },
+    {
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
       "evidence": "All 8 libmpr.so patch sites and SHA-256 verified against stock libmpr.so; source design (xml3x2_zv_v1) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "All 8 libmpr.so patch sites and SHA-256 (8adab656b6ee...) verified against stock libmpr.so; cave (0x66ea0), branch (0x1fd250), hook (0x22d938), and rodata slot (0x2a7f84) passed offline Unicorn ARM64 emulation (16:9 passthrough, 3:2 rewrite, non-4K passthrough). Not yet run on a camera."
     }
   ]
 }
