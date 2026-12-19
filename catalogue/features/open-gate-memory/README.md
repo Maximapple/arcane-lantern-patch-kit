@@ -19,4 +19,6 @@ loader's own converters from the kit's generated tables, and imported with `cata
 
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
+**Remaining 11 XR bodies not added here (verified offline):** `ILCE-7CR`, `ILCE-7RM5`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ZV-E10M2`, `ILCE-1`, `ILCE-1M2`, `ILCE-9M3` and `ILME-FX6` (as well as `ILCE-6700`, `ILCE-7CM2`, `ILME-FX2` and `ZV-E1`) all have `inputs.coprocessor = null` in `platform.json`. Only `ILCE-7M4 6.02` has runtime coprocessor windows read on hardware, and `catalogue.py` refuses any `space: "cp"` op when `inputs.coprocessor` is `null`. Moreover, `dmmwb4688_v1`'s `0x1f7xxxx` addresses and `dmm_units_free` values (`0x01a92d00`, `0x01472abc`, `0x01472610`, `0x000107e0`) do not appear statically in `cpapp-b.bin` (0 occurrences on `ILCE-7M4`): they live in runtime coprocessor DMM RAM and must be read on physical hardware (never guessed offline).
+
     python catalogue/features/open-gate-memory/recipe.py build ILCE-7M4/6.02 --firmware <extracted update> --inputs inputs.json
