@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.ibis-roll-lock",
+  "name": "4-Axis Anamorphic IBIS Roll Lock",
+  "version": "1.0.0",
+  "category": "sensor",
+  "summary": "Locks IBIS roll axis correction in cpapp-b.bin RAM (Core API 4) across 8 IBIS-equipped BIONZ XR bodies for anamorphic shooting.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Per-camera ibisroll cpapp-b.bin RAM patches (5 sites per body)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged 8 verified IBIS bodies into alext/1 Core API 4 format with exact coprocessor window requirements."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "All 5 cpapp-b.bin RAM sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    }
+  ]
+}
