@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Enabled Movie custom-key slots (+6, +7, +11) for Tracking + Recognition Off and Subject Recognition Off toggle items across 7 camera firmwares."
+      "changes": "Enabled Movie custom-key slots (+6, +7, +11) for Tracking + Recognition Off and Subject Recognition Off toggle items across 11 camera firmwares."
     }
   ],
   "class": "data",
@@ -96,6 +96,30 @@
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated"
     }
   ]

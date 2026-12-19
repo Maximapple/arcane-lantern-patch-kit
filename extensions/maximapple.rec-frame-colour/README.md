@@ -9,7 +9,7 @@ patching the three `mov w1, #imm8` (`MOVZ W1`) immediate instructions in
 `ILCE-7RM5@4.00`, `ILCE-6700@2.00`, `ZV-E10M2@1.02`, `ILCE-1@4.00`,
 `ILCE-1M2@4.00`, `ILCE-7CR@2.01`, `ILCE-9M3@4.00`).
 
-(`ILME-FX30@6.01`, `ILME-FX3A@2.02`, and `ILME-FX6@6.02` do not include `view_rec_frame` / use bitmap emphasis icons
+(`ILME-FX3@7.02`, `ILME-FX3A@2.02`, `ILME-FX30@6.01`, and `ILME-FX6@6.02` do not include `view_rec_frame` / use bitmap emphasis icons
 instead of dynamic `Sprite::setRectColor` rectangles.)
 
 ## How addresses and bytes were found
