@@ -5,7 +5,7 @@
   "name": "Clean 3:2 HDMI and Cinema OSD",
   "version": "1.0.0",
   "category": "display",
-  "summary": "Enables clean 3:2 HDMI output with optional Cinema OSD cave hooks in cpapp-b.bin (8 bodies, XN=0, core API 4).",
+  "summary": "Enables clean 3:2 HDMI output with optional Cinema OSD cave hooks in cpapp-b.bin (11 bodies, XN=0, core API 4).",
   "authors": [
     {
       "name": "Maximapple"
@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Packaged verified hdmi32 (two-phase picture_ratio ordered writes) and optional hdmi32_pro Cinema OSD patches as an alext/1 extension across 8 camera firmwares."
+      "changes": "Packaged verified hdmi32 (two-phase picture_ratio ordered writes) and optional hdmi32_pro Cinema OSD patches as an alext/1 extension across 11 camera firmwares."
     }
   ],
   "class": "code",
@@ -90,6 +90,27 @@
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xbef200..0xbef230 and 0xbef2a0..0xbef394; 0 B overlap with siblings)."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xccc680..0xccc6c0 and 0xccc4c0..0xccc5b4; 0 B overlap with siblings)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xbc3410..0xbc3428 and 0xbc3480..0xbc3564; 0 B overlap with siblings)."
     }
   ]
 }

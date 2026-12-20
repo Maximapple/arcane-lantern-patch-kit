@@ -8,10 +8,10 @@ Fixes `cpActAfWindow` and `cpActTrackingFrame` rectangle bounds checks in `cpapp
 - **Class:** `code` (modifies executable Thumb-2 code in `cpapp-b.bin`; Developer mode only, unconfined inside `cpapp-b.bin` — see `src/desqueeze_af_inplace.S`)
 - **When:** `["session", "wake"]` (re-applied after power-switch wake because the coprocessor restarts from stock)
 - **Routes:** `["card", "ram"]` (zero flash writes; gone after battery pull on RAM try-out)
-- **XN compliance:** `XN=0` on all 11 targets (6 in-place `0` cave / `0` tail bytes; 5 verified `.text` caves strictly below `.rodata`)
+- **XN compliance:** `XN=0` on all 12 targets (6 in-place `0` cave / `0` tail bytes; 6 verified `.text` caves strictly below `.rodata`)
 - **Ordering:** single `desqueeze_af` module per target preserving exact safe write order (in-place: `gate` -> `body` -> `commit`; `.text` cave: `cave` -> `hooks`)
 
-## Covered targets (11 bodies)
+## Covered targets (12 bodies)
 
 | Model | Firmware | `/version.txt` | `cpapp-b.bin` SHA-256 (16) | Layout | Guards | Writes | Source | Status |
 |---|---|---|---|---|---:|---:|---|---|
@@ -26,6 +26,7 @@ Fixes `cpActAfWindow` and `cpActTrackingFrame` rectangle bounds checks in `cpapp
 | `ILME-FX3` | `7.02` | `39180_21.2025122503` | `c90d00d807874a53` | .text cave 0xacaab0..0xacac28 (XN=0) | 6 | 96 | fx3#35 | `emulated` |
 | `ILME-FX3A` | `2.02` | `39181_05.2025122504` | `7dd27e9d1b2e2a9f` | .text cave 0xacaab0..0xacac28 (XN=0) | 6 | 96 | fx3#35 (0 diffs in all 3 ±0x200 clusters) | `emulated` |
 | `ILME-FX30` | `6.01` | `31182_15.2025122501` | `2877ba56332e9157` | .text cave 0xb79960..0xb79ad8 (XN=0) | 6 | 96 | fx30 feat/desqueeze-osd-fx30 | `emulated` |
+| `ILCE-6700` | `2.00` | `32001_06.2025052401` | `61b7fe5c0ce227ea` | .text cave 0xc12e6c..0xc12f10 (XN=0) | 6 | 90 | a6700 feat/wave3-video-a6700 | `emulated` |
 
 ## Required `inputs.coprocessor.windows` (64-byte aligned)
 
@@ -44,14 +45,14 @@ Add these windows to each body's `platform.json` (not modified by this extension
 | `ILME-FX3` | `7.02` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xacaa80..0xacac40` (448 B) |
 | `ILME-FX3A` | `2.02` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xacaa80..0xacac40` (448 B) |
 | `ILME-FX30` | `6.01` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xb79940..0xb79b00` (448 B) |
+| `ILCE-6700` | `2.00` | `0x128540..0x1285c0` (128 B), `0x129380..0x129440` (192 B), `0xc12e40..0xc12f40` (256 B) |
 
-## Skipped bodies (5 of 16)
+## Skipped bodies (4 of 16)
 
 | Model | Firmware | Reason |
 |---|---|---|
 | `ILCE-1` | `4.00` | No verified `desqueeze_af` port yet (`cpActAfWindow` string at `0xb7d522`, `cpActTrackingFrame` at `0xb7e042`; `sig_zv2` hit `0x128618`, `af_gate`/`trk_gate` layout differs and requires separate disassembly + emulation). |
 | `ILCE-1M2` | `4.00` | No verified `desqueeze_af` port yet (`cpActAfWindow` string at `0xd65202`, `cpActTrackingFrame` at `0xd65d22`; `sig_zv2` hit `0x128618`, requires separate disassembly + emulation). |
-| `ILCE-6700` | `2.00` | No verified `desqueeze_af` port yet (`cpActAfWindow` string at `0xcae8a2`, `cpActTrackingFrame` at `0xcaf0e2`; `sig_zv2` hit `0x128520`, requires separate disassembly + emulation). |
 | `ILCE-9M3` | `4.00` | No verified `desqueeze_af` port yet (`cpActAfWindow` string at `0xd68202`, `cpActTrackingFrame` at `0xd68d22`; `sig_zv2` hit `0x128618`, requires separate disassembly + emulation). |
 | `ILME-FX6` | `6.02` | No verified `desqueeze_af` port yet (`cpActAfWindow` string at `0xc9b3c2`, `cpActTrackingFrame` at `0xc9c162`; no signature match to `ZV-E1`/`A7R V`). |
 

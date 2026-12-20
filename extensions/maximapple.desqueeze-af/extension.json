@@ -5,7 +5,7 @@
   "name": "De-Squeeze AF and Tracking Box Fix",
   "version": "1.0.0",
   "category": "display",
-  "summary": "Fixes AF and tracking frame bounds checks under anamorphic de-squeeze in cpapp-b.bin (11 bodies, XN=0, core API 4).",
+  "summary": "Fixes AF and tracking frame bounds checks under anamorphic de-squeeze in cpapp-b.bin (12 bodies, XN=0, core API 4).",
   "authors": [
     {
       "name": "Maximapple"
@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Packaged verified cpActAfWindow and cpActTrackingFrame bounds-check patches as an alext/1 extension across 11 camera firmwares, including a new in-place XN=0 port for ILCE-7CR 2.01."
+      "changes": "Packaged verified cpActAfWindow and cpActTrackingFrame bounds-check patches as an alext/1 extension across 12 camera firmwares, including a new in-place XN=0 port for ILCE-7CR 2.01."
     }
   ],
   "class": "code",
@@ -99,6 +99,13 @@
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated"
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 cave 0xc12e6c..0xc12f10; 0 B overlap with hdmi32/hdmi32_pro/siblings)."
     }
   ]
 }

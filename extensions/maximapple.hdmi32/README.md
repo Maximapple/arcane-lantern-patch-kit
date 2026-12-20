@@ -8,9 +8,9 @@ Enables clean 3:2 HDMI output in `cpapp-b.bin` using two-phase ordered `picture_
 - **Class:** `code` (modifies executable Thumb-2 code and places an `XN=0` `.text` cave strictly below `.rodata`; Developer mode only — see `src/hdmi32_pro.S`)
 - **When:** `["session", "wake"]` (re-applied after power-switch wake because the coprocessor restarts from stock)
 - **Routes:** `["card", "ram"]` (zero flash writes; gone after battery pull on RAM try-out)
-- **Coexistence:** verified `0` byte overlap between `hdmi32` and `hdmi32_pro`, and `0` byte overlap with `maximapple.desqueeze-af` on every shared body (`ZV-E1`, `ILCE-7M4`, `ILCE-7CM2`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`).
+- **Coexistence:** verified `0` byte overlap between `hdmi32` and `hdmi32_pro`, and `0` byte overlap with `maximapple.desqueeze-af` on every shared body (`ZV-E1`, `ILCE-7M4`, `ILCE-7CM2`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ILCE-6700`, `ILCE-7RM5`, `ILME-FX2`, `ZV-E10M2`), plus `0` byte overlap with sibling ALPK extensions (`ddxbase`, `ibis-roll-lock`, `lens-af`, `waveform-v2`).
 
-## Covered targets (8 bodies)
+## Covered targets (11 bodies)
 
 | Model | Firmware | `/version.txt` | `cpapp-b.bin` SHA-256 (16) | `hdmi32_pro` `.text` cave | `hdmi32` | `hdmi32_pro` | Source | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -22,6 +22,9 @@ Enables clean 3:2 HDMI output in `cpapp-b.bin` using two-phase ordered `picture_
 | `ILME-FX3A` | `2.02` | `39181_05.2025122504` | `7dd27e9d1b2e2a9f` | `0xaca960..0xacaa58 (248 B)` | 9g / 16w | 9g / 65w | fx3#32 (0 diffs in all 6 ±0x200 clusters) | `emulated` |
 | `ILME-FX30` | `6.01` | `31182_15.2025122501` | `2877ba56332e9157` | `0xb797d0..0xb798dc (268 B)` | 9g / 17w | 9g / 70w | fx30 (`1467deb`) | `emulated` |
 | `ILCE-6700` | `2.00` | `32001_06.2025052401` | `61b7fe5c0ce227ea` | `0xc12d78..0xc12e30 (184 B)` | 14g / 18w | 6g / 48w | a6700 (`53f2e81`) | `emulated` |
+| `ILCE-7RM5` | `4.00` | `31180_08.2025103103` | `3269bf6242633979` | `0xbef200..0xbef230 (48 B)` + `0xbef2a0..0xbef394 (244 B)` | 7g / 16w | 6g / 63w | a7rv `feat/wave3-video-a7rv` | `emulated` |
+| `ILME-FX2` | `1.01` | `45002_02.2025101101` | `eba723db657117a3` | `0xccc680..0xccc6c0 (64 B)` + `0xccc4c0..0xccc5b4 (244 B)` | 15g / 35w | 8g / 63w | fx2 `feat/wave3-video-fx2` | `emulated` |
+| `ZV-E10M2` | `1.02` | `33002_03.2025101101` | `99a1d5ac2f1c873c` | `0xbc3410..0xbc3428 (24 B)` + `0xbc3480..0xbc3564 (228 B)` | 11g / 24w | 8g / 59w | zve10ii `feat/wave3-video-zve10ii` | `emulated` |
 
 ## Required `inputs.coprocessor.windows` (64-byte aligned)
 
@@ -37,19 +40,19 @@ Add these windows to each body's `platform.json` (not modified by this extension
 | `ILME-FX3A` | `2.02` | `0x1df7c0..0x1df840` (128 B), `0x1df980..0x1df9c0` (64 B), `0x1dfb40..0x1dfb80` (64 B), `0x1dfbc0..0x1dfc00` (64 B), `0x1dfc40..0x1dfc80` (64 B), `0x5f9340..0x5f9380` (64 B), `0x5f9440..0x5f9480` (64 B), `0x5faf00..0x5faf40` (64 B), `0xaca940..0xacaa80` (320 B) |
 | `ILME-FX30` | `6.01` | `0x1e3080..0x1e30c0` (64 B), `0x1e3200..0x1e3240` (64 B), `0x1e33c0..0x1e3480` (192 B), `0x1e34c0..0x1e3500` (64 B), `0x661f00..0x661f40` (64 B), `0x662040..0x662080` (64 B), `0x663ac0..0x663b00` (64 B), `0xb797c0..0xb79900` (320 B) |
 | `ILCE-6700` | `2.00` | `0x1f61c0..0x1f6200` (64 B), `0x1f6380..0x1f63c0` (64 B), `0x1f6580..0x1f65c0` (64 B), `0x1f6600..0x1f6640` (64 B), `0x6ba240..0x6ba280` (64 B), `0x6ba3c0..0x6ba400` (64 B), `0x6bbf40..0x6bbfc0` (128 B), `0xc12d40..0xc12e40` (256 B) |
+| `ILCE-7RM5` | `4.00` | `0x1f1080..0x1f10c0` (64 B), `0x1f1280..0x1f12c0` (64 B), `0x1f1380..0x1f13c0` (64 B), `0x6a0b00..0x6a0b40` (64 B), `0x6a0c00..0x6a0c40` (64 B), `0x6a2100..0x6a2140` (64 B), `0xbef200..0xbef240` (64 B), `0xbef280..0xbef3c0` (320 B) |
+| `ILME-FX2` | `1.01` | `0x1fa300..0x1fa340` (64 B), `0x1fa540..0x1fa580` (64 B), `0x1fa6c0..0x1fa700` (64 B), `0x1fa740..0x1fa800` (192 B), `0x1fa840..0x1fa880` (64 B), `0x71fd80..0x71fdc0` (64 B), `0x71fec0..0x71ff00` (64 B), `0x721500..0x721540` (64 B), `0x7217c0..0x721800` (64 B), `0x721e40..0x721e80` (64 B), `0xccc4c0..0xccc5c0` (256 B), `0xccc680..0xccc6c0` (64 B) |
+| `ZV-E10M2` | `1.02` | `0x1e0780..0x1e0800` (128 B), `0x1e0940..0x1e0980` (64 B), `0x1e0b40..0x1e0c00` (192 B), `0x1e0c80..0x1e0cc0` (64 B), `0x68c1c0..0x68c200` (64 B), `0x68e0c0..0x68e100` (64 B), `0xbc3400..0xbc3440` (64 B), `0xbc3480..0xbc3580` (256 B) |
 
-## Skipped bodies (8 of 16)
+## Skipped bodies (5 of 16)
 
 | Model | Firmware | Reason |
 |---|---|---|
 | `ILCE-1` | `4.00` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1e5ab0`). |
 | `ILCE-1M2` | `4.00` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1fafe4`). |
 | `ILCE-7CR` | `2.01` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1f91b4`). |
-| `ILCE-7RM5` | `4.00` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1f10de`; Wave 3A/4B only ported `desqueeze_af`). |
 | `ILCE-9M3` | `4.00` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1fb8c0`). |
-| `ILME-FX2` | `1.01` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1fa39c`; Wave 3A/4B only ported `desqueeze_af`). |
 | `ILME-FX6` | `6.02` | `picture_ratio` signature absent (no match in `cpapp-b.bin`). |
-| `ZV-E10M2` | `1.02` | No verified `hdmi32`/`hdmi32_pro` port yet (`picture_ratio` signature at `0x1e07ac`; Wave 3A/4B only ported `desqueeze_af`). |
 
 ## Verification notes
 
