@@ -356,8 +356,18 @@ pub struct Identity {
 }
 
 fn identify_msc(f: &Found) -> Result<Identity, Error> {
-    let mut t = open(f)?;
-    let (m, log) = modelinfo::query_model(t.as_mut())?;
+    #[cfg(target_os = "macos")]
+    let (m, log) = {
+        let mut t = native::NativeTransport::open(&f.info)?;
+        let res = modelinfo::query_model(&mut t);
+        t.release_capture();
+        res?
+    };
+    #[cfg(not(target_os = "macos"))]
+    let (m, log) = {
+        let mut t = open(f)?;
+        modelinfo::query_model(t.as_mut())?
+    };
     Ok(Identity {
         route: Route::MassStorage,
         usb_id: (f.vid, f.pid),

@@ -150,10 +150,13 @@ describe("the loader runner", () => {
   it("sends the report's link with an install only, and logs the try's verdict", async () => {
     const link = "https://github.com/ArcaneLantern/arcane-lantern-patch-kit/issues/12";
     const { calls } = await runOnce({ job: "install", model: "ILCE-7M4", firmware: "6.02", reportLink: ` ${link} ` }, OUTCOME);
-    expect(calls[0].args.request).toEqual({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: null, reportLink: link, appPid: null });
+    expect(calls[0].args.request).toEqual({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: null, reportLink: link, appPid: null, devOverride: false });
     // Developer mode: a typed key and the process id the try's report names go with the install.
     const typed = await runOnce({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: "ab".repeat(32), appPid: 731 }, OUTCOME);
-    expect(typed.calls[0].args.request).toEqual({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: "ab".repeat(32), reportLink: null, appPid: 731 });
+    expect(typed.calls[0].args.request).toEqual({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: "ab".repeat(32), reportLink: null, appPid: 731, devOverride: false });
+    // Developer mode override: explicit opt-in is forwarded only for install.
+    const overridden = await runOnce({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: "ab".repeat(32), appPid: 731, devOverride: true }, OUTCOME);
+    expect(overridden.calls[0].args.request).toEqual({ job: "install", model: "ILCE-7M4", firmware: "6.02", cardKey: "ab".repeat(32), reportLink: null, appPid: 731, devOverride: true });
     const tried = await runOnce({ job: "try", model: "ILCE-7M4", firmware: "6.02", reportLink: link }, OUTCOME);
     expect(tried.calls[0].args.request).toEqual({ job: "try", model: "ILCE-7M4", firmware: "6.02", cardKey: null });
     const verdict = { worked: true, keyId: "0011223344556677", ours: true, applied: 2, already: 0, skipped: 0, noSlot: 0, of: 2, appPid: 514, modules: [], end: null, why: "applied 2 of 2" };

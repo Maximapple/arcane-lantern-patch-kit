@@ -126,6 +126,10 @@ pub fn parse_answer(data: &[u8]) -> Result<ModelInfo, Error> {
     })
 }
 
+fn is_stall(e: &Error) -> bool {
+    matches!(e, Error::Transport(msg) if msg.to_ascii_lowercase().contains("stall"))
+}
+
 /// One phase of the query: its data, or `None` when the camera still answered busy at `until`.
 fn phase(
     t: &mut dyn Transport,
@@ -135,15 +139,27 @@ fn phase(
 ) -> Result<Option<Vec<u8>>, Error> {
     let block = command_block();
     loop {
-        let data = if read {
+        let (data, stalled) = if read {
             t.write(&cbw(&block, BUFFER as u32, true))?;
-            t.read(BUFFER)?
+            match t.read(BUFFER) {
+                Ok(d) => (d, false),
+                Err(e) if is_stall(&e) => {
+                    t.clear_halt_in()?;
+                    (Vec::new(), true)
+                }
+                Err(e) => return Err(e),
+            }
         } else {
             t.write(&cbw(&block, BUFFER as u32, false))?;
             t.write(&request())?;
-            Vec::new()
+            (Vec::new(), false)
         };
         match status_or_sense(t)? {
+            None if stalled => {
+                return Err(Error::Transport(
+                    "mass storage: model query read stalled with OK status".into(),
+                ))
+            }
             None => return Ok(Some(data)),
             Some(SENSE_BUSY) => {
                 if Instant::now() >= until {
@@ -251,5 +267,107 @@ mod tests {
     fn key_names_only() {
         let p = b"<plist><dict><key>A</key><string>x</string><key> B </key><integer>1</integer></dict></plist>";
         assert_eq!(plist_key_names(p), vec!["A", "B"]);
+    }
+
+    #[test]
+    fn stalled_read_clears_halt_reads_busy_sense_and_retries() {
+        use std::collections::VecDeque;
+
+        struct Mock {
+            reads: VecDeque<Result<Vec<u8>, Error>>,
+            cleared: usize,
+        }
+        impl Transport for Mock {
+            fn write(&mut self, _: &[u8]) -> Result<(), Error> {
+                Ok(())
+            }
+            fn read(&mut self, _: usize) -> Result<Vec<u8>, Error> {
+                self.reads
+                    .pop_front()
+                    .unwrap_or_else(|| Err(Error::Transport("unexpected read".into())))
+            }
+            fn vendor_out(&mut self, _: u8, _: u16, _: u16) -> Result<(), Error> {
+                Ok(())
+            }
+            fn product_id(&self) -> u16 {
+                0x0e72
+            }
+            fn clear_halt_in(&mut self) -> Result<(), Error> {
+                self.cleared += 1;
+                Ok(())
+            }
+        }
+
+        let ok_csw = || {
+            let mut b = vec![0u8; 13];
+            b[..4].copy_from_slice(b"USBS");
+            b
+        };
+        let fail_csw = || {
+            let mut b = ok_csw();
+            b[12] = 1;
+            b
+        };
+        let mut busy_sense = vec![0u8; 18];
+        busy_sense[2] = 0x09;
+        busy_sense[12] = 0x81;
+        busy_sense[13] = 0x81;
+
+        let plist = b"<plist><key>Version</key></plist>";
+        let model = b"ZV-E1";
+        let code = [0x00u8, 0x32, 0x85, 0x42, 0x30];
+        let mut body = Vec::new();
+        body.extend_from_slice(&(plist.len() as u32).to_le_bytes());
+        body.extend_from_slice(plist);
+        body.extend_from_slice(&0u32.to_le_bytes());
+        body.push(model.len() as u8);
+        body.extend_from_slice(model);
+        body.extend_from_slice(&code);
+        let mut answer = Vec::new();
+        answer.extend_from_slice(&(body.len() as u32).to_le_bytes());
+        answer.extend_from_slice(&[0u8; 12]);
+        answer.extend_from_slice(&body);
+
+        let mut mock = Mock {
+            reads: VecDeque::from([
+                Err(Error::Transport("bulk read: endpoint stalled".into())),
+                Ok(fail_csw()),
+                Ok(busy_sense),
+                Ok(ok_csw()),
+                Ok(answer),
+                Ok(ok_csw()),
+            ]),
+            cleared: 0,
+        };
+        let mut said = Vec::new();
+        let got = phase(
+            &mut mock,
+            true,
+            &mut |s| said.push(s),
+            Instant::now() + Duration::from_secs(2),
+        )
+        .expect("recovers after stall + SENSE_BUSY");
+        assert_eq!(mock.cleared, 1);
+        assert!(said.iter().any(|s| s.contains("busy")));
+        let info = parse_answer(&got.expect("data")).expect("parses");
+        assert_eq!(info.model, "ZV-E1");
+        assert_eq!(info.model_code, "0032854230");
+
+        let mut bad_mock = Mock {
+            reads: VecDeque::from([
+                Err(Error::Transport("bulk read: endpoint stalled".into())),
+                Ok(ok_csw()),
+            ]),
+            cleared: 0,
+        };
+        let err = phase(
+            &mut bad_mock,
+            true,
+            &mut |_| {},
+            Instant::now() + Duration::from_secs(2),
+        )
+        .unwrap_err();
+        assert_eq!(bad_mock.cleared, 1);
+        assert!(err.text().contains("stalled with OK status"), "{}", err.text());
     }
 }
