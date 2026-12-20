@@ -5,8 +5,12 @@
   "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
   "version": "1.0.0",
   "category": "display",
-  "summary": "RAM-only Waveform V2 CP payload/MMU-stub staging and AP/CP hook guards for ILCE-7M4 6.02 and ILCE-7RM5 4.00 (no UXC menu row; live hooks need runtime CP XN=1->0 and AP env init).",
-  "authors": [{ "name": "Maximapple" }],
+  "summary": "RAM-only Waveform V2 CP payload/MMU-stub staging and AP/CP hook guards for ILCE-7M4 6.02, ILCE-7RM5 4.00, and ILCE-7CM2 2.01 (no UXC menu row; live hooks need runtime CP XN=1->0 and AP env init).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
   "licence": "GPL-3.0-only",
   "based_on": [
     {
@@ -28,12 +32,26 @@
       "url": "https://github.com/hearts-ace/sony-a7r5-custom-firmware",
       "licence": "GPL-3.0-only",
       "changes": "Ported strictly RAM-only with disjoint CP/AP caves for ILCE-7RM5 4.00 (a7rv-open-gate-test@862e054)."
+    },
+    {
+      "what": "Waveform V2 RAM-only port (ILCE-7CM2 2.01)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Synced verified waveform2_a7cii_v1 (a7cii-open-gate-test@760c15c) CP staging payloads, MMU unlock stub, and read-only AP/CP hook guards."
     }
   ],
   "class": "code",
-  "when": ["session", "wake"],
-  "routes": ["card", "ram"],
-  "requires": { "core_api": 4 },
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
   "resources": [
     {
       "name": "wfm2-cp-mmu-stub-a7iv",
@@ -58,10 +76,38 @@
       "file": "resources/wfm2_cp_ram_a7rv.bin",
       "type": "bin",
       "sha256": "085052099dd4a552f720408d1930266a9ed652fc86d6b8e984f74c4366c7d674"
+    },
+    {
+      "name": "wfm2-cp-mmu-stub-a7cii",
+      "file": "resources/wfm2_cp_mmu_stub_a7cii.bin",
+      "type": "bin",
+      "sha256": "20b43fa6ed93bb73f8d0dbf46e076e6451d5fc4fc9d66d9b3663b352c21e0c43"
+    },
+    {
+      "name": "wfm2-cp-ram-a7cii",
+      "file": "resources/wfm2_cp_ram_a7cii.bin",
+      "type": "bin",
+      "sha256": "878c470a99e098326204be49ca8fb855fd1be7081f72cd8879ad95c6279c116c"
     }
   ],
   "targets": [
-    { "model": "ILCE-7M4", "firmware": "6.02", "file": "targets/ILCE-7M4_6.02.json", "status": "emulated" },
-    { "model": "ILCE-7RM5", "firmware": "4.00", "file": "targets/ILCE-7RM5_4.00.json", "status": "emulated" }
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated"
+    }
   ]
 }

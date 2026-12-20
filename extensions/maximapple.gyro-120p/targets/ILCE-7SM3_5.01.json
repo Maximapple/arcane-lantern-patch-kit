@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7SM3",
+  "firmware": "5.01",
+  "version_txt": "39183_16.2026041504",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "gyro120_s3_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xcc6c4",
+          "bytes": "e1f8ff543f4001716088447ac0feff54"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xcc6dc",
+          "bytes": "c1ffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xcc6d8",
+          "old": "89feff54",
+          "new": "f4ffff17"
+        }
+      ]
+    }
+  ]
+}

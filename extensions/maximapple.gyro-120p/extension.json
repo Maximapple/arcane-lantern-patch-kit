@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.gyro-120p",
+  "name": "4K 100p/120p Gyro Metadata (SD Unlock)",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Removes the 60p cap in libmpr.so mpr::GetLmbMlogRecStatus for SD cards (DeviceType == 3) so LmbMlog gyroscope/accelerometer metadata stays enabled up to 120p (RAM-only, single instruction).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Wave 12B libmpr.so GetLmbMlogRecStatus 4K 100p/120p gyro metadata analysis and RAM-only steps",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged single-instruction libmpr.so writes for ILCE-7SM3 5.01, ILME-FX3 7.02, ILME-FX3A 2.02, and ZV-E1 2.02 as an alext/1 extension."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Single-instruction libmpr.so mpr::GetLmbMlogRecStatus gate (a7siii-open-gate-test@563880d)."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Single-instruction libmpr.so mpr::GetLmbMlogRecStatus gate (fx3-open-gate-test@509028c)."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Single-instruction libmpr.so mpr::GetLmbMlogRecStatus gate (fx3-open-gate-test@509028c)."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Single-instruction libmpr.so mpr::GetLmbMlogRecStatus gate (zve1-open-gate-test@2dc01b3)."
+    }
+  ]
+}

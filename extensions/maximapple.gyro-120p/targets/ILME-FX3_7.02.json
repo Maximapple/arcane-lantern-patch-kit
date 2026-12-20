@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX3",
+  "firmware": "7.02",
+  "version_txt": "39180_21.2025122503",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "gyro120_fx3_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xcb004",
+          "bytes": "61f9ff543f4001716088447a20ffff54"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xcb01c",
+          "bytes": "c5ffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xcb018",
+          "old": "e9feff54",
+          "new": "f7ffff17"
+        }
+      ]
+    }
+  ]
+}
