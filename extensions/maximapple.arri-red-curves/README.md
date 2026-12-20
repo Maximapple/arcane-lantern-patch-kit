@@ -39,8 +39,8 @@ Because the `look` option gates both modules mutually exclusively (`if: { option
 
 ```sh
 node tools/alext/alext.mjs check extensions/maximapple.arri-red-curves
-node tools/alext/alext.mjs build extensions/maximapple.arri-red-curves --route ram --target ILCE-7M4@6.02 --opt look=arri
-node tools/alext/alext.mjs build extensions/maximapple.arri-red-curves --route ram --target ILCE-7M4@6.02 --opt look=red
+node tools/alext/alext.mjs build extensions/maximapple.arri-red-curves --route ram --target ILCE-7M4@6.02 --set maximapple.arri-red-curves:look=arri
+node tools/alext/alext.mjs build extensions/maximapple.arri-red-curves --route ram --target ILCE-7M4@6.02 --set maximapple.arri-red-curves:look=red
 ```
 
 ## Credit and licence
