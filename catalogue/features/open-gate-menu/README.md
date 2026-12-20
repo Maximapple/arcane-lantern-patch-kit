@@ -43,6 +43,24 @@ stopped), in the kit's order, and puts them back in the reverse order. No menu y
 state that has not failed on a camera), the A7C (no open-gate state) and the A7 III (no start-up loader). `loader/DESIGN.md`
 section 29 has the details.
 
+**Rebuilding the blocks (`src/design2hdr.py`).** `src/ogmenu.py` reads the kit's `expected_{dmm,mp,sites,words}_*.h` tables.
+`src/design2hdr.py` converts modding design JSONs into those headers (with optional `--guards-json` / `--record-json` sidecars for
+minimal design JSONs that omit RAM guards or a stored drive-parameter record, and `--av-tables` for table-style `av-cam.bin`/`libmpr.so`
+guards). After the `CLOCK_BOOTTIME` + SMP atomic seqlock update to `src/menu.c`, **12/13 bodies** rebuild cleanly inside `core_api 4`'s
+`61440` B `code` slot limit with `non_code_eq=True` and `ptr_eq=True`:
+
+- **11/13** bodies have full `expected_*.h` headers in their kit trees (`ILCE-6700`, `ILCE-7CM2`, `ILCE-7RM5`, `ILCE-7SM3`,
+  `ILME-FX2`, `ILME-FX3`, `ILME-FX30`, `ILME-FX3A`, `ILME-FX6`, `ZV-E1`, `ZV-E10M2`).
+- **`ILCE-7M4 6.02`** (12th body) rebuilds cleanly via `src/design2hdr.py` from its 11 regenerated headers + 2 existing `expected_mp_*.h`
+  headers (`ogmenu_v7` 36,336 B / `ogmenu_pal_v7` 33,408 B, both within the 36,864 B alloc) and passes Unicorn `emu_block.py`
+  (`ntsc`: 198/198, `pal`: 168/168).
+- **`ILCE-7CR 2.01`** is the **sole remaining missing body**: all 5 `expected_*.h` headers are missing (`expected_mp_ogfile2560_hs_s_a7cr_v2.h`,
+  `expected_mp_ogfilesi2560_a7cr_v1.h`, `expected_sites_ogsq_a7cr_v1.h`, `expected_words_lcdfill_a7cr_v1.h`,
+  `expected_words_outsz2560_a7cr_v1.h`) and no `a7cr` design JSONs are present in the workspace.
+
+All 13 prebuilt `open-gate-menu.json` files and the `ILCE-7M4 6.02` 2026-12-17 camera run record remain untouched until `ILCE-7CR 2.01`
+headers are supplied.
+
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
     python catalogue/features/open-gate-menu/recipe.py build ILCE-7M4/6.02 --firmware <extracted update> --inputs inputs.json
