@@ -509,6 +509,16 @@ pub fn run_prepared(
     p: &Prepared,
     emit: &dyn Fn(LoaderEvent),
 ) -> LoaderOutcome {
+    run_prepared_with_cancel(t, keys, p, None, emit)
+}
+
+fn run_prepared_with_cancel(
+    t: &mut dyn Transport,
+    keys: &dyn KeySource,
+    p: &Prepared,
+    cancel: Option<&std::sync::atomic::AtomicBool>,
+    emit: &dyn Fn(LoaderEvent),
+) -> LoaderOutcome {
     let opts = StepOptions {
         expect_deviceinfo: p.known.clone(),
         ..Default::default()
@@ -522,7 +532,15 @@ pub fn run_prepared(
     let mut judged = 0;
     let mut judge_step = |n: usize, item: &PlanItem, r: &StepReport| {
         judged = n;
-        let v = judge(p.job, &item.name, r);
+        let mut v = judge(p.job, &item.name, r);
+        if matches!(v, Verdict::Done(_))
+            && n < count
+            && cancel.is_some_and(|c| c.load(std::sync::atomic::Ordering::SeqCst))
+        {
+            v = Verdict::Stop(
+                "Stopped after this step, as asked. Nothing after it was sent.".into(),
+            );
+        }
         let (state, said) = match &v {
             Verdict::Done(t) => ("done", t.clone()),
             Verdict::Soft(t) | Verdict::Stop(t) => ("failed", t.clone()),
@@ -577,11 +595,13 @@ pub fn fetch_prepared(
     for line in &r.log {
         emit(LoaderEvent::Log { line: line.clone() });
     }
-    let (ok, code, message) = match (&r.stopped, &r.result, r.is_final) {
-        (Some(e), _, _) => (false, "STOPPED", e.text().to_string()),
-        (None, None, _) => (false, "STEP_REFUSED", "There is no report on the camera: it was switched off fully (battery out) since the try, or the report was read and deleted already.".to_string()),
-        (None, Some(_), false) => (false, "STEP_REFUSED", "The try's report is not finished yet: the gate is still at work. Try again in a minute; it stays on the camera.".to_string()),
-        (None, Some(_), true) => (true, "OK", "The try's report was read and deleted from the camera.".to_string()),
+    let (ok, code, message) = match (&r.stopped, &r.result, r.is_final, r.result_cleared) {
+        (Some(e), _, _, _) => (false, "STOPPED", e.text().to_string()),
+        (None, None, _, _) => (false, "STEP_REFUSED", "There is no report on the camera: it was switched off fully (battery out) since the try, or the report was read and deleted already.".to_string()),
+        (None, Some(_), false, _) => (false, "STEP_REFUSED", "The try's report is not finished yet: the gate is still at work. Try again in a minute; it stays on the camera.".to_string()),
+        (None, Some(_), true, Some(true)) => (true, "OK", "The try's report was read and deleted from the camera.".to_string()),
+        (None, Some(_), true, Some(false)) => (true, "OK", "The try's report was read and saved here, but could not be deleted from the camera: cold boot the camera (battery out for 10 seconds) before the next try.".to_string()),
+        (None, Some(_), true, None) => (true, "OK", "The try's report was read and saved here, but deletion from the camera was not confirmed: cold boot before the next try.".to_string()),
     };
     emit(LoaderEvent::Step {
         index: 0,
@@ -789,7 +809,14 @@ pub struct LoaderRequest {
     /// this computer's own key the core takes it from the kept try instead.
     #[serde(default)]
     pub app_pid: Option<u32>,
+    /// Explicit developer-mode override permitting a typed-key install without a kept RAM-only try (RULES.md §5.7).
+    #[serde(default)]
+    pub dev_override: bool,
 }
+
+/// Shared cancellation flag toggled by `loader_cancel` and checked between plan steps.
+#[derive(Clone, Default)]
+pub struct CancelFlag(pub std::sync::Arc<std::sync::atomic::AtomicBool>);
 
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -843,33 +870,66 @@ fn ready(app: &tauri::AppHandle, card_key: Option<&str>) -> Result<Ready, Refusa
     })
 }
 
+/// Enforce RULES.md §5.6/§5.7 before any install job talks to the camera.
+/// Returns the camera application's process id to pass to the install library.
+fn resolve_install_pid(
+    request: &LoaderRequest,
+    typed: bool,
+    key: Option<[u8; 32]>,
+    tries: &crate::trial::Tries,
+    emit: &dyn Fn(LoaderEvent),
+) -> Result<Option<u32>, Refusal> {
+    if request.job != Job::Install {
+        return Ok(None);
+    }
+    let key = key.ok_or_else(|| {
+        refusal(
+            "STEP_REFUSED",
+            "Install needs a card key: make one in the Card step first. Nothing was sent.",
+        )
+    })?;
+    let id = crate::card::info_of(&key).key_id;
+    let check = crate::trial::install_allowed(
+        tries,
+        &request.model,
+        &request.firmware,
+        &id,
+        request.report_link.as_deref(),
+    );
+    if !typed {
+        return check.map(Some).map_err(|m| refusal("STEP_REFUSED", m));
+    }
+    // A typed card key still requires a verified RAM-only try unless the caller explicitly sets dev_override (RULES.md §5.7).
+    if let Ok(pid) = check {
+        return Ok(Some(pid));
+    }
+    if request.dev_override {
+        let pid = request.app_pid.filter(|p| (2..=32767).contains(p)).ok_or_else(|| {
+            refusal(
+                "STEP_REFUSED",
+                "Developer override install needs a valid camera application process id (2-32767). Nothing was sent.",
+            )
+        })?;
+        emit(LoaderEvent::Log {
+            line: "Developer override: bypassing kept RAM-only try check per RULES.md §5.7".into(),
+        });
+        return Ok(Some(pid));
+    }
+    Err(refusal(
+        "STEP_REFUSED",
+        check.unwrap_err(),
+    ))
+}
+
 fn job_on_camera(
     app: &tauri::AppHandle,
     request: &LoaderRequest,
+    cancel: &std::sync::atomic::AtomicBool,
     emit: &dyn Fn(LoaderEvent),
 ) -> Result<LoaderOutcome, Refusal> {
     let r = ready(app, request.card_key.as_deref())?;
-    // The owner's rule for installing with the app, with this computer's own key (src/trial.rs): its answer is the camera
-    // application's process id the kept try names. A typed key (developer mode) brings its own.
-    let mut app_pid = None;
-    if request.job == Job::Install && !r.typed {
-        let key = r
-            .key
-            .ok_or_else(|| refusal("STEP_REFUSED", "Install needs this computer's card key: make one in the Card step first. Nothing was sent."))?;
-        let id = crate::card::info_of(&key).key_id;
-        app_pid = Some(
-            crate::trial::install_allowed(
-                &crate::trial::Tries::new(r.store.dir()),
-                &request.model,
-                &request.firmware,
-                &id,
-                request.report_link.as_deref(),
-            )
-            .map_err(|m| refusal("STEP_REFUSED", m))?,
-        );
-    } else if request.job == Job::Install {
-        app_pid = request.app_pid;
-    }
+    let tries = crate::trial::Tries::new(r.store.dir());
+    let app_pid = resolve_install_pid(request, r.typed, r.key, &tries, emit)?;
     let p = prepare(
         request.job,
         &request.model,
@@ -888,7 +948,7 @@ fn job_on_camera(
         ),
     });
     let mut t = open_service(&p.model, p.job.writes(), emit)?;
-    Ok(run_prepared(t.as_mut(), &r.keys, &p, emit))
+    Ok(run_prepared_with_cancel(t.as_mut(), &r.keys, &p, Some(cancel), emit))
 }
 
 fn fetch_on_camera(
@@ -949,18 +1009,27 @@ fn fetch_on_camera(
     Ok(o)
 }
 
+/// Ask the running loader job to stop after the step currently talking to the camera finishes.
+#[tauri::command]
+pub fn loader_cancel(cancel: tauri::State<'_, CancelFlag>) {
+    cancel.0.store(true, std::sync::atomic::Ordering::SeqCst);
+}
+
 /// One of the loader's jobs on the connected camera. The interface asks the person first for every job that writes.
 #[tauri::command]
 pub async fn loader_run(
     app: tauri::AppHandle,
+    cancel: tauri::State<'_, CancelFlag>,
     request: LoaderRequest,
     on_event: tauri::ipc::Channel<LoaderEvent>,
 ) -> Result<LoaderOutcome, String> {
+    let flag = cancel.0.clone();
+    flag.store(false, std::sync::atomic::Ordering::SeqCst);
     tauri::async_runtime::spawn_blocking(move || {
         let emit = |e: LoaderEvent| {
             let _ = on_event.send(e);
         };
-        job_on_camera(&app, &request, &emit).unwrap_or_else(Into::into)
+        job_on_camera(&app, &request, &flag, &emit).unwrap_or_else(Into::into)
     })
     .await
     .map_err(|e| format!("The loader step stopped: {e}"))
@@ -1639,6 +1708,119 @@ mod tests {
         assert!(o.message.contains("no report"));
         // The starter's own report is whole but is not the gate's.
         assert!(!gate_report_is_final(&report("start SPAWNED\n")));
+    }
+
+    #[test]
+    fn typed_card_key_install_requires_kept_try_or_explicit_dev_override() {
+        let dir = std::env::temp_dir().join(format!(
+            "alpk_loader_h2_{}_{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        let tries = crate::trial::Tries::new(&dir);
+        let key_id = crate::card::info_of(&KEY).key_id;
+        let base_req = |dev_override: bool, app_pid: Option<u32>, report_link: Option<&str>| LoaderRequest {
+            job: Job::Install,
+            model: MODEL.into(),
+            firmware: FW.into(),
+            card_key: Some("07".repeat(32)),
+            report_link: report_link.map(str::to_string),
+            app_pid,
+            dev_override,
+        };
+        // 1. Typed key without dev_override and without kept try must be refused (H-2).
+        let err = resolve_install_pid(&base_req(false, Some(514), None), true, Some(KEY), &tries, &|_| {}).unwrap_err();
+        assert!(err.message.contains("RAM-only try"), "{}", err.message);
+        // 2. Typed key with dev_override and missing/invalid app_pid must be refused.
+        assert!(resolve_install_pid(&base_req(true, None, None), true, Some(KEY), &tries, &|_| {}).is_err());
+        assert!(resolve_install_pid(&base_req(true, Some(1), None), true, Some(KEY), &tries, &|_| {}).is_err());
+        // 3. Typed key with explicit dev_override and valid app_pid is allowed and logged.
+        let logs = std::cell::RefCell::new(Vec::<String>::new());
+        let pid = resolve_install_pid(&base_req(true, Some(514), None), true, Some(KEY), &tries, &|e| {
+            if let LoaderEvent::Log { line } = e {
+                logs.borrow_mut().push(line);
+            }
+        })
+        .unwrap();
+        assert_eq!(pid, Some(514));
+        assert!(logs.borrow().iter().any(|l| l.contains("Developer override")));
+        // 4. Typed key without dev_override succeeds when a matching kept try and valid report link exist.
+        tries
+            .keep(crate::trial::TryRecord {
+                model: MODEL.into(),
+                firmware: FW.into(),
+                key_id,
+                when_utc: 1,
+                report_sha256: "ab".repeat(32),
+                applied: 1,
+                of: 1,
+                app_pid: Some(731),
+            })
+            .unwrap();
+        let link = format!("{}42", crate::trial::ISSUES);
+        let pid = resolve_install_pid(&base_req(false, Some(514), Some(&link)), true, Some(KEY), &tries, &|_| {}).unwrap();
+        assert_eq!(pid, Some(731), "must use kept try's app_pid");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn fetch_reports_honestly_when_result_deletion_fails() {
+        let (starter, known) =
+            prepare_fetch(MODEL, FW, Some(KEY), &installable(), &index(false), &Made).unwrap();
+        struct NoDeleteResult(SimCamera);
+        impl Transport for NoDeleteResult {
+            fn vendor_out(&mut self, req: u8, val: u16, idx: u16) -> Result<(), Error> {
+                self.0.vendor_out(req, val, idx)
+            }
+            fn product_id(&self) -> u16 {
+                self.0.product_id()
+            }
+            fn write(&mut self, data: &[u8]) -> Result<(), Error> {
+                // Keep result file intact across delete so fetch_session observes result_cleared == Some(false).
+                let saved = self.0.files.get(guard::RESULT_PATH).cloned();
+                let res = self.0.write(data);
+                if let Some(s) = saved {
+                    self.0.files.insert(guard::RESULT_PATH.to_vec(), s);
+                }
+                res
+            }
+            fn read(&mut self, max_len: usize) -> Result<Vec<u8>, Error> {
+                self.0.read(max_len)
+            }
+        }
+        let mut inner = SimCamera::new(0x0336, HashKind::Sha256);
+        let gate = "algate 1.9 build x: the gate of ArcaneLantern Boot 1.9, RAM-ONLY\napplied 9 of 10\n";
+        inner.files.insert(guard::RESULT_PATH.to_vec(), report(gate));
+        let mut t = NoDeleteResult(inner);
+        let o = fetch_prepared(&mut t, &TestKeys::made_up(), starter, &known, &|_| {});
+        assert!(o.ok && o.final_report);
+        assert!(
+            !o.message.contains("and deleted from the camera"),
+            "must not falsely claim deletion: {}",
+            o.message
+        );
+        assert!(
+            o.message.contains("could not be deleted"),
+            "must warn deletion failed: {}",
+            o.message
+        );
+    }
+
+    #[test]
+    fn run_prepared_with_cancel_stops_before_next_step() {
+        let p = prepare(Job::Try, MODEL, FW, Some(KEY), None, &installable(), &index(false), &Made).unwrap();
+        let mut c = SimCamera::new(0x0336, HashKind::Sha256);
+        c.result_text = report("DONE: part 1 of 2 is on the RAM disk\n");
+        let cancel = std::sync::atomic::AtomicBool::new(true);
+        let o = run_prepared_with_cancel(&mut c, &TestKeys::made_up(), &p, Some(&cancel), &|_| {});
+        assert!(!o.ok);
+        assert_eq!(o.done, 0);
+        assert_eq!(o.steps.len(), 1, "must stop after step 1 without sending step 2");
+        assert!(o.message.contains("Stopped after this step"), "{}", o.message);
     }
 
     #[test]

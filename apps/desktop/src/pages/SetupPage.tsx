@@ -129,6 +129,9 @@ export function SetupPage() {
     setInstalled(null);
     setFetched(null);
     setTriedAt(null);
+    setLastRun(null);
+    setAsk(null);
+    setReplace(null);
   }, [bodyFw]);
 
   const cameraReady = cameraKnown && offer !== "none";
@@ -181,8 +184,8 @@ export function SetupPage() {
     }
     setCardDir(dir);
     const card: WrittenCard = { features: list, modules: r.modules, tryOut, sequence: r.sequence, path: r.path, date: today() };
-    // A new try card is a new try: its verdict, mark and report are the next try's.
-    update(ck, tryOut ? { tryCard: card, verdict: null, triedOn: null, marked: false, reportLink: "" } : { everyday: card });
+    // A new try card is a new try: its everyday card, verdict, mark and report are the next try's.
+    update(ck, tryOut ? { tryCard: card, everyday: null, verdict: null, triedOn: null, marked: false, reportLink: "" } : { everyday: card });
     toast.success(tryOut ? "The try card is written" : "The card for every start is written", {
       description: `${r.path}: ${r.modules.length} module(s)${app ? "" : " (demo: nothing was written)"}${r.topFolder ? "" : ". That folder is not a drive's top folder: the camera reads ALANTERN.BIN from the card's top folder only."}`,
     });

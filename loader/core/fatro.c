@@ -173,7 +173,10 @@ int fat_find(const struct fat_io *io, const char *name, struct fat_file *f, u8 *
                 }
                 if (f->size == 0) { f->first = 0; return FAT_OK; }
                 if (f->first < 2 || f->first - 2 >= io->clusters) return FAT_E_FORMAT;
-                if (f->contiguous && (f->size + io->cluster - 1) / io->cluster > io->clusters - (f->first - 2)) return FAT_E_FORMAT;
+                if (f->contiguous) {
+                    u64 avail = (u64)(io->clusters - (f->first - 2)) * io->cluster;
+                    if (f->size > avail) return FAT_E_FORMAT;
+                }
                 return FAT_OK;
             }
         }

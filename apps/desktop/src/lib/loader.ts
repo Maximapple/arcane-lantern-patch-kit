@@ -87,6 +87,8 @@ export interface LoaderRequest {
   /** Install with a typed card key (developer mode): the camera application's process id the try's report names. With
    *  this computer's own key the core takes it from the kept try. */
   appPid?: number;
+  /** Explicit developer-mode override permitting a typed-key install without a kept RAM-only try (RULES.md §5.7). */
+  devOverride?: boolean;
 }
 
 /** A process id as the loader takes it: 2 to 32767, no leading zero. */
@@ -151,14 +153,21 @@ export function loaderRunner(req: LoaderRequest, onOutcome?: (o: LoaderOutcome) 
   return async ({ onEvent, signal }: { onEvent: (e: RunEvent) => void; signal: AbortSignal }): Promise<void> => {
     const stamp = () => new Date().toTimeString().slice(0, 8);
     const log = (line: string) => onEvent({ kind: "log", line: `${stamp()}  ${line}` });
-    signal.addEventListener("abort", () => log("Stop asked: the session on the camera ends first; nothing after it is sent."), { once: true });
     const { invoke, channel } = core ?? TAURI_CORE;
+    signal.addEventListener(
+      "abort",
+      () => {
+        log("Stop asked: the session on the camera ends first; nothing after it is sent.");
+        if (req.job !== "fetch") void invoke("loader_cancel", {}).catch(() => {});
+      },
+      { once: true },
+    );
     const ch = channel();
     ch.onmessage = (e: LoaderEvent) => (e.kind === "log" ? log(e.line) : onEvent({ kind: "step", index: e.index, state: e.state }));
     try {
       const request = { model: req.model, firmware: req.firmware, cardKey: req.cardKey?.trim() || null };
       // Only an install carries the report's link: the core holds an install with the app's own key to it.
-      const link = req.job === "install" ? { reportLink: req.reportLink?.trim() || null, appPid: req.appPid ?? null } : {};
+      const link = req.job === "install" ? { reportLink: req.reportLink?.trim() || null, appPid: req.appPid ?? null, devOverride: req.devOverride ?? false } : {};
       const o =
         req.job === "fetch"
           ? await invoke<LoaderOutcome>("loader_fetch", { request, onEvent: ch })

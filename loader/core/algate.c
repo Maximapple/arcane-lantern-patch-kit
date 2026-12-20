@@ -591,7 +591,9 @@ static int make_counter(const char *name)
 {
     i64 fd = sc(NR_openat, ctr, (i64)name, O_WRONLY | O_CREAT | O_EXCL, 0600, 0, 0);
     if (fd < 0) return 0;
+    if (sc(NR_fsync, fd, 0, 0, 0, 0, 0) < 0) { sys_close(fd); return 0; }
     sys_close(fd);
+    if (sc(NR_fsync, ctr, 0, 0, 0, 0, 0) < 0) return 0;
     return 1;
 }
 
@@ -1384,7 +1386,7 @@ static int cp_runs_undo(u32 n_runs, u32 m)
         slot += 2 * ll;
     }
     if (slot > cp_buflen) return 1;
-    for (u32 k = 0; k < n_runs; k++) {
+    for (u32 k = n_runs; k-- > 0;) {
         u32 ll = runs[k].ll;
         if (runs[k].module < m || !runs[k].wrote) continue;
         for (u32 j = 0; j < ll; j++) { cpbuf[runs[k].slot + j] = want[k][j]; cpbuf[runs[k].slot + ll + j] = 0xee; }
@@ -1742,7 +1744,7 @@ static int counters_again(void)
     nc = counter("nocard");
     if (n1 < 0 || n2 < 0 || nc < 0) removal("a counter is neither absent nor an empty file (Rule C)");
     if (n1 || n2) removal("a try note is there that this gate did not leave (Rule C)");
-    if (take_note(0)) { stamp(); line("  the try note could not be made: nothing put back at this switch-on"); return 1; }
+    if (take_note(0)) removal("the try note could not be made before putting WAKE modules back (Rule C)");
     return 0;
 }
 
@@ -1781,7 +1783,7 @@ static int pass(const struct alb_view *vp, int again)
     mem_fd = sys_open(app_mem, O_RDWR | O_CLOEXEC, 0);
     if (mem_fd < 0) BAIL("!! the camera application's memory cannot be opened: nothing applied");
     if (!again) {
-        if (take_note(0)) end("!! the try note could not be made: nothing applied");
+        if (take_note(0)) { pass_close(); removal("the try note could not be made (Rule C)"); }
 #ifdef AL_RAM_TEST
         if (need) have_slots = take_slots();                          /* the slots of this battery session, or INJECT */
 #else

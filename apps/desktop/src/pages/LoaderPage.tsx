@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleX, FileText, FlaskConical, HardDrive, ScanSearch, ShieldCheck, ShieldExclamationPoint, Trash, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -53,6 +53,21 @@ export function LoaderPage() {
   const [typed, setTyped] = useState("");
   const [last, setLast] = useState<{ job: LoaderJob; outcome: LoaderOutcome } | null>(null);
   const [tried, setTried] = useState(false);
+  const bodyFw = `${body.model}/${firmware}`;
+  const bodyFwRef = useRef(bodyFw);
+  bodyFwRef.current = bodyFw;
+
+  // Reset camera-specific state whenever the selected body or firmware changes (H-4).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the selected camera changes
+  useEffect(() => {
+    setRead(null);
+    setLast(null);
+    setTried(false);
+    setAppPid("");
+    setConfirm(null);
+    setTyped("");
+  }, [bodyFw]);
+
   const state = read ?? demoState;
   const keyOk = isCardKey(cardKey);
   const pidOk = isAppPid(appPid);
@@ -69,19 +84,28 @@ export function LoaderPage() {
   const canInstall = dev && !unread && !ramOnly && (!app || (offer === "install" && keyOk && pidOk));
   const canRemove = dev && !unread && (!app || onCamera);
 
-  const run = (job: LoaderJob, title: string) =>
-    startLoaderJob(
-      { job, model: body.model, firmware, cardKey: keyOk ? cardKey : undefined, appPid: pidOk ? Number(appPid.trim()) : undefined },
+  const run = (job: LoaderJob, title: string, devOverride = false) => {
+    const startedFor = bodyFw;
+    return startLoaderJob(
+      {
+        job,
+        model: body.model,
+        firmware,
+        cardKey: keyOk ? cardKey : undefined,
+        appPid: pidOk ? Number(appPid.trim()) : undefined,
+        devOverride: devOverride || undefined,
+      },
       {
         title,
         onOutcome: (outcome) => {
+          if (bodyFwRef.current !== startedFor) return;
           setLast({ job, outcome });
           const report = outcomeReport(outcome);
           const facts = job === "status" && report ? statusFacts(report) : null;
           if (facts) setRead(facts.loader === "other" ? "differs" : facts.loader);
         },
         onDone: (r) => {
-          if (!r.ok) return;
+          if (!r.ok || bodyFwRef.current !== startedFor) return;
           if (job === "try") setTried(true);
           // The screen changes only when the run ended well: a stopped or refused run leaves it as it was.
           if (job === "install") (app ? setRead : setDemoState)("installed");
@@ -89,6 +113,7 @@ export function LoaderPage() {
         },
       },
     );
+  };
 
   const hero = {
     absent: { icon: HardDrive, tone: "text-muted-foreground", ring: "ring-border", title: "Not installed", text: "The camera starts stock. RAM patches work without the loader." },
@@ -318,7 +343,7 @@ export function LoaderPage() {
                 <Input id="typed" value={typed} onChange={(e) => setTyped(e.target.value)} className="font-mono" autoComplete="off" />
               </div>
               <DialogFooter>
-                <Button variant="ghost" onClick={() => setConfirm(null)}>
+                <Button variant="ghost" onClick={() => (setConfirm(null), setTyped(""))}>
                   Cancel
                 </Button>
                 <Button
@@ -328,7 +353,7 @@ export function LoaderPage() {
                     const c = confirm;
                     setConfirm(null);
                     setTyped("");
-                    run(c, { try: "Trying the loader in RAM", install: "Installing the loader", remove: "Removing the loader" }[c]);
+                    run(c, { try: "Trying the loader in RAM", install: "Installing the loader", remove: "Removing the loader" }[c], dev && c === "install" && keyOk && pidOk);
                   }}
                 >
                   {{ try: "Try in RAM", install: "Install", remove: "Remove" }[confirm]}

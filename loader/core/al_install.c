@@ -261,20 +261,33 @@ static void run(void)
 #if MODE == 1
 static u8 staged[GATE_LEN + 16];                     /* the gate as the put steps left it on the RAM disk */
 
-/* Written under another name, synced, read back, compared, renamed. */
+/* Written under another name, synced, read back, compared, renamed, parent folder synced. */
 static int place(const char *to, const u8 *bytes, u64 n, int mode)
 {
     static u8 back[GATE_LEN + 4096];
     static char tmp[96];
-    i64 fd, w;
+    i64 fd, dfd, w, s;
+    const char *slash = 0;
     if (n > sizeof back || !join(tmp, sizeof tmp, to, ".new")) return 0;
     fd = sys_open(tmp, O_WRONLY | O_CREAT | O_TRUNC, mode);
     if (fd < 0) return 0;
     w = n ? sys_write(fd, bytes, n) : 0;
-    sc(NR_fsync, fd, 0, 0, 0, 0, 0);
+    s = w == (i64)n ? sc(NR_fsync, fd, 0, 0, 0, 0, 0) : -1;
     sys_close(fd);
-    if (w != (i64)n || slurp(tmp, back, sizeof back) != (i64)n || !same(back, bytes, n)) { sys_unlink(tmp); return 0; }
+    if (w != (i64)n || s < 0 || slurp(tmp, back, sizeof back) != (i64)n || !same(back, bytes, n)) { sys_unlink(tmp); return 0; }
     if (sc(NR_renameat, AT_FDCWD, (i64)tmp, AT_FDCWD, (i64)to, 0, 0) < 0) { sys_unlink(tmp); return 0; }
+    for (const char *p = to; *p; p++) if (*p == '/') slash = p;
+    if (slash) {
+        u64 dn = (u64)(slash - to);
+        if (dn == 0) { tmp[0] = '/'; tmp[1] = 0; }
+        else if (dn < sizeof tmp) { for (u64 i = 0; i < dn; i++) tmp[i] = to[i]; tmp[dn] = 0; }
+        else return 0;
+        dfd = sys_open(tmp, O_RDONLY | O_DIRECTORY, 0);
+        if (dfd < 0) return 0;
+        s = sc(NR_fsync, dfd, 0, 0, 0, 0, 0);
+        sys_close(dfd);
+        if (s < 0) return 0;
+    }
     return 1;
 }
 

@@ -182,7 +182,7 @@ int app_where(const struct app *a, u32 name, u64 addr, u64 len, u64 *at, u32 *pe
         return APP_OK;
     }
     /* core API 4: the zero tail the core names, past a segment that ends inside a page: still the file's mapping, at the file's offset */
-    if (a->tail_hi[name] && addr >= a->tail_lo[name] && len <= a->tail_hi[name] - addr) {
+    if (a->tail_hi[name] && addr >= a->tail_lo[name] && addr < a->tail_hi[name] && len <= a->tail_hi[name] - addr) {
         for (u32 i = 0; i < a->img[name].n_load; i++) {
             u64 v = a->img[name].load[i].vaddr, fs = a->img[name].load[i].filesz, ms = a->img[name].load[i].memsz;
             if (fs != ms || v + ms != a->tail_lo[name] || ((v + ms + 0xfff) & ~0xfffULL) != a->tail_hi[name]) continue;

@@ -91,7 +91,7 @@ NAMES = {24: "dup3", 34: "mkdirat", 35: "unlinkat", 38: "renameat", 43: "statfs"
          173: "getppid", 175: "geteuid", 215: "munmap", 220: "clone", 221: "execve", 222: "mmap", 260: "wait4"}
 
 # ---------------------------------------------------------------- what each file may call and name
-GATE_CALLS = {"openat", "close", "read", "write", "getdents64", "newfstatat", "fstat", "unlinkat", "renameat", "chdir", "lseek", "pread64",
+GATE_CALLS = {"openat", "close", "read", "write", "getdents64", "newfstatat", "fstat", "fsync", "unlinkat", "renameat", "chdir", "lseek", "pread64",
               "pwrite64", "mmap", "munmap", "nanosleep", "setitimer", "clock_gettime", "setsid", "rt_sigaction", "rt_sigprocmask",
               "sched_getscheduler", "sched_setscheduler", "geteuid", "getpid", "getppid", "exit_group"}
 GATE_PATHS = {"/tmp_wbshd/al.lock", "/tmp_wbshd/al.pass", "/proc/uptime", "/proc/mounts", "/proc", "/proc/", "/proc/udm/upm_bootmode", "/maps", "/cmdline", "/stat",
@@ -104,8 +104,8 @@ RAM_PATHS = {"/tmp_wbshd/readcheck_result.txt", "/tmp_wbshd/al_result.tmp", "/tm
              "/tmp_wbshd/alboot/owner.pub", "/tmp_wbshd/alboot/alhook.so", "/etc/ld.so.preload", "/tmp_wbshd/al_ram.lock", "/etc/alboot/algate",
              "/tmp_wbshd/alboot/app.pid", "/etc/alboot", "/tmp_wbshd", "/tmp_wbshd/al_report.txt", "/tmp_wbshd/al_ram_report.txt",
              "/tmp_wbshd/al_ram_report.tmp"} | {"/" + n for n in APP_FILES}   # the application's id is handed over
-HOOK = {"calls": {"openat", "close", "read", "write", "unlinkat", "dup3", "setsid", "sched_setscheduler", "clone", "execve", "wait4", "exit_group"},
-        "paths": {"/tmp_wbshd/al.claim", "/tmp_wbshd/al.gate", "/tmp_wbshd/al.log", "/etc/alboot/algate", "/dev/null"}}
+HOOK = {"calls": {"openat", "close", "read", "write", "unlinkat", "renameat", "dup3", "setsid", "sched_setscheduler", "clone", "execve", "wait4", "exit_group"},
+        "paths": {"/tmp_wbshd/al.claim", "/tmp_wbshd/al.gate", "/tmp_wbshd/al.gate.tmp", "/tmp_wbshd/al.log", "/etc/alboot/algate", "/dev/null"}}
 PROBE = {"calls": {"openat", "close", "read", "write", "getdents64", "newfstatat", "readlinkat", "lseek", "statfs", "geteuid"},
          "paths": {"/tmp_wbshd/readcheck_result.txt", "/proc/uptime", "/dev", "/sys/class/block", "/sys/class/mmc_host", "/sys/class/nvme",
                    "/sys/bus/platform/drivers", "/proc/partitions", "/proc/devices", "/proc/mounts", "/etc", "/tmp_wbshd"}}
