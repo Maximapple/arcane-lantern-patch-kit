@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-9M3",
+  "firmware": "4.00",
+  "version_txt": "32005_07.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lens_af_a9m3",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb2fe16",
+          "bytes": "41f22830c0f2bd1000787047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb2fe16",
+          "old": "41f22830",
+          "new": "00207047"
+        }
+      ]
+    }
+  ]
+}

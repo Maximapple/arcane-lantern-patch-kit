@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "version_txt": "31182_15.2025122501",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "wifi_5ghz_unlock",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libWlanResource.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libWlanResource.so",
+          "addr": "0xa578",
+          "bytes": "80018052a014a072"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libWlanResource.so",
+          "addr": "0xa588",
+          "bytes": "a30f41397f740071"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libNetService.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libNetService.so",
+          "addr": "0x7c000",
+          "bytes": "a014a072fd030091"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libWlanResource.so",
+          "addr": "0xa580",
+          "old": "18e7ff97a0feff37",
+          "new": "63008052a30f0139"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libNetService.so",
+          "addr": "0x7bff8",
+          "old": "fd7bbda960018052",
+          "new": "20008052c0035fd6"
+        }
+      ]
+    }
+  ]
+}

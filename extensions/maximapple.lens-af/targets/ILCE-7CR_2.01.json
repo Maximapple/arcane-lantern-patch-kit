@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7CR",
+  "firmware": "2.01",
+  "version_txt": "32013_05.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lens_af_a7cr",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa98ed0",
+          "bytes": "49f64110c0f2b11000787047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa98ed0",
+          "old": "49f64110",
+          "new": "00207047"
+        }
+      ]
+    }
+  ]
+}

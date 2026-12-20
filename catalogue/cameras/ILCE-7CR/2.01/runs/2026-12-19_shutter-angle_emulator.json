@@ -1,0 +1,21 @@
+{
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "shutter-angle",
+ "design": "shutter_angle_cr",
+ "date": "2026-12-19",
+ "on": "emulator",
+ "who": "Maximapple (contributor)",
+ "route": null,
+ "result": "passes",
+ "seen": "All 174 appFw.so patch sites and stock bytes verified against ILCE-7CR 2.01 appFw.so (sha256 6848096ac8c0c736dd084ee813215c2937c055908c36660cf274ba7249db608e) via catalogue.py check --firmware-root; ported shutterangle3_cr_v1 (50/50 sites matched, RX cave 0x01648000..0x01648e00 in .rela.dyn ABS64 with 0 ADRP refs, RW .bss 0x09880000 with 0 ADRP refs, exact .rodata UI IDs 0x02066026/0x0200a0c2/0x0200a0b3) passed offline Unicorn ARM64 emulation (A1-A5). Not yet run on a camera.",
+ "ref": "ported from a7cii-open-gate-test feat/shutterangle3-a7cii (shutterangle3_c2_v1) to ILCE-7CR 2.01"
+}

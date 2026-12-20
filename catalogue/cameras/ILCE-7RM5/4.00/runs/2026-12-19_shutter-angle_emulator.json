@@ -1,0 +1,21 @@
+{
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "shutter-angle",
+ "design": "shutter_angle_a7r5",
+ "date": "2026-12-19",
+ "on": "emulator",
+ "who": "Maximapple (contributor)",
+ "route": null,
+ "result": "passes",
+ "seen": "All 200 appFw.so patch sites and stock bytes verified against this firmware's appFw.so via catalogue.py check --firmware-root; source design (shutterangle3_a7r5_v1) passed offline Unicorn ARM64 emulation. Not yet run on a camera.",
+ "ref": "a7rv-open-gate-test feat/shutterangle3-a7rv (windows/tools/modding/designs/shutterangle3_a7r5_v1.json)"
+}

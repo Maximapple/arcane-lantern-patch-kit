@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lens_af_a6700",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa7d2d2",
+          "bytes": "44f21b50c0f2a61000787047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa7d2d2",
+          "old": "44f21b50",
+          "new": "00207047"
+        }
+      ]
+    }
+  ]
+}
