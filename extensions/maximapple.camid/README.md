@@ -24,7 +24,8 @@ In this `alext/1` package, the single runtime `.bss` inhibit byte (`old: 0x01 ->
 - Cinema Line bodies (`ILME-FX2`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, `ILME-FX6`) ship Camera ID / Reel Number natively.
 - `ILCE-1 4.00` & `ILCE-9M3 4.00`: no `REEL_NUMBER`, `BKID_APP_UPDATE_REQUIRED_XAVCS_FILE_NAME_REEL_NUMBER`, `FILE_NAME_FORMAT`, or `0xc9..0xd0` File Settings menu leaf in `appFw.so` (only `CAMERA_ID`/`CAMERA_POSITION` enum/BKID strings exist).
 - `ILCE-1M2 4.00`: File Settings leaf `0x5586dc8` (`0xc9..0xd0`), inhibit bypass `0x1aa20b0`, support array `0x47113e0`, and BKIDs `0x02cf18ef`/`0x02cf02a5` located; skipped pending exact model column-index proof & reel-scan skip branch verification.
-- `ILCE-6700`, `ZV-E10M2`: no verified `camid` port yet.
+- `ILCE-6700 2.00`: no Camera ID / Camera Position / Reel Number feature compiled in `appFw.so` (0 matches for `FILE_NAME_CAMID_CAMERA_ID`, `FILE_NAME_CAMID_CAMERA_POSITION`, `REEL_NUMBER`, `FILE_NAME_FORMAT`, `APP_UPDATE_REQUIRED_XAVCS_FILE_NAME_REEL`; only `asrid_func_xavcs_file_name_setting_*` auto-naming/titleprefix strings and `g_XAVCS_AUTO_NAMING_REEL` exist).
+- `ZV-E10M2 1.02`: skipped for the same reason as `ILCE-1 4.00` / `ILCE-9M3 4.00` — `appFw.so` contains `FILE_NAME_CAMID_CAMERA_ID` (27) and `FILE_NAME_CAMID_CAMERA_POSITION` (4) enum strings, but 0 matches for `REEL_NUMBER`, `APP_UPDATE_REQUIRED_XAVCS_FILE_NAME_REEL`, `XAVCS_FILE_NAME_REEL`, and `FILE_NAME_FORMAT` (only `g_XAVCS_AUTO_NAMING_REEL` matches `*reel*`).
 
 > **Chaining with `bkclamp3` (`maximapple.cine-ei`):** `camid_bkclamp_*` hooks `Backup_write@PLT+4` (`ldr x17, [x16, #got_off]`) on `ZV-E1`, `ILCE-7M4`, `ILCE-7CM2`, `ILCE-7CR`, and `ILCE-7SM3` (replaying `adrp x16; ldr x17; b STUB+8`) so it stacks cleanly with `bkclamp3` at `STUB+0` with **0 byte overlap**. On `ILCE-7RM5`, `camid_bkclamp_a7r5_v1` sits at `STUB+0` and chains directly into `bkclamp3_a7r5_v1` at `STUB+4`.
 
