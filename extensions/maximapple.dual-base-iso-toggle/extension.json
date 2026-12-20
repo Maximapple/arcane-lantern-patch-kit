@@ -18,6 +18,12 @@
       "by": "Maximapple",
       "licence": "GPL-3.0-only",
       "changes": "Packaged as alext/1 extension and ported to ILME-FX3A 2.02 (+0x44 cave BL relocations, +0x3c Backup hooks)."
+    },
+    {
+      "what": "Wave 11C dual-base-iso-toggle (ILCE-7M4, ILCE-7CM2, ILCE-6700, ILCE-7RM5, ZV-E10M2)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Synced 5 offline-emulated targets with disjoint Backup_write@PLT chain offsets."
     }
   ],
   "class": "code",
@@ -71,6 +77,41 @@
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->4000 toggle (q36/q37/q38, 5c2982a), Backup_write clamp."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->3200 toggle (Trash/Delete), Backup_write clamp at PLT+8."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->3200 toggle (Trash/Delete), Backup_write clamp at PLT+8."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+4."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+8."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+4."
     }
   ]
 }
