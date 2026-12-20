@@ -21,9 +21,10 @@ from support import C, CatalogueCopy, K  # noqa: E402
 class Platform(CatalogueCopy):
     def setUp(self):
         super().setUp()
-        # A body whose coprocessor facts are read (the cases below change them); the A7 IV is the first.
-        files = [p for p in sorted(self.root.glob("cameras/*/*/" + C.PLATFORM)) if C.load_json(p)["inputs"]["coprocessor"] is not None]
-        self.assertTrue(files, "the catalogue has no platform.json with the coprocessor's facts")
+        # A body whose coprocessor facts and windows are read (the cases below change them); the A7 IV is the first.
+        files = [p for p in sorted(self.root.glob("cameras/*/*/" + C.PLATFORM))
+                 if (C.load_json(p)["inputs"]["coprocessor"] or {}).get("windows")]
+        self.assertTrue(files, "the catalogue has no platform.json with coprocessor windows")
         self.file = self.rel(files[0])
 
     def cases(self, table):

@@ -28,7 +28,118 @@
    "paths": [],
    "seen": "Not read on a camera of this body yet: the RAM-only route only, until a camera's probe shows which device nodes the card driver makes."
   },
-  "coprocessor": null
+  "coprocessor": {
+   "read": [
+    "0x108000",
+    "0x10000000"
+   ],
+   "pool": [
+    "0x433400000",
+    "0x600000000"
+   ],
+   "avcam": {
+    "phys": "0x401000000",
+    "read": [
+     "0x38d000",
+     "0x390000"
+    ]
+   },
+   "windows": [],
+   "saved_areas": [
+    [
+     "0x30072",
+     "0x152b500",
+     "0x100"
+    ],
+    [
+     "0x30074",
+     "0x1572184",
+     "0x100"
+    ],
+    [
+     "0x300af",
+     "0x1572284",
+     "0x100"
+    ],
+    [
+     "0x30137",
+     "0x14b7bb8",
+     "0x80"
+    ],
+    [
+     "0x3015a",
+     "0x14b7c38",
+     "0x140"
+    ],
+    [
+     "0x30019",
+     "0x1572384",
+     "0x40"
+    ],
+    [
+     "0x30089",
+     "0x1572484",
+     "0x4"
+    ],
+    [
+     "0x3008a",
+     "0x15724a8",
+     "0x4"
+    ],
+    [
+     "0x3008b",
+     "0x15724ac",
+     "0x20"
+    ],
+    [
+     "0x3008c",
+     "0x1572488",
+     "0x20"
+    ],
+    [
+     "0x3008d",
+     "0x15724cc",
+     "0x4"
+    ],
+    [
+     "0x30146",
+     "0x15724d0",
+     "0x4"
+    ],
+    [
+     "0x30147",
+     "0x15724d4",
+     "0x4"
+    ],
+    [
+     "0x3008e",
+     "0x152b600",
+     "0x4"
+    ],
+    [
+     "0x30114",
+     "0x15724d8",
+     "0x4"
+    ],
+    [
+     "0xd004a",
+     "0x15269ce",
+     "0x20"
+    ],
+    [
+     "settings item 0x02a4000d (reloaded at start-up; colour tables at +0x66a0, 0x138 bytes)",
+     "0x12ad2e4",
+     "0x7000"
+    ]
+   ],
+   "dmm_object": {
+    "key": "0x24",
+    "size": "0x14",
+    "parent": "0x20",
+    "flag": "0x2"
+   },
+   "seen": "Derived from this body's unpacked firmware update (a1_400): pool and av-cam image address from 0800_appli/setting/kemco.txt; av-cam read window from av-cam.bin table guards (0x38de3c, 0x38fbb8); saved_areas from cpapp-b.bin backup table (16 BKIDs, lengths verified against 0110_backup CX88500_ALLLANG.bin) and save list item 0x02a4000d (0x12ad2e4, 0x7000 bytes, verified in CX88500_ALLLANG.bin). The application block (cf. ILCE-7M4 6.02 0x10fe5d0, 0xd14 bytes) is not yet located on this body from firmware files alone. DMM unit record offsets are the shared BIONZ XR layout (confirmed on ILCE-7M4 6.02); windows is empty: no coprocessor-write design has run on a camera of this body yet, so no coprocessor writes are permitted (av-cam read-only guards such as screen-cycle work)."
+  }
  },
  "files": {
   "appFw.so": "3363623b38b6b90432ca21ba11278a8fde21023c634a9ac19058986037683323",

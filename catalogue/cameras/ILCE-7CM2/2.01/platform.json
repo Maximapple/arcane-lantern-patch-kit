@@ -28,7 +28,113 @@
    "paths": [],
    "seen": "Not read on a camera of this body yet: the RAM-only route only, until a camera's probe shows which device nodes the card driver makes."
   },
-  "coprocessor": null
+  "coprocessor": {
+   "read": [
+    "0x108000",
+    "0x10000000"
+   ],
+   "pool": [
+    "0x430400000",
+    "0x500000000"
+   ],
+   "avcam": {
+    "phys": "0x401000000",
+    "read": [
+     "0x38f000",
+     "0x392000"
+    ]
+   },
+   "windows": [],
+   "saved_areas": [
+    [
+     "0x30072",
+     "0x1a533a4",
+     "0x100"
+    ],
+    [
+     "0x30074",
+     "0x1b1e033",
+     "0x100"
+    ],
+    [
+     "0x300af",
+     "0x1ac5644",
+     "0x100"
+    ],
+    [
+     "0x30137",
+     "0x1a53724",
+     "0x80"
+    ],
+    [
+     "0x3015a",
+     "0x1a537a4",
+     "0x140"
+    ],
+    [
+     "0x30019",
+     "0x1b1e133",
+     "0x40"
+    ],
+    [
+     "0x30089",
+     "0x1b1e173",
+     "0x4"
+    ],
+    [
+     "0x3008a",
+     "0x1b1e197",
+     "0x4"
+    ],
+    [
+     "0x3008b",
+     "0x1b1e19b",
+     "0x20"
+    ],
+    [
+     "0x3008c",
+     "0x1b1e177",
+     "0x20"
+    ],
+    [
+     "0x3008d",
+     "0x1b1e1bb",
+     "0x4"
+    ],
+    [
+     "0x30146",
+     "0x1b1e1bf",
+     "0x4"
+    ],
+    [
+     "0x30147",
+     "0x1b1e1c3",
+     "0x4"
+    ],
+    [
+     "0x3008e",
+     "0x1ac5744",
+     "0x4"
+    ],
+    [
+     "0x30114",
+     "0x1b1e1c7",
+     "0x4"
+    ],
+    [
+     "settings item 0x02a4000d (reloaded at start-up; colour tables at +0x66a0, 0x138 bytes)",
+     "0x17960b0",
+     "0x7000"
+    ]
+   ],
+   "dmm_object": {
+    "key": "0x24",
+    "size": "0x14",
+    "parent": "0x20",
+    "flag": "0x2"
+   },
+   "seen": "Derived from this body's unpacked firmware update (a7c2_201): pool and av-cam image address from 0800_appli/setting/kemco.txt; av-cam read window from av-cam.bin table guards (0x38f760, 0x39180c); saved_areas from cpapp-b.bin backup table (15 BKIDs, lengths verified against 0110_backup CX89700_ALLLANG.bin) and save rows item 0x02a4000d (0x17960b0, 0x7000 bytes, verified in CX89700_ALLLANG.bin). The application block (cf. ILCE-7M4 6.02 0x10fe5d0, 0xd14 bytes) is not yet located on this body from firmware files alone. DMM unit pool geometry (ws_units_at 0x107e0, 1408 x 80 B) matches open-gate-menu for this body; windows is empty: no coprocessor-write design has run on a camera of this body yet, so no coprocessor writes are permitted (av-cam read-only guards such as screen-cycle work)."
+  }
  },
  "files": {
   "appFw.so": "2ea02f7ecbc5bb917316fe8ef4ce5ffd87eb66efaae78ba2ce11420552df539b",
