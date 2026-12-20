@@ -460,9 +460,9 @@ class Emu:
                     return mu.reg_write(X0, 0)
             mu.mem_write(off, data)
             return mu.reg_write(X0, cnt)
-        if n == 113:                                             # clock_gettime(CLOCK_MONOTONIC, ts)
+        if n == 113:                                             # clock_gettime(CLOCK_BOOTTIME, ts)
             clk, tp = self.r(0), self.r(1)
-            assert clk == 1, "unexpected clock id %d" % clk
+            assert clk == 7, "unexpected clock id %d" % clk
             if self.fail.get("clock"):
                 return mu.reg_write(X0, (-38) & 0xFFFFFFFFFFFFFFFF)
             sec, nsec = divmod(self.clock_ms, 1000)
@@ -1516,7 +1516,7 @@ def movie_cases(X, mk, case, names, n, A0):
 
 
 def cache_cases(X, mk, case, names, n, A0, fmt_ok):
-    """og_get() caching: repeated redraws within the monotonic TTL skip /dev/mem, dmm_alloc and sen_dma_transfer; menu entry
+    """og_get() caching: repeated redraws within the CLOCK_BOOTTIME TTL skip /dev/mem, dmm_alloc and sen_dma_transfer; menu entry
     (og_page_vis), commits, TTL expiry, clock failure and bad timestamps invalidate; errors, half states and mixed states are never cached."""
     F = X.F
     big = n - 1
@@ -1528,7 +1528,7 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     d = e.data()
     case("cache: repeat get within TTL returns %s with zero /dev/mem, alloc or DMA calls; gets increments" % names[big],
          v1 == big and v2 == big and d["gets"] == 2 and d["gerr"] == 0 and d["last"] == big
-         and (d["lv19"], d["lv16"], d["lv5"]) == (big, big, big) and d["cache"] == (1, big, 100_000)
+         and (d["lv19"], d["lv16"], d["lv5"]) == (big, big, big) and (d["cache"][0] & 1) == 1 and d["cache"][1:] == (big, 100_000)
          and not e.calls[c0:])
     # External change inside TTL returns cached value until TTL expires, then re-reads.
     for key in F.order:
@@ -1540,7 +1540,7 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     vm = e.call("og_get")
     case("cache: external change hidden within TTL, caught immediately at TTL expiry (1000 ms)",
          vh == big and not e.calls[c1:c2] and vm == 0 and any(c[0] == "xfer" for c in e.calls[c2:])
-         and e.data()["cache"] == (1, 0, 101_000) and e.released())
+         and (e.data()["cache"][0] & 1) == 1 and e.data()["cache"][1:] == (0, 101_000) and e.released())
     # og_page_vis() clears cache immediately (0 ms elapsed).
     for key in F.order:
         e.put(key, F.val[big][key])
@@ -1549,7 +1549,7 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     c3 = len(e.calls)
     vv = e.call("og_get")
     case("cache: og_page_vis() clears the cache immediately (fresh read with 0 ms elapsed)",
-         vv == big and any(c[0] == "xfer" for c in e.calls[c3:]) and e.data()["cache"][0] == 1)
+         vv == big and any(c[0] == "xfer" for c in e.calls[c3:]) and (e.data()["cache"][0] & 1) == 1)
     # Commit clears and re-populates on success: next og_get() is a cache hit.
     e = mk(state=0, fmt=fmt_ok(big))
     assert e.call("og_get") == 0
@@ -1557,7 +1557,7 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     c4 = len(e.calls)
     vg = e.call("og_get")
     case("cache: successful commit updates the cache so the immediate redraw og_get() is a hit",
-         r == 1 and vg == big and not e.calls[c4:] and e.data()["cache"] == (1, big, 100_000))
+         r == 1 and vg == big and not e.calls[c4:] and (e.data()["cache"][0] & 1) == 1 and e.data()["cache"][1:] == (big, 100_000))
     # Refused commit clears the cache so the next og_get() re-reads.
     e.call("og_commit", A0 + n)                              # E_ALIAS
     c5 = len(e.calls)
@@ -1578,7 +1578,7 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     c7 = len(e.calls)
     vh2 = e.call("og_get")
     case("cache: half state (not repaired) is never cached",
-         vh1 == 0 and vh2 == 0 and e.data()["cache"][0] == 0 and any(c[0] == "xfer" for c in e.calls[c7:]))
+         vh1 == 0 and vh2 == 0 and (e.data()["cache"][0] & 1) == 0 and any(c[0] == "xfer" for c in e.calls[c7:]))
     # Half state after TTL expiry triggers wake_repair even without leaving the menu.
     e = mk(state=big, fmt=fmt_ok(big), screen="stock")
     assert e.call("og_get") == big
@@ -1588,14 +1588,14 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     e.clock_ms += 1000
     vw = e.call("og_get")
     case("cache: half state after TTL expiry triggers wake_repair and leaves cache cleared until next clean read",
-         vw == big and e.levels() == {l: big for l in L} and e.data()["wake"] == 0x101 and e.data()["cache"][0] == 0)
+         vw == big and e.levels() == {l: big for l in L} and e.data()["wake"] == 0x101 and (e.data()["cache"][0] & 1) == 0)
     # Mixed non-half state is never cached.
     e = mk(levels={L19: 0, L16: big, L5: big}, fmt=fmt_ok(big))
     vm1 = e.call("og_get")
     c8 = len(e.calls)
     vm2 = e.call("og_get")
     case("cache: mixed state (levels disagree) is never cached",
-         vm1 == big and vm2 == big and e.data()["cache"][0] == 0 and any(c[0] == "xfer" for c in e.calls[c8:]))
+         vm1 == big and vm2 == big and (e.data()["cache"][0] & 1) == 0 and any(c[0] == "xfer" for c in e.calls[c8:]))
     # busy flag skips cache.
     e = mk(state=big, fmt=fmt_ok(big))
     assert e.call("og_get") == big
@@ -1603,13 +1603,20 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     c9 = len(e.calls)
     e.call("og_get")
     case("cache: busy flag set skips the cache", any(c[0] == "xfer" for c in e.calls[c9:]))
+    # Even (in-progress) generation skips cache.
+    e = mk(state=big, fmt=fmt_ok(big))
+    assert e.call("og_get") == big
+    e.mu.mem_write(DATA + 0x3E0, struct.pack("<I", 2))
+    c9b = len(e.calls)
+    e.call("og_get")
+    case("cache: even seqlock generation (writer in progress) skips the cache", any(c[0] == "xfer" for c in e.calls[c9b:]))
     # clock_gettime failure fails open (never caches stale state).
     e = mk(state=big, fmt=fmt_ok(big), fail={"clock": True})
     assert e.call("og_get") == big
     c10 = len(e.calls)
     e.call("og_get")
     case("cache: clock_gettime failure fails open (cache not used, fresh read every call)",
-         e.data()["cache"][0] == 0 and any(c[0] == "xfer" for c in e.calls[c10:]))
+         (e.data()["cache"][0] & 1) == 0 and any(c[0] == "xfer" for c in e.calls[c10:]))
     # Backward clock jump / corrupted future stamp invalidates cleanly.
     e = mk(state=big, fmt=fmt_ok(big))
     assert e.call("og_get") == big
@@ -1617,8 +1624,8 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     c11 = len(e.calls)
     vb = e.call("og_get")
     case("cache: clock behind stored timestamp refreshes cleanly",
-         vb == big and any(c[0] == "xfer" for c in e.calls[c11:]) and e.data()["cache"] == (1, big, 100_000))
-    # Boot-time timestamp 0 works properly (valid flag is separate from stamp).
+         vb == big and any(c[0] == "xfer" for c in e.calls[c11:]) and (e.data()["cache"][0] & 1) == 1 and e.data()["cache"][1:] == (big, 100_000))
+    # Boot-time timestamp 0 works properly (odd generation is separate from stamp).
     e = mk(state=big, fmt=fmt_ok(big))
     e.clock_ms = 0
     assert e.call("og_get") == big
@@ -1626,7 +1633,7 @@ def cache_cases(X, mk, case, names, n, A0, fmt_ok):
     e.clock_ms = 500
     v0 = e.call("og_get")
     case("cache: timestamp 0 ms right after boot hits cache properly",
-         v0 == big and not e.calls[c12:] and e.data()["cache"] == (1, big, 0))
+         v0 == big and not e.calls[c12:] and (e.data()["cache"][0] & 1) == 1 and e.data()["cache"][1:] == (big, 0))
 
 
 def run(body_path, firmware, table_dirs, families=None, verbose=True):

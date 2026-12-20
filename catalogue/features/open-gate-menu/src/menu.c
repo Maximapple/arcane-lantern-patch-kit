@@ -984,13 +984,26 @@ __attribute__((noinline)) static u32 install(void)
 #define CACHE_AT 0x3e0
 #define CACHE_TTL_MS 1000u
 #define NR_CLOCK_GETTIME 113
-#define CLK_MONOTONIC 1
+#define CLK_BOOTTIME 7
 static volatile u32 *cache_words(void) { return (volatile u32 *)(H.data + CACHE_AT); }
-static void cache_clear(void) { cache_words()[0] = 0; }
-static long mono_ms(void)
+/* Invalidate the cache slot atomically by advancing the generation to a fresh even (invalid) value,
+ * preventing any concurrent cache_put() from publishing a stale pre-invalidation value. */
+static void cache_clear(void)
+{
+    volatile u32 *c = cache_words();
+    for (;;) {
+        u32 g = __atomic_load_n(&c[0], __ATOMIC_RELAXED);
+        u32 next_even = (g & 1u) ? (g + 1u) : (g + 2u);
+        if (__atomic_compare_exchange_n(&c[0], &g, next_even, 0, __ATOMIC_RELEASE, __ATOMIC_RELAXED))
+            return;
+    }
+}
+/* Use CLOCK_BOOTTIME (7), matching loader/core/algate.c, so suspend/sleep time counts toward TTL expiry.
+ * Returns -1 on error so callers fail open and read live rather than falling back to CLOCK_MONOTONIC. */
+static long boot_ms(void)
 {
     long ts[2] = { 0, 0 };
-    if (sc2(NR_CLOCK_GETTIME, CLK_MONOTONIC, (long)ts) != 0) return -1;
+    if (sc2(NR_CLOCK_GETTIME, CLK_BOOTTIME, (long)ts) != 0) return -1;
     if (ts[0] < 0 || ts[1] < 0 || ts[1] >= 1000000000L || (u64)ts[0] > 0x7fffffffffffffffUL / 1000UL - 1UL) return -1;
     return (long)((u64)ts[0] * 1000UL + (u64)ts[1] / 1000000UL);
 }
@@ -1074,19 +1087,25 @@ u32 og_cond(void) { return 1; }
 
 /* Cache for og_get(): avoids reopening /dev/mem, allocating a DMA buffer and running synchronous sen_dma_transfer reads on every
  * menu redraw while scrolling Movie Settings. Data page +0x3e0..0x3ef (immediately before wake at +0x3f0):
- *   [0] valid (1 when holding a clean settled state), [1] state (0..NST-1), [2..3] CLOCK_MONOTONIC ms stamp (u64, lo/hi).
+ *   [0] seqlock generation (even = invalid / updating, odd = valid), [1] state (0..NST-1), [2..3] CLOCK_BOOTTIME ms stamp (u64, lo/hi).
  * Only clean settled states (r == E_OK, all three levels equal and < NST) are cached; errors, half states and mixed/unknown states
- * never are. Expires after CACHE_TTL_MS of awake time, cleared on og_page_vis() and at commit_core() entry (updated on r == E_OK),
- * left cleared after wake_repair, and skipped when clock_gettime(CLOCK_MONOTONIC) fails. */
+ * never are. Expires after CACHE_TTL_MS including time spent suspended, cleared on og_page_vis() and at commit_core() entry
+ * (updated on r == E_OK), left cleared after wake_repair, and skipped when clock_gettime(CLOCK_BOOTTIME) fails. */
 static u32 cache_get(volatile struct data *d, u32 *out)
 {
     volatile u32 *c = cache_words();
-    if (!c[0] || c[1] >= NST || wake_word()[1]) return 0;
-    long now = mono_ms();
+    u32 g1 = __atomic_load_n(&c[0], __ATOMIC_ACQUIRE);
+    if (!(g1 & 1u) || __atomic_load_n(&wake_word()[1], __ATOMIC_ACQUIRE)) return 0;
+    u32 s = __atomic_load_n(&c[1], __ATOMIC_RELAXED);
+    u32 lo = __atomic_load_n(&c[2], __ATOMIC_RELAXED);
+    u32 hi = __atomic_load_n(&c[3], __ATOMIC_RELAXED);
+    __atomic_thread_fence(__ATOMIC_ACQUIRE);
+    u32 g2 = __atomic_load_n(&c[0], __ATOMIC_RELAXED);
+    if (g1 != g2 || s >= NST) return 0;
+    long now = boot_ms();
     if (now < 0) return 0;
-    u64 stamp = (u64)c[2] | (u64)c[3] << 32;
+    u64 stamp = (u64)lo | ((u64)hi << 32);
     if ((u64)now < stamp || (u64)now - stamp >= CACHE_TTL_MS) return 0;
-    u32 s = c[1];
     d->lv[0] = d->lv[1] = d->lv[2] = s;
     d->last = s;
     d->gerr = E_OK;
@@ -1096,14 +1115,19 @@ static u32 cache_get(volatile struct data *d, u32 *out)
 static void cache_put(u32 s)
 {
     if (s >= NST) return;
-    long now = mono_ms();
+    long now = boot_ms();
     if (now < 0) return;
     volatile u32 *c = cache_words();
-    c[0] = 0;
-    c[1] = s;
-    c[2] = (u32)(u64)now;
-    c[3] = (u32)((u64)now >> 32);
-    c[0] = 1u;
+    u32 g = __atomic_load_n(&c[0], __ATOMIC_RELAXED);
+    u32 even = (g & 1u) ? (g + 1u) : g;
+    u32 next_even = even + 2u;
+    if (!__atomic_compare_exchange_n(&c[0], &g, next_even, 0, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED))
+        return;
+    __atomic_store_n(&c[1], s, __ATOMIC_RELAXED);
+    __atomic_store_n(&c[2], (u32)(u64)now, __ATOMIC_RELAXED);
+    __atomic_store_n(&c[3], (u32)((u64)now >> 32), __ATOMIC_RELAXED);
+    u32 expected = next_even;
+    __atomic_compare_exchange_n(&c[0], &expected, next_even | 1u, 0, __ATOMIC_RELEASE, __ATOMIC_RELAXED);
 }
 
 /* +0x78: the value staged while browsing, else the cached settled state within CACHE_TTL_MS, else the state level 5 holds. */
