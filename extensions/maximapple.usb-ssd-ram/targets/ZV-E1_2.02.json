@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "usbssd_zv_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3ef78",
+          "bytes": "fd7bbaa9fd030091f35301a9f30300aa"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3efe4",
+          "old": "603640f9",
+          "new": "b60000d0"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3eff0",
+          "old": "160040f9",
+          "new": "d6b21491"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3f338",
+          "old": "4000a0d2",
+          "new": "0002a0d2"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3f340",
+          "old": "61008052",
+          "new": "015a8052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3f364",
+          "old": "00609052",
+          "new": "40409052"
+        }
+      ]
+    }
+  ]
+}

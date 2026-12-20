@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.arri-red-curves",
+  "name": "ARRI LogC4/AWG4 & RED Log3G10/RWG Curves",
+  "version": "1.0.0",
+  "category": "look",
+  "summary": "Replaces S-Log3 + S-Gamut3.Cine in coprocessor RAM with either ARRI LogC4 + AWG4 or RED Log3G10 v3 + RWG across 10 BIONZ XR bodies (Core API 4 cp space).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ARRI LogC4/AWG4 and RED Log3G10/RWG coprocessor RAM curve replacements",
+      "by": "zayday2255 / Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged all 10 verified BIONZ XR body curve sets (gamma + Table A gamut) as a single alext/1 Core API 4 extension with a look choice option."
+    }
+  ],
+  "class": "data",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "options": [
+    {
+      "id": "look",
+      "label": "Log Curve & Gamut",
+      "help": "Choose whether S-Log3 / S-Gamut3.Cine is replaced by ARRI LogC4 + AWG4 or RED Log3G10 v3 + RWG.",
+      "type": "choice",
+      "default": "arri",
+      "choices": [
+        {
+          "id": "arri",
+          "label": "ARRI LogC4 + AWG4"
+        },
+        {
+          "id": "red",
+          "label": "RED Log3G10 + RWG"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma + 39 Table A gamut words)."
+    }
+  ]
+}

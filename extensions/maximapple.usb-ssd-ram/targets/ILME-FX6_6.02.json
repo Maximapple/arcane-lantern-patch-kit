@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX6",
+  "firmware": "6.02",
+  "version_txt": "49186_18.2026091001",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "usbssd_fx6_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3eb2c",
+          "bytes": "fd7bbaa9fd030091f35301a9f30300aa"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3eb98",
+          "old": "603640f9",
+          "new": "96000090"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3eba4",
+          "old": "160040f9",
+          "new": "d67e3191"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3ed2c",
+          "old": "4000a0d2",
+          "new": "0002a0d2"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3ed3c",
+          "old": "61008052",
+          "new": "015a8052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libInfraMediaCommon.so",
+          "addr": "0x3ed64",
+          "old": "00609052",
+          "new": "40409052"
+        }
+      ]
+    }
+  ]
+}

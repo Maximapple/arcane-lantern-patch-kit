@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.ntsc-pal-popup-off",
+  "name": "NTSC/PAL Boot Popup Suppress",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Suppresses the Running in NTSC / Running in PAL boot modal popups in appFw.so rep_boot_controller::init across 10 BIONZ XR bodies (companion to hs10bit-caution-off).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "suppress_popups NTSC/PAL boot modal suppression (companion to hs10bit-caution-off)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged only the NTSC/PAL companion sites (2 branches + 5 guards per body) as an alext/1 extension without duplicating #8 hs10bit-caution-off."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x325/0x32d) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x36b/0x373) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x379/0x381) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x379/0x381) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x36c/0x374) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x379/0x381) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x300/0x308) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x300/0x308) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x353/0x35b) in rep_boot_controller::init (warm standby/resume cycles)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Suppresses NTSC/PAL boot modal popups (0x344/0x34c) in rep_boot_controller::init (warm standby/resume cycles)."
+    }
+  ]
+}
