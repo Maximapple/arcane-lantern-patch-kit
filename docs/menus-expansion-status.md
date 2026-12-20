@@ -1,6 +1,6 @@
 # Menus expansion status (`desqueeze-menu` and `screen-cycle`)
 
-Offline expansion pass (`feat/alpk-menus-expansion`) covering all 16 unpacked Sony firmwares. No `platform.json` and no file modified by `#7` (`feat/catalogue-matrix-fill`) or `#8` (`alpk_pr2_features`) was touched.
+Offline expansion pass (`feat/alpk-menus-expansion`) covering all 16 unpacked Sony firmwares. No `platform.json` and no file modified by `#7` (`feat/catalogue-matrix-fill`) or `#8` (`feat/catalogue-community-features`) was touched.
 
 ## Summary
 
