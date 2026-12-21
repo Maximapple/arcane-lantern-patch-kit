@@ -63,6 +63,10 @@
     "kind": "csel_no_id"
    },
    {
+    "at": "0x1d6a004",
+    "kind": "csel_alt_pair"
+   },
+   {
     "at": "0x1d6a0b0",
     "kind": "epilogue_ret"
    },
@@ -300,6 +304,28 @@
       "file": "appFw.so",
       "addr": "0x1d69fbc",
       "bytes": "60918052f35341a92000801afd7bc3a8c0035fd6"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1d6a000",
+      "bytes": "01898052"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1d6a004",
+      "old": "40858052",
+      "new": "60918052"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1d6a008",
+      "bytes": "f35341a92000801afd7bc3a8c0035fd6"
      },
      {
       "op": "guard",

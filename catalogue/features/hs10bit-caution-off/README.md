@@ -24,7 +24,7 @@ Every `getters` entry carries adjacent `guard` ops that do not overlap any other
 |---|---|---|---|
 | `epilogue_ret` | `mov w0, #<no_id>; b.ne at+4; mov w0, #<hs_id>; ldp x19,x20; ldp x29,x30; ret` | `at-8` (8B), `at+4` (12B) | 60 |
 | `csel_no_id` | `cmp; mov w1, #<hs_id>; mov w0, #<no_id>; ldp x19,x20; csel w0,w1,w0,eq; ldp x29,x30; ret` | `at-4` (4B), `at+4` (20B) | 30 |
-| `csel_alt_pair` | `mov w1, #<alt>; mov w0, #<hs_id>; ldp x19,x20; csel w0,w1,w0,eq\|hi; ldp x29,x30; ret` | `at-4` (4B), `at+4` (16B) | 23 |
+| `csel_alt_pair` | `mov w1, #<alt>; mov w0, #<hs_id>; ldp x19,x20; csel w0,w1,w0,eq\|hi; ldp x29,x30; ret` | `at-4` (4B), `at+4` (16B) | 24 |
 | `csel_alt_cmp` | `cmp; mov w1, #<hs_id>; mov w0, #<alt>; csel w0,w0,w1,hi; ldp x19,x20; ldp x29,x30; ret` | `at-4` (4B), `at+4` (20B) | 11 |
 | `csel_alt_eq_w0` | `cmp; mov w1, #<alt>; mov w0, #<hs_id>; csel w0,w0,w1,eq; ldp x19,x20; ldp x29,x30; ret` | `at-8` (8B), `at+4` (16B) | 3 |
 | `csel_alt_w20` | `cmp; mov w0, #<alt>; mov w20, #<hs_id>; csel w20,w20,w0,eq; mov w0,w20; ldr x21; ldp; ldp; ret` | `at-8` (8B), `at+4` (24B) | 12 |
@@ -35,7 +35,7 @@ Every `getters` entry carries adjacent `guard` ops that do not overlap any other
 | `ctor_bl_w3_gap1` | `mov w3, #<hs_id>; <non-w3 setup>; bl <ctor>` (`<ctor>` stores `w3` into `[x19+...]`) | `at+4` (8B), `target` (4B) | 25 |
 | `ctor_bl_w5` | `cbz x0, at+8; mov w5, #<hs_id>; bl <container_ctor>` (callee saves `w5` to `[x29+...]`) | `at-4` (4B), `at+4` (4B), `target` (4B) | 4 |
 
-Total anchored getter/constructor sites across all 15 bodies: **336**.
+Total anchored getter/constructor sites across all 15 bodies: **337**.
 
 ## Per-body breakdown
 
@@ -54,12 +54,10 @@ Total anchored getter/constructor sites across all 15 bodies: **336**.
 | `ILME-FX3/7.02` | `0x3bd` | `0x407` | 2 | 53 | 10 | 185 (120G+65W) | 4 `epilogue_ret`, 2 `csel_no_id`, 1 `csel_alt_eq_w0`, 1 `branch_to_epilogue`, 38 `ctor_bl_w3`, 6 `ctor_bl_w3_gap1`, 1 `ctor_bl_w5` |
 | `ILME-FX30/6.01` | `0x3bd` | `0x407` | 2 | 53 | 10 | 185 (120G+65W) | 4 `epilogue_ret`, 2 `csel_no_id`, 1 `csel_alt_eq_w0`, 1 `branch_to_epilogue`, 38 `ctor_bl_w3`, 6 `ctor_bl_w3_gap1`, 1 `ctor_bl_w5` |
 | `ILME-FX3A/2.02` | `0x3bd` | `0x407` | 2 | 53 | 10 | 185 (120G+65W) | 4 `epilogue_ret`, 2 `csel_no_id`, 1 `csel_alt_eq_w0`, 1 `branch_to_epilogue`, 38 `ctor_bl_w3`, 6 `ctor_bl_w3_gap1`, 1 `ctor_bl_w5` |
-| `ZV-E1/2.02` | `0x42a` | `0x48b` | 1 | 11 | 13 | 62 (37G+25W) | 4 `epilogue_ret`, 2 `csel_no_id`, 2 `csel_alt_pair`, 1 `csel_alt_cmp`, 1 `csel_alt_w20`, 1 `branch_to_epilogue` |
+| `ZV-E1/2.02` | `0x42a` | `0x48b` | 1 | 12 | 13 | 65 (39G+26W) | 4 `epilogue_ret`, 2 `csel_no_id`, 3 `csel_alt_pair`, 1 `csel_alt_cmp`, 1 `csel_alt_w20`, 1 `branch_to_epilogue` |
 | `ZV-E10M2/1.02` | `0x415` | `0x46d` | 1 | 12 | 13 | 65 (39G+26W) | 4 `epilogue_ret`, 2 `csel_no_id`, 3 `csel_alt_pair`, 1 `csel_alt_cmp`, 1 `csel_alt_w20`, 1 `branch_to_epilogue` |
 
-No existing site was dropped as a false positive; all 336 getter/constructor sites matched strict structural anchors (and scanning the entire first load segment of `ILCE-6700/2.00` and `ILME-FX3/7.02` rejected all other occurrences of `0x3e1` / `0x3bd`: 10/10 on A6700 and 32/32 on FX3).
-
-One additional unpatched `csel_alt_pair` candidate was noticed during the full-segment scan on `ZV-E1/2.02` (`0x1d6a004`, matching `ZV-E10M2/1.02` `0x1b8c944`). It is left out of this change so the site set remains unchanged pending review.
+No existing site was dropped as a false positive; all 337 getter/constructor sites match strict structural anchors (and scanning the entire first load segment of `ILCE-6700/2.00` and `ILME-FX3/7.02` rejected all other occurrences of `0x3e1` / `0x3bd`: 10/10 on A6700 and 32/32 on FX3). On `ZV-E1/2.02`, `0x1d6a004` (`csel_alt_pair` in `0x1d69fd4..0x1d6a018`) was confirmed to match `ZV-E10M2/1.02` `0x1b8c944` (`0x1b8c914..0x1b8c958`) instruction-for-instruction (including the 5 `R_AARCH64_RELATIVE` option-row table slots at matching row offsets) and added.
 
 ## Genuinely omitted / N/A (1/16)
 
@@ -67,7 +65,15 @@ One additional unpatched `csel_alt_pair` candidate was noticed during the full-s
 
 ## Testing status
 
-- **Not yet run on a real camera.**
+- **OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+- Emulated offline with Unicorn ARM64 (`src/emu_hs10bit_caution_off.py`), which executes all 15/15 bodies' stock vs patched `branches`, anchored `getters`/constructors, and verifies `option_rows` in memory:
+
+  ```sh
+  python catalogue/features/hs10bit-caution-off/src/emu_hs10bit_caution_off.py \
+      --firmware-root /path/to/extracted-firmwares
+  ```
+
+  (or set `AL_FIRMWARE_ROOT` instead of `--firmware-root`). Requires `unicorn`.
 - Checked offline with `catalogue/tools/catalogue.py check --firmware-root`, stdlib unit tests (`catalogue/tests/test_hs10bit_caution_off.py`), `loader/tests/test_records.py` (interpreter check on `ILCE-7M4/6.02`, `ILCE-6700/2.00`, `ILME-FX3/7.02`, `ZV-E1/2.02`), and `node tools/alext/alext.mjs check`.
 - `RECIPE["build"]` is a placeholder; maintainers replace it when merging (`CONTRIBUTING.md` rule 3).
 
