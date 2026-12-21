@@ -60,7 +60,7 @@ impl NativeTransport {
                 let (i, loc) = macos_takeover::take_over_and_claim(info, device)?;
                 (i, Some(loc))
             }
-            Err(e) => return Err(usb("claiming interface 0", e)),
+            Err(e) => return Err(claim_error(cfg!(target_os = "macos"), e)),
         };
         #[cfg(not(target_os = "macos"))]
         let iface = device
