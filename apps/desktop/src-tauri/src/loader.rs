@@ -681,6 +681,16 @@ impl From<Refusal> for LoaderOutcome {
     }
 }
 
+/// Whether a model string reported by the camera (from the model query or its USB product descriptor)
+/// matches the catalogue model `expected`.
+///
+/// Only aliases backed by unpacked firmware are listed: `ILME-FX6` 6.02 ships a single firmware image
+/// (`normalUsbDescriptors` includes `054c:0d21`) whose `0110_backup/SYSIPSX-DSLR/` tables cover both
+/// `CHAPLIN` (`ILME-FX6`) and `CHAPLINV`/`CHAPLINV_HIBIKI2` (`ILME-FX6V`).
+fn model_matches(observed: &str, expected: &str) -> bool {
+    observed == expected || matches!((observed, expected), ("ILME-FX6V", "ILME-FX6"))
+}
+
 /// Whom the camera says it is, in Mass Storage: its answer to the model query (`queried`), or, when it answered only busy
 /// (None), the product name of its USB descriptor. Ok: the line to log before it is switched to service mode. A job that
 /// writes needs one of the two to name `model`; one that only reads goes on without either, as the kits do.
@@ -693,13 +703,21 @@ fn model_check(
     use alpk_engine::usb::modelinfo::busy_text;
     let descriptor = descriptor.map(str::trim).filter(|d| !d.is_empty());
     match (queried, descriptor) {
-        (Some(m), _) if m != model => Err(refusal(
+        (Some(m), _) if !model_matches(m, model) => Err(refusal(
             "STEP_REFUSED",
             format!("The camera says it is a {m}, not the {model} this was set up for. Nothing was sent."),
         )),
-        (Some(m), _) => Ok(format!("The camera says it is a {m}; switching it to service mode")),
+        (Some(m), _) if m == model => {
+            Ok(format!("The camera says it is a {m}; switching it to service mode"))
+        }
+        (Some(m), _) => Ok(format!(
+            "The camera says it is a {m} (verified alias of {model}); switching it to service mode"
+        )),
         (None, Some(d)) if d == model => Ok(format!(
             "The camera did not answer the model query (busy); its USB descriptor names it a {d}: switching it to service mode"
+        )),
+        (None, Some(d)) if model_matches(d, model) => Ok(format!(
+            "The camera did not answer the model query (busy); its USB descriptor names it a {d} (verified alias of {model}): switching it to service mode"
         )),
         (None, _) if !writes => Ok(
             "The camera did not give its model (busy); this job writes nothing, so it goes on as the kits do, without it: switching it to service mode"
@@ -1100,6 +1118,56 @@ mod tests {
             assert!(model_check(None, d, MODEL, false)
                 .unwrap()
                 .contains("writes nothing"));
+        }
+    }
+
+    #[test]
+    fn verified_model_alias_ilme_fx6v_matches_only_ilme_fx6() {
+        assert!(model_matches("ILME-FX6V", "ILME-FX6"));
+        assert!(model_matches("ILME-FX6", "ILME-FX6"));
+
+        // Busy fallback via USB descriptor accepts ILME-FX6V for ILME-FX6 (with or without padding).
+        let line = model_check(None, Some(" ILME-FX6V "), "ILME-FX6", true).unwrap();
+        assert!(
+            line.contains("USB descriptor names it a ILME-FX6V")
+                && line.contains("verified alias of ILME-FX6"),
+            "{line}"
+        );
+
+        // Queried model also accepts ILME-FX6V for ILME-FX6.
+        let line = model_check(Some("ILME-FX6V"), Some("ILME-FX6V"), "ILME-FX6", true).unwrap();
+        assert!(
+            line.contains("ILME-FX6V") && line.contains("verified alias of ILME-FX6"),
+            "{line}"
+        );
+
+        // Other bodies and mismatched alias targets are still refused (both queried and descriptor).
+        for (observed, expected) in [
+            ("ILME-FX3", "ILME-FX6"),
+            ("ILME-FX30", "ILME-FX6"),
+            ("ILCE-7M4", "ILME-FX6"),
+            ("ILME-FX6V", "ILME-FX3"),
+            ("ILME-FX6V", "ILME-FX30"),
+            ("ILME-FX6V", "ILCE-7M4"),
+            ("ILME-FX6", "ILME-FX6V"),
+            ("ILME-FX6VK", "ILME-FX6"),
+            ("ILME-FX6T", "ILME-FX6"),
+        ] {
+            assert!(!model_matches(observed, expected), "{observed} vs {expected}");
+            assert_eq!(
+                model_check(Some(observed), Some(observed), expected, true)
+                    .unwrap_err()
+                    .code,
+                "STEP_REFUSED",
+                "queried {observed} vs {expected}"
+            );
+            assert_eq!(
+                model_check(None, Some(observed), expected, true)
+                    .unwrap_err()
+                    .code,
+                "STEP_REFUSED",
+                "descriptor {observed} vs {expected}"
+            );
         }
     }
 
