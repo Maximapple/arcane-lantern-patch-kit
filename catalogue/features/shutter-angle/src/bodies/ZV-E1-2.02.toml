@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ZV-E1 2.02.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ZV-E1"
+firmware = "2.02"
+design = "sa_slot_zve1"
+
+[config]
+mode_kind = "modern"
+fps_kind = "modern"
+key_cur_shutter = 0x37f
+
+[hooks.ff_sync]
+ptr = 0x50508b8
+old = 0x2c13800
+
+[hooks.mfps_sync]
+ptr = 0x5050918
+old = 0x2c0d0dc
+
+[hooks.sqfps_sync]
+ptr = 0x5051158
+old = 0x2b13c14
+
+[hooks.shut_dec0]
+ptr = 0x543eac8
+old = 0x1c42874
+
+[hooks.shut_dec1]
+ptr = 0x543eda8
+old = 0x1c54564
+
+[hooks.view_mp]
+ptr = 0x5231b68
+old = 0x1990bb4
+
+[view_mp]
+desc_off = 0x778
+child_off = 0x5a0
+refresh_fn = 0x199bd7c
+
+[helpers]
+get_sysmode = 0x28bf4a8
+get_exp_mode = 0x28b06a8
+get_flex_tv_manual = 0x28be804
+get_cur_shutter = 0x28aada4
+get_limit_mode = 0x28d4ddc
+get_file_format = 0x28ad6b4
+get_file_format_attr = 0x28ad6c8
+get_movie_fps_base = 0x28ad704
+get_sq_fps = 0x28adde4
+sysmode_is_sq = 0x2d0e364
+build_valid_list = 0x2d13e28
+set_shut_seq = 0x268e8d0
+model_notify = 0x259ec3c
+ctrl_lock = 0x25b4624
+ctrl_unlock = 0x25b4634
+lock_acquire = 0x2dba780
+lock_release = 0x2dba38c
+token_list_clear = 0x192a608
+osd_token_slot = 0x19acb68
+osd_token_set_str = 0x1953bbc
+widget_set_mode = 0x17e0310
+
+[emu]
+memset_plt = 0x17dd2f0
+shutter_table = 0x45b0000
+g_sysmode = 0x7e5b370
+g_flex_tv = 0x7e5a890
+g_cur_shutter = 0x7e43a80
+g_exp_mode = 0x7e4b328
+g_limit_mode = 0x7ec80e8
+g_file_format = 0x7e47ea0
+g_file_format_attr = 0x7e47ea8
+g_movie_fps_base = 0x7e47ef0
+g_sq_fps = 0x7e48880

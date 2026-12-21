@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ILCE-7RM5 (A7R V) 4.00.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ILCE-7RM5"
+firmware = "4.00"
+design = "sa_slot_a7r5"
+
+[config]
+mode_kind = "modern"
+fps_kind = "modern"
+key_cur_shutter = 0x399
+flex_tv_manual_val = 2
+ff_attr_val = 0xb
+mfps_invalid_val = 7
+
+[hooks.ff_sync]
+ptr = 0x55c08e0
+old = 0x2c9d454
+
+[hooks.mfps_sync]
+ptr = 0x55c0940
+old = 0x2c95d90
+
+[hooks.sqfps_sync]
+ptr = 0x55c1ed0
+old = 0x2c9d4dc
+
+[hooks.shut_dec0]
+ptr = 0x5812900
+old = 0x1b647f4
+
+[hooks.shut_dec1]
+ptr = 0x5812c20
+old = 0x1b76050
+
+[hooks.view_mp]
+ptr = 0x578e550
+old = 0x187ae60
+
+[view_mp]
+desc_off = 0x798
+child_off = 0x5c0
+refresh_fn = 0x1885688
+
+[helpers]
+get_sysmode = 0x28c0ae8
+get_exp_mode = 0x28adfd8
+get_flex_tv_manual = 0x28ccdb0
+get_cur_shutter = 0x28a8338
+get_limit_mode = 0x28d69e0
+get_file_format = 0x28aad10
+get_file_format_attr = 0x28aad24
+get_movie_fps_base = 0x28aad60
+get_sq_fps = 0x28abf58
+sysmode_is_sq = 0x2dbefb0
+build_valid_list = 0x2dc3024
+set_shut_seq = 0x2775248
+model_notify = 0x252d80c
+ctrl_lock = 0x2542a30
+ctrl_unlock = 0x2542a40
+lock_acquire = 0x2e7d208
+lock_release = 0x2e7cee4
+token_list_clear = 0x1817c44
+osd_token_slot = 0x1834410
+osd_token_set_str = 0x1817bfc
+widget_set_mode = 0x16dcbc0
+
+[emu]
+memset_plt = 0x16d95f0
+shutter_table = 0x4a7e000
+g_sysmode = 0x7f34bb0
+g_flex_tv = 0x7f8a168
+g_cur_shutter = 0x7f18478
+g_exp_mode = 0x7f20370
+g_limit_mode = 0x7fa6af0
+g_file_format = 0x7f1cc48
+g_file_format_attr = 0x7f1cc50
+g_movie_fps_base = 0x7f1cc98
+g_sq_fps = 0x7f1e550

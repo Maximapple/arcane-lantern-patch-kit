@@ -346,12 +346,16 @@ def verify_body(body_path: Path, fw_root: Path) -> list[str]:
         w32(APP_BASE + g_exp_mode, 15)
     else:
         w32(APP_BASE + g_sysmode, 27)
+    ftv_val = body["config"].get("flex_tv_manual_val", 1)
     w32(APP_BASE + g_flex_tv, 0)
     events["orig"].clear()
     assert call(CODE_BASE + sym["hk_shut_dec0"], x0=SCRATCH, x1=ev_ptr) == 77
-    w32(APP_BASE + g_flex_tv, 1)
+    if ftv_val != 1:
+        w32(APP_BASE + g_flex_tv, 1)
+        assert call(CODE_BASE + sym["hk_shut_dec0"], x0=SCRATCH, x1=ev_ptr) == 77
+    w32(APP_BASE + g_flex_tv, ftv_val)
     assert call(CODE_BASE + sym["hk_shut_dec0"], x0=SCRATCH, x1=ev_ptr) == 1
-    logs.append(f"PASS {body['model']} clamp 0..18 + Flex-Tv gating")
+    logs.append(f"PASS {body['model']} clamp 0..18 + Flex-Tv gating (manual=={ftv_val})")
 
     # T5: view_mp calls original, formats "180°", hides child badge, refreshes
     set_movie_2398()
@@ -372,6 +376,20 @@ def verify_body(body_path: Path, fw_root: Path) -> list[str]:
     assert events["vmp_ref"] == [wid + v["child_off"]]
     assert r32(DATA_BASE + 0x34) == 1  # osd_cnt
     logs.append(f"PASS {body['model']} view_mp OSD '180°' + hide child +{v['child_off']:#x} @ relocated base {APP_BASE:#x}")
+
+    # T6: Verify ff_attr_val and mfps_invalid_val fallback paths on modern bodies
+    if not is_a7iv:
+        ff_attr_val = body["config"].get("ff_attr_val", 0xC)
+        mfps_inv_val = body["config"].get("mfps_invalid_val", 8)
+        set_movie_2398()
+        w32(APP_BASE + g_file_fmt, ff_attr_val)
+        w32(APP_BASE + g_ff_attr, 12 if ff_attr_val == 0xB else 5)
+        slot_off = (6 if ff_attr_val == 0xB else 0) * 0x28
+        w32(APP_BASE + g_mfps_base + slot_off + 0, mfps_inv_val)
+        w32(APP_BASE + g_mfps_base + slot_off + 8, 8 if mfps_inv_val == 7 else 7)  # 24.00p -> 2400
+        call(CODE_BASE + sym["hk_ff_sync_entry"], x0=SCRATCH)
+        assert r32(DATA_BASE + 0x1C) == 2400, f"fallback fps={r32(DATA_BASE + 0x1C)}"
+        logs.append(f"PASS {body['model']} ff={ff_attr_val:#x}->attr, mfps={mfps_inv_val}->p[2] -> 2400")
     return logs
 
 

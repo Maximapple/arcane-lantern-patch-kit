@@ -44,8 +44,21 @@ The earlier `.rela.dyn`-cave prototype patched several inline `.text` instructio
 | `ILCE-7CR` | `2.01` | `sa_slot_a7cr` | 2,560 B | 256 B | emulated |
 | `ILCE-9M3` | `4.00` | `sa_slot_a9m3` | 2,560 B | 256 B | emulated |
 | `ZV-E10M2` | `1.02` | `sa_slot_zve10m2` | 2,560 B | 256 B | emulated |
+| `ZV-E1` | `2.02` | `sa_slot_zve1` | 2,560 B | 256 B | emulated |
+| `ILCE-7RM5` | `4.00` | `sa_slot_a7r5` | 2,592 B | 256 B | emulated |
+| `ILCE-7SM3` | `5.01` | `sa_slot_a7s3` | 2,560 B | 256 B | emulated |
 
-Other non-native bodies (`ZV-E1`, `ILCE-6700`, `ILCE-7RM5`, `ILCE-7SM3`) share the same `.data.rel.ro` `Property::set` / `SHUT_DEC0/1` / `VIEW_MP_UPDATE` vtable pattern; their body TOMLs are not yet included pending full leaf-getter / `KEY_CUR_SHUTTER` verification.
+Three optional compile-time config macros in `src/shutter_angle.c` keep the single shared block accurate across body firmware variants while leaving the original 5 bodies unchanged (defaults: `SA_FLEX_TV_MANUAL_VAL=1u`, `SA_FF_ATTR_VAL=0xCu`, `SA_MFPS_INVALID_VAL=8u`):
+
+- `ILCE-7RM5/4.00`: `flex_tv_manual_val = 2`, `ff_attr_val = 0xb`, `mfps_invalid_val = 7` (index `7` is invalid and falls back to `p[2]`; index `8` is `2400`).
+- `ILCE-7SM3/5.01`: `flex_tv_manual_val = 2`.
+
+### Body not yet included (`ILCE-6700/2.00`, 1 of 9)
+
+`ILCE-6700/2.00` is intentionally omitted rather than falling back to `.text` patches or `.rela.dyn` caves:
+
+1. **Missing `Property::set` pointer slots:** scanning `appFw.so` `.rela.dyn` finds zero `R_AARCH64_RELATIVE` slots for `ff_sync` (`0x2d93ebc`), `mfps_sync` (`0x2d9403c`), and `sqfps_sync` (`0x2d2e204`). Only `shut_dec0` (`.data` `0x4e6bc28` → `0x220a910`), `shut_dec1` (`.data` `0x4eef180` → `0x221f63c`), and `view_mp` (`.data.rel.ro` `0x4a04a48` → `0x199d348`) have relocation slots.
+2. **Incompatible `build_valid_list` / `movie_fps` ABI:** `build_valid_list` (`0x30dfc74`) clears `0x130` bytes and writes 32-bit packed `(numer << 16) | denom` entries at `out_buf + 8` (vs the shared `0x3e8`-byte `struct bvl_out` with 64-bit entries at `out_buf + 0x158`), `cur_shutter` `min`/`max` sit at `+0xc`/`+0x14`, and `movie_fps` uses stride `0x18` (7 entries, invalid index `7` reads `[x0, #4]`).
 
 ## Build & verify
 

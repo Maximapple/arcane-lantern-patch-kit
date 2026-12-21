@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ILCE-7SM3 (A7S III) 5.01.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ILCE-7SM3"
+firmware = "5.01"
+design = "sa_slot_a7s3"
+
+[config]
+mode_kind = "modern"
+fps_kind = "modern"
+key_cur_shutter = 0x399
+flex_tv_manual_val = 2
+
+[hooks.ff_sync]
+ptr = 0x55d8430
+old = 0x2c9996c
+
+[hooks.mfps_sync]
+ptr = 0x55d8490
+old = 0x2c922a8
+
+[hooks.sqfps_sync]
+ptr = 0x55d9a20
+old = 0x2c999f4
+
+[hooks.shut_dec0]
+ptr = 0x5829900
+old = 0x1b62784
+
+[hooks.shut_dec1]
+ptr = 0x5829c20
+old = 0x1b73fe0
+
+[hooks.view_mp]
+ptr = 0x57a5360
+old = 0x187888c
+
+[view_mp]
+desc_off = 0x798
+child_off = 0x5c0
+refresh_fn = 0x1883690
+
+[helpers]
+get_sysmode = 0x28be2c8
+get_exp_mode = 0x28ab7b8
+get_flex_tv_manual = 0x28ca590
+get_cur_shutter = 0x28a5b18
+get_limit_mode = 0x28d41c0
+get_file_format = 0x28a84f0
+get_file_format_attr = 0x28a8504
+get_movie_fps_base = 0x28a8540
+get_sq_fps = 0x28a9738
+sysmode_is_sq = 0x2dba4b4
+build_valid_list = 0x2dbe534
+set_shut_seq = 0x2772b08
+model_notify = 0x252a8e0
+ctrl_lock = 0x2540a08
+ctrl_unlock = 0x2540a18
+lock_acquire = 0x2e7849c
+lock_release = 0x2e78178
+token_list_clear = 0x1815c60
+osd_token_slot = 0x1832418
+osd_token_set_str = 0x1815c18
+widget_set_mode = 0x16dac70
+
+[emu]
+memset_plt = 0x16d76e0
+shutter_table = 0x4a8c000
+g_sysmode = 0x7f99b78
+g_flex_tv = 0x7fef130
+g_cur_shutter = 0x7f7d440
+g_exp_mode = 0x7f85338
+g_limit_mode = 0x800bab8
+g_file_format = 0x7f81c10
+g_file_format_attr = 0x7f81c18
+g_movie_fps_base = 0x7f81c60
+g_sq_fps = 0x7f83518

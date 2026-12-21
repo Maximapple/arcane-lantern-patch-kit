@@ -88,6 +88,14 @@ def cfg_header(body: dict) -> str:
         f"#define SA_MODE_KIND          {MODE_KINDS[cfg['mode_kind']]}",
         f"#define SA_FPS_KIND           {FPS_KINDS[cfg['fps_kind']]}",
         f"#define SA_KEY_CUR_SHUTTER    {cfg['key_cur_shutter']:#x}u",
+    ]
+    if "flex_tv_manual_val" in cfg:
+        lines.append(f"#define SA_FLEX_TV_MANUAL_VAL {cfg['flex_tv_manual_val']}u")
+    if "ff_attr_val" in cfg:
+        lines.append(f"#define SA_FF_ATTR_VAL        {cfg['ff_attr_val']:#x}u")
+    if "mfps_invalid_val" in cfg:
+        lines.append(f"#define SA_MFPS_INVALID_VAL   {cfg['mfps_invalid_val']}u")
+    lines += [
         f"#define OFF_GET_SYSMODE       {h['get_sysmode']:#x}UL",
         f"#define OFF_GET_EXP_MODE      {h['get_exp_mode']:#x}UL",
         f"#define OFF_GET_FLEX_TV_MANUAL {h['get_flex_tv_manual']:#x}UL",

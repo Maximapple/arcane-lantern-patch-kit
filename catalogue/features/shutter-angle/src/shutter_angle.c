@@ -106,7 +106,17 @@ static const char ANGLES_OSD[SA_N_ANGLES][12] = {
     "22.5\xc2\xb0",  "11.25\xc2\xb0", "5.6\xc2\xb0",
 };
 
-#if SA_FPS_KIND == 1 /* a7iv */
+#ifndef SA_FLEX_TV_MANUAL_VAL
+#define SA_FLEX_TV_MANUAL_VAL 1u
+#endif
+#ifndef SA_FF_ATTR_VAL
+#define SA_FF_ATTR_VAL 0xCu
+#endif
+#ifndef SA_MFPS_INVALID_VAL
+#define SA_MFPS_INVALID_VAL 8u
+#endif
+
+#if SA_FPS_KIND == 1 || SA_MFPS_INVALID_VAL == 7u /* a7iv / a7r5: 7=invalid (or unused), 8=2400 */
 static const u16 MOVIE_FPS_X100[9] = { 5994, 5000, 2997, 2500, 2398, 11988, 10000, 2398, 2400 };
 #else /* modern */
 static const u16 MOVIE_FPS_X100[8] = { 5994, 5000, 2997, 2500, 2398, 11988, 10000, 2400 };
@@ -156,7 +166,7 @@ static u32 sa_is_movie_manual_tv(volatile struct sa_state *st)
     u32 ftv = *FN(u32p_fn, OFF_GET_FLEX_TV_MANUAL)();
     if (sm == 15u || sm == 16u || sm == 20u || sm == 21u)
         ok = 1u;
-    else if ((sm == 27u || sm == 28u) && ftv == 1u)
+    else if ((sm == 27u || sm == 28u) && ftv == SA_FLEX_TV_MANUAL_VAL)
         ok = 1u;
 #endif
     st->mode_ok = ok;
@@ -177,7 +187,7 @@ static u32 sa_get_fps_x100(void)
 #else /* modern */
     mode_val = *FN(u32p_fn, OFF_GET_SYSMODE)();
     ff = *FN(u32p_fn, OFF_GET_FILE_FORMAT)();
-    if (ff == 0xCu)
+    if (ff == SA_FF_ATTR_VAL)
         ff = *FN(u32p_fn, OFF_GET_FILE_FORMAT_ATTR)();
 #endif
     lock_rel(lk);
@@ -223,20 +233,34 @@ static u32 sa_get_fps_x100(void)
 #else /* modern */
     {
         u32 slot, ridx;
+#if SA_FF_ATTR_VAL == 0xBu
+        if (ff == 12u)
+            slot = 6u;
+        else if (ff >= 5u && ff <= 10u)
+            slot = ff - 5u;
+        else
+            return 2398u;
+#else
         if (ff < 5u || ff > 11u)
             return 2398u;
         slot = ff - 5u;
+#endif
         lock_acq(lk);
         {
             u8 *base = (u8 *)FN(u32p_fn, OFF_GET_MOVIE_FPS_BASE)();
             u32 *p = (u32 *)(base + slot * 0x28u);
             ridx = p[0];
-            if (ridx == 8u)
+            if (ridx == SA_MFPS_INVALID_VAL)
                 ridx = p[2];
         }
         lock_rel(lk);
+#if SA_MFPS_INVALID_VAL == 7u
+        if (ridx > 8u)
+            return 2398u;
+#else
         if (ridx > 7u)
             return 2398u;
+#endif
         return MOVIE_FPS_X100[ridx];
     }
 #endif
