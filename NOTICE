@@ -139,3 +139,9 @@ libusb-win32 (LGPL-3.0); it is not part of this repository.
 Some interface components in apps/desktop/src/components/ui follow the
 component patterns of shadcn/ui (https://ui.shadcn.com), MIT licence,
 Copyright (c) 2023 shadcn. Files that do so say so in their header.
+
+The Focus Magnifier during Bright Monitoring feature
+(catalogue/features/brightmag/ and its 14 camera files) is by Maximapple,
+licensed under GPL-3.0-only as it was contributed (companion kit PRs:
+zve1-open-gate-test #52, fx3-open-gate-test #33, fx30-open-gate-test #44,
+a7iv-open-gate-test #28, a7siii-open-gate-test #22).
