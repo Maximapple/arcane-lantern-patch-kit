@@ -33,7 +33,7 @@
     {
       "id": "colour",
       "label": "Frame Colour",
-      "help": "Choose the Emphasized Recording Frame border colour (disable the extension for stock Sony crimson red #BA1100).",
+      "help": "Choose the Emphasized Recording Frame border colour (disable the extension for stock Sony crimson red #BA0011).",
       "type": "choice",
       "default": "amber",
       "choices": [
