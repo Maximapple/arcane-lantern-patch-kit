@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ILCE-9M3 (A9 III) 4.00.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ILCE-9M3"
+firmware = "4.00"
+design = "sa_slot_a9m3"
+
+[config]
+mode_kind = "modern"
+fps_kind = "modern"
+key_cur_shutter = 0x37d
+
+[hooks.ff_sync]
+ptr = 0x4ec6950
+old = 0x2bab208
+
+[hooks.mfps_sync]
+ptr = 0x4ec69b0
+old = 0x2ba4d04
+
+[hooks.sqfps_sync]
+ptr = 0x4ec71f0
+old = 0x2aaee84
+
+[hooks.shut_dec0]
+ptr = 0x52addd0
+old = 0x1c33634
+
+[hooks.shut_dec1]
+ptr = 0x52ae0b0
+old = 0x1c453e8
+
+[hooks.view_mp]
+ptr = 0x50a1140
+old = 0x197b0f8
+
+[view_mp]
+desc_off = 0x790
+child_off = 0x5b8
+refresh_fn = 0x19873b8
+
+[helpers]
+get_sysmode = 0x28490ac
+get_exp_mode = 0x2852d5c
+get_flex_tv_manual = 0x28607e0
+get_cur_shutter = 0x284d6cc
+get_limit_mode = 0x285631c
+get_file_format = 0x284fef4
+get_file_format_attr = 0x284ff08
+get_movie_fps_base = 0x284ff44
+get_sq_fps = 0x2850624
+sysmode_is_sq = 0x2ca2710
+build_valid_list = 0x2ca8204
+set_shut_seq = 0x2757830
+model_notify = 0x254ddd4
+ctrl_lock = 0x2562d58
+ctrl_unlock = 0x2562d68
+lock_acquire = 0x2d50cbc
+lock_release = 0x2d508c8
+token_list_clear = 0x1917150
+osd_token_slot = 0x199803c
+osd_token_set_str = 0x193ef88
+widget_set_mode = 0x17bc480
+
+[emu]
+memset_plt = 0x17bafe0
+shutter_table = 0x444e000
+g_sysmode = 0x7b7f8a8
+g_flex_tv = 0x7ba0c20
+g_cur_shutter = 0x7b8aa08
+g_exp_mode = 0x7b91fe0
+g_limit_mode = 0x7b94ea0
+g_file_format = 0x7b8ecc8
+g_file_format_attr = 0x7b8ecd0
+g_movie_fps_base = 0x7b8ed18
+g_sq_fps = 0x7b8f6a8

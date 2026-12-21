@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ZV-E10M2 1.02.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ZV-E10M2"
+firmware = "1.02"
+design = "sa_slot_zve10m2"
+
+[config]
+mode_kind = "modern"
+fps_kind = "modern"
+key_cur_shutter = 0x37e
+
+[hooks.ff_sync]
+ptr = 0x4b01bb8
+old = 0x29e6ce8
+
+[hooks.mfps_sync]
+ptr = 0x4b01c18
+old = 0x29e07e4
+
+[hooks.sqfps_sync]
+ptr = 0x4b02458
+old = 0x28ee140
+
+[hooks.shut_dec0]
+ptr = 0x4ed7440
+old = 0x1a6d168
+
+[hooks.shut_dec1]
+ptr = 0x4ed7720
+old = 0x1a7ea80
+
+[hooks.view_mp]
+ptr = 0x4cd81d8
+old = 0x17d07c8
+
+[view_mp]
+desc_off = 0x778
+child_off = 0x5a0
+refresh_fn = 0x17db430
+
+[helpers]
+get_sysmode = 0x26a4c7c
+get_exp_mode = 0x2696464
+get_flex_tv_manual = 0x26963c4
+get_cur_shutter = 0x2690d18
+get_limit_mode = 0x26ba424
+get_file_format = 0x26935b4
+get_file_format_attr = 0x26935c8
+get_movie_fps_base = 0x2693604
+get_sq_fps = 0x2693ce4
+sysmode_is_sq = 0x2adcac4
+build_valid_list = 0x2ae2498
+set_shut_seq = 0x24833e0
+model_notify = 0x2398794
+ctrl_lock = 0x23acbb8
+ctrl_unlock = 0x23acbc8
+lock_acquire = 0x2b8284c
+lock_release = 0x2b82458
+token_list_clear = 0x176aec4
+osd_token_slot = 0x17ec0b4
+osd_token_set_str = 0x1793108
+widget_set_mode = 0x1612150
+
+[emu]
+memset_plt = 0x160f290
+shutter_table = 0x411c000
+g_sysmode = 0x9f95f00
+g_flex_tv = 0x9f86518
+g_cur_shutter = 0x9f7ef00
+g_exp_mode = 0x9f865c0
+g_limit_mode = 0xa002910
+g_file_format = 0x9f83270
+g_file_format_attr = 0x9f83278
+g_movie_fps_base = 0x9f832c0
+g_sq_fps = 0x9f83c50

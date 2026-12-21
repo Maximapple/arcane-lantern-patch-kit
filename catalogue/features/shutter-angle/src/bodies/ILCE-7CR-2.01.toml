@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ILCE-7CR (A7CR) 2.01.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ILCE-7CR"
+firmware = "2.01"
+design = "sa_slot_a7cr"
+
+[config]
+mode_kind = "modern"
+fps_kind = "modern"
+key_cur_shutter = 0x380
+
+[hooks.ff_sync]
+ptr = 0x5729910
+old = 0x2c2c8f8
+
+[hooks.mfps_sync]
+ptr = 0x5729970
+old = 0x2c252bc
+
+[hooks.sqfps_sync]
+ptr = 0x572a210
+old = 0x2b12ad0
+
+[hooks.shut_dec0]
+ptr = 0x59672d0
+old = 0x1afc0c4
+
+[hooks.shut_dec1]
+ptr = 0x59675b0
+old = 0x1b0ebe4
+
+[hooks.view_mp]
+ptr = 0x58e7210
+old = 0x181d13c
+
+[view_mp]
+desc_off = 0x780
+child_off = 0x5a8
+refresh_fn = 0x182806c
+
+[helpers]
+get_sysmode = 0x287a894
+get_exp_mode = 0x2869538
+get_flex_tv_manual = 0x2879bc8
+get_cur_shutter = 0x2863a70
+get_limit_mode = 0x28903d0
+get_file_format = 0x2866450
+get_file_format_attr = 0x2866464
+get_movie_fps_base = 0x28664a0
+get_sq_fps = 0x2866bd0
+sysmode_is_sq = 0x2d46a28
+build_valid_list = 0x2d4c958
+set_shut_seq = 0x274b4f8
+model_notify = 0x25063dc
+ctrl_lock = 0x251df04
+ctrl_unlock = 0x251df14
+lock_acquire = 0x178fa30
+lock_release = 0x178fa54
+token_list_clear = 0x17b0068
+osd_token_slot = 0x183bd54
+osd_token_set_str = 0x17b0020
+widget_set_mode = 0x1660570
+
+[emu]
+memset_plt = 0x165d350
+shutter_table = 0x4b84000
+g_sysmode = 0x7e825f0
+g_flex_tv = 0x7e81af0
+g_cur_shutter = 0x7e685f0
+g_exp_mode = 0x7e70120
+g_limit_mode = 0x7ef3cf8
+g_file_format = 0x7e6cbd8
+g_file_format_attr = 0x7e6cbe0
+g_movie_fps_base = 0x7e6cc28
+g_sq_fps = 0x7e6d5f8

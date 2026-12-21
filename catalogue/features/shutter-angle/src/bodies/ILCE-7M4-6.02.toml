@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Maximapple
+#
+# Pure pointer-hook Shutter Angle slot table for Sony ILCE-7M4 (A7 IV) 6.02.
+# Every hook target is a verified R_AARCH64_RELATIVE slot in appFw.so .data.rel.ro.
+
+model = "ILCE-7M4"
+firmware = "6.02"
+design = "sa_slot_a7iv"
+
+[config]
+mode_kind = "a7iv"
+fps_kind = "a7iv"
+key_cur_shutter = 0x399
+
+[hooks.ff_sync]
+ptr = 0x569b528
+old = 0x2c252d0
+
+[hooks.mfps_sync]
+ptr = 0x56e4428
+old = 0x2daebfc
+
+[hooks.sqfps_sync]
+ptr = 0x56df388
+old = 0x2ca3858
+
+[hooks.shut_dec0]
+ptr = 0x58dd900
+old = 0x1ba3908
+
+[hooks.shut_dec1]
+ptr = 0x58ddc20
+old = 0x1bb5164
+
+[hooks.view_mp]
+ptr = 0x5859550
+old = 0x18b9f60
+
+[view_mp]
+desc_off = 0x798
+child_off = 0x5c0
+refresh_fn = 0x18c4788
+
+[helpers]
+get_sysmode = 0x28ecdf8
+get_exp_mode = 0x2909cc8
+get_flex_tv_manual = 0x28f70b8
+get_cur_shutter = 0x28f1508
+get_limit_mode = 0x291fbc4
+get_file_format = 0x290a088
+get_movie_fps_base = 0x29290a4
+get_sq_fps = 0x29259d4
+sysmode_is_sq = 0x2e28e20
+build_valid_list = 0x2e2cea0
+set_shut_seq = 0x27b4fa4
+model_notify = 0x256c714
+ctrl_lock = 0x258271c
+ctrl_unlock = 0x258272c
+lock_acquire = 0x1836e44
+lock_release = 0x1836e68
+token_list_clear = 0x1856d44
+osd_token_slot = 0x1873510
+osd_token_set_str = 0x1856cfc
+widget_set_mode = 0x17185b0
+
+[emu]
+memset_plt = 0x1715020
+shutter_table = 0x4b13000
+g_exp_mode = 0x8002e68
+g_flex_tv = 0x7fee508
+g_cur_shutter = 0x7fe6700
+g_limit_mode = 0x8074d98
+g_file_format = 0x8003230
+g_movie_fps_base = 0x80c27c8
+g_sq_fps = 0x8083fd0

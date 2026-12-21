@@ -123,6 +123,12 @@ port of Arcane Lantern's A7C II design, with Maximapple's emulation and
 camera results in that file's run records. Maximapple keeps the copyright
 in that port, licensed under GPL-3.0-only as it was contributed.
 
+The Shutter Angle loader-slot feature
+(catalogue/features/shutter-angle/ and its camera records
+catalogue/cameras/*/*/shutter-angle.json) is by Maximapple. Maximapple
+keeps the copyright in that work, licensed under GPL-3.0-only as it was
+contributed.
+
 The FX2's HEVC at 25p records (catalogue/cameras/ILME-FX2/1.01/hevc-25p.json)
 are the places and guards of the FX2 kit's steps rdD and s25D by yanispap
 (fx2-open-gate-test, pull request 19), with yanispap's camera results in
