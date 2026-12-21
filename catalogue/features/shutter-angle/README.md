@@ -6,6 +6,8 @@ Pure 8-byte pointer-hook Shutter Angle built on the loader's `code` and `data` s
 
 > **Status:** `OFFLINE-EMULATED ONLY — not yet tested on physical hardware.`
 
+**How to use it:** In Movie or S&Q manual-Tv modes (S/M or Flexible Exposure), shutter angle starts enabled at 180 degrees. Turn the shutter dial or button to step through the 19 angles (360 to 5.6 degrees); Monitor Preview shows the active angle. Stills and auto-Tv modes stay stock.
+
 ## Design
 
 - **One shared freestanding PIC AArch64 C block:** [`src/shutter_angle.c`](src/shutter_angle.c), compiled by [`src/shutter_angle.py`](src/shutter_angle.py) with `zig cc` (`-ffreestanding -fPIE -fno-plt -mgeneral-regs-only -Wall -Wextra -Werror`).

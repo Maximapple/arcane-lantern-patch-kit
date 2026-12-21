@@ -3,6 +3,7 @@ name = "Shutter Angle"
 version = "1.0.0"
 category = "recording"
 summary = "Pure pointer-hook shutter angle (360 to 5.6 deg, default 180 deg) in Movie and S&Q manual Tv modes using the loader's code and data slots."
+use = "In Movie or S&Q manual-Tv modes (S/M or Flexible Exposure), shutter angle starts enabled at 180 degrees. Turn the shutter dial or button to step through the 19 angles (360 to 5.6 degrees); Monitor Preview shows the active angle. Stills and auto-Tv modes stay stock."
 class = "code"
 when = ["session"]
 routes = ["card", "ram"]
