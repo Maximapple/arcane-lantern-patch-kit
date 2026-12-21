@@ -30,6 +30,14 @@ A battery that cannot report percentage over its contacts does not gain fabricat
 - Tested through the loader's own C interpreter (`loader/tests/test_records.py`) across all 4 variants (see the PR description for exact results).
 - No `runs/*.json` records are included; emulation status stays unset until `loader/emu/` runs.
 
+## Reproducible Unicorn harness
+
+`src/emu_battery_pct.py` loads every `third-party-battery-pct.json` and matching `appFw.so`, checks SHA-256 and stock bytes, and runs every `pct_sites` instruction (stock `ldrb wD, [xN, #imm]` vs patched `mov wD, #0`) with mocked struct memory in Unicorn ARM64 (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`):
+
+    python catalogue/features/third-party-battery-pct/src/emu_battery_pct.py --firmware-root DIR
+
+Requires the optional `unicorn` package (e.g. `pip install unicorn`), or set `AL_FIRMWARE_ROOT=DIR`. `catalogue/tools/` and `catalogue/tests/` do not import it and stay stdlib-only.
+
 ## Attribution
 
 - Battery-percentage display patch mechanism: **Erlla**, [`Erlla/sony-a7m4-custom-firmware`](https://github.com/Erlla/sony-a7m4-custom-firmware) (`methods/04-third-party-battery`, `GPL-3.0`).

@@ -22,6 +22,14 @@ The recipe patches `inhibit_map + 8` to `mov w0, #0; ret` (preserving the `0x400
 - Tested through the loader's own C interpreter (`loader/tests/test_records.py`) on representative bodies (see the PR description for exact results).
 - No `runs/*.json` records are included; emulation status stays unset until `loader/emu/` runs.
 
+## Reproducible Unicorn harness
+
+`src/emu_cardspeed_off.py` loads every `cardspeed-off.json` and matching `appFw.so`, checks SHA-256 and stock bytes, and runs `inhibit_map` (bitmasks `0x0`, `0x400`, `0x800`–`0x8000`) plus both Slot 1 and Slot 2 `bl + 8` wrapper sequences in Unicorn ARM64 (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`):
+
+    python catalogue/features/cardspeed-off/src/emu_cardspeed_off.py --firmware-root DIR
+
+Requires the optional `unicorn` package (e.g. `pip install unicorn`), or set `AL_FIRMWARE_ROOT=DIR`. `catalogue/tools/` and `catalogue/tests/` do not import it and stay stdlib-only.
+
 ## Attribution
 
 By **Maximapple** (`GPL-3.0-only`), from reading each firmware's `appFw.so`. This `appFw.so` patch is separate from the `libmpr.so` card-speed steps in the public kits (`ArcaneLantern/fx30-open-gate-test`, `ArcaneLantern/zve1-open-gate-test#32`) and from `Erlla/sony-a7m4-custom-firmware` (`GPL-3.0`, `methods/14-bypass-media-speed-check`, which also patches `libmpr.so`).

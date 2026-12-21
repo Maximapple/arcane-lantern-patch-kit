@@ -41,6 +41,14 @@ Unlocks Focus Magnifier while Bright Monitoring is active across **14/16** unpac
 - Tested through the loader's own C interpreter (`loader/tests/test_records.py`) on both `fm_rodata` and `code_branch` bodies (see the PR description for exact results).
 - No `runs/*.json` records are included; emulation status stays unset until `loader/emu/` runs.
 
+## Reproducible Unicorn harness
+
+`src/emu_brightmag.py` loads every `brightmag.json` and matching `appFw.so`, checks SHA-256 and stock bytes, and runs all `fm_rodata` getters/callers (`1 -> 0`, skip branch to fall-through) and `code_branch` handlers (`w0=1` skip branch to `vtable + 0x10`, `w0=0` unchanged) in Unicorn ARM64 (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`):
+
+    python catalogue/features/brightmag/src/emu_brightmag.py --firmware-root DIR
+
+Requires the optional `unicorn` package (e.g. `pip install unicorn`), or set `AL_FIRMWARE_ROOT=DIR`. `catalogue/tools/` and `catalogue/tests/` do not import it and stay stdlib-only.
+
 ## Attribution
 
 By **Maximapple** (`GPL-3.0-only`). Companion open kit PRs:

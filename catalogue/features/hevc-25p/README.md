@@ -36,3 +36,11 @@ recording with it has not been reported yet, so it stays `test` there. The A7C I
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
     python catalogue/features/hevc-25p/recipe.py build ILME-FX2/1.01 --firmware <extracted update> --inputs inputs.json
+
+## Reproducible Unicorn harness
+
+`src/emu_hevc_25p.py` loads every `hevc-25p.json` and matching `appFw.so`, checks SHA-256 and stock bytes, skips non-`app` ops (such as `avcam` guards on `ILCE-7M4/6.02` and `ILCE-7CM2/2.01`), and runs every `app` `write` site together with its immediate `b <target>` or `str w0, [x19]` handoff in Unicorn ARM64 (`mov w0, #2` -> `mov w0, #7`; `OFFLINE-EMULATED ONLY — not yet tested on physical hardware`):
+
+    python catalogue/features/hevc-25p/src/emu_hevc_25p.py --firmware-root DIR
+
+Requires the optional `unicorn` package (e.g. `pip install unicorn`), or set `AL_FIRMWARE_ROOT=DIR`. `catalogue/tools/` and `catalogue/tests/` do not import it and stay stdlib-only.
