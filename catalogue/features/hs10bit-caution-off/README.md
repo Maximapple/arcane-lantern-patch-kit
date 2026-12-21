@@ -4,6 +4,8 @@ This feature suppresses the *"A corresponding environment is required for playba
 
 **Status: Not yet run on a real camera.** No `runs/*.json` records are included.
 
+**How to use it:** Select an XAVC HS 4:2:2 10-bit recording mode in the menu or Fn screen: the playback-environment caution popup no longer appears. Thermal, battery, and card-speed cautions stay active as stock.
+
 Copyright (C) 2026 Maximapple. GPL-3.0-only, see [LICENSE](../../../LICENSE) and [NOTICE](../../../NOTICE).
 
 ## How it works
