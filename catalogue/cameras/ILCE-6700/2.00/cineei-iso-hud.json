@@ -1,0 +1,75 @@
+{
+ "$comment": "Made by features/cineei-iso-hud/recipe.py from `inputs` and the camera's own appFw.so. Change only `inputs`, then run the recipe; catalogue.py check refuses any other hand edit.",
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "cineei-iso-hud",
+ "model": "ILCE-6700",
+ "firmware": "2.00",
+ "recipe": {
+  "file": "features/cineei-iso-hud/recipe.py",
+  "version": 1,
+  "build": "00000000000000000000000000000000"
+ },
+ "inputs": {
+  "design": "cineei_hud_a6700",
+  "design_build": null,
+  "site": "0x2ca3dec",
+  "fn_start": "0x2ca3da8",
+  "log_shooting_off": 536,
+  "log_movie_off": 564,
+  "note": "translator_mp_iso_sensitivity::translate hide_flag_50 clear (cset w1, eq -> mov w1, #0) for ILCE-6700 2.00; lacks update_big6_item_iso_ei, No121_BaseISOButton, No122_BaseISO, and No1322_BackgroundOfCineEIForMovieModeIcon. Offline-emulated only; not yet run on a real camera."
+ },
+ "files": {
+  "appFw.so": "e65fd595052be5d0e98ce8000dfcb94f90a2f8309de70ef140375052009b0ef3"
+ },
+ "target": {
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "modules": [
+   {
+    "name": "cineei_hud_a6700",
+    "kind": "patchset",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x2ca3db4",
+      "bytes": "601842b9f35302a9f40301aa00080051f55b03a91f040071f76304a9f96b05a9f30303aafb7306a90100805288000054603442b91f040071"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x2ca3df0",
+      "bytes": "770240b91600805281420139615a40b9"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x2ca3dec",
+      "old": "e1179f1a",
+      "new": "01008052"
+     }
+    ]
+   }
+  ]
+ }
+}

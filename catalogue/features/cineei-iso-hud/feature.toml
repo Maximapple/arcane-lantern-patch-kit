@@ -1,0 +1,19 @@
+id = "cineei-iso-hud"
+name = "Cine EI live-view Base ISO readout"
+version = "1.0.0"
+category = "display"
+summary = "Keeps the live shooting screen Base ISO readout visible under Cine EI and Cine EI Quick. Does not add the Big 6 EI / E overlay. Four bytes; offline-emulated only, not yet run on a real camera."
+use = "Switch to movie mode with Log Shooting set to Cine EI or Cine EI Quick. The bottom shooting-screen ISO slot keeps showing the live Base ISO readout (for example 800 or 12800) instead of going blank. This does not add the Big 6 EI / E overlay widget. Offline-emulated only; not yet run on a real camera."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
