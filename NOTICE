@@ -162,3 +162,11 @@ GPL-3.0) across 15 BIONZ XR firmwares by Maximapple, licensed under
 GPL-3.0-only as it was contributed (companion kit PRs: zve1-open-gate-test #55,
 a7iv-open-gate-test #27, a7siii-open-gate-test #23, fx30-open-gate-test #43).
 Caution-popup suppression is intentionally excluded from this feature.
+
+The 11 additional HEVC at 25p camera files in this change (ILCE-1/4.00,
+ILCE-1M2/4.00, ILCE-6700/2.00, ILCE-7CR/2.01, ILCE-7SM3/5.01, ILCE-9M3/4.00,
+ILME-FX3/7.02, ILME-FX30/6.01, ILME-FX3A/2.02, ZV-E1/2.02, ZV-E10M2/1.02) are
+Maximapple's own readings of each body's appFw.so, porting the two-site FX2
+rdD/s25D pattern by yanispap (fx2-open-gate-test, pull request 19,
+GPL-3.0-only). Maximapple keeps the copyright in those ports, licensed under
+GPL-3.0-only as contributed.
