@@ -139,3 +139,11 @@ libusb-win32 (LGPL-3.0); it is not part of this repository.
 Some interface components in apps/desktop/src/components/ui follow the
 component patterns of shadcn/ui (https://ui.shadcn.com), MIT licence,
 Copyright (c) 2023 shadcn. Files that do so say so in their header.
+
+The XAVC HS 10-bit playback caution suppression feature
+(catalogue/features/hs10bit-caution-off/ and the 15 matching
+catalogue/cameras/*/*/hs10bit-caution-off.json records) is based on the
+caution-suppression method from Erlla/sony-a7m4-custom-firmware
+(https://github.com/Erlla/sony-a7m4-custom-firmware, GPL-3.0,
+methods/13-suppress-ntsc-pal-popup/). The anchored recipe, tests, and
+15-body records are by Maximapple, licensed under GPL-3.0-only.
