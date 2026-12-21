@@ -123,6 +123,17 @@ port of Arcane Lantern's A7C II design, with Maximapple's emulation and
 camera results in that file's run records. Maximapple keeps the copyright
 in that port, licensed under GPL-3.0-only as it was contributed.
 
+The shared freestanding PIC AArch64 De-Squeeze menu source
+(catalogue/features/desqueeze-menu/src/dsq_menu.c), its reproducible
+builder (src/build_dsq_menu.py) and Unicorn harness (src/emu_dsq_menu.py),
+and the ports for ILCE-7CR/2.01 (dsqmenu_7cr_v1), ILCE-7RM5/4.00
+(dsqmenu_7r5_v1) and ILCE-7SM3/5.01 (dsqmenu_7sm3_v1) are by Maximapple,
+based on Arcane Lantern's dsqmenu_v5 / dsqmenu_c2_v1 designs and
+Maximapple's dsqmenu_zv_v1 port (https://github.com/ArcaneLantern).
+Maximapple keeps the copyright in those files, licensed under GPL-3.0-only.
+Those three ports are offline-emulated only and not yet tested on physical
+hardware.
+
 The FX2's HEVC at 25p records (catalogue/cameras/ILME-FX2/1.01/hevc-25p.json)
 are the places and guards of the FX2 kit's steps rdD and s25D by yanispap
 (fx2-open-gate-test, pull request 19), with yanispap's camera results in
