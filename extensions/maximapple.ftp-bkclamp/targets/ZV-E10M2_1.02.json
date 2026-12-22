@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E10M2",
+  "firmware": "1.02",
+  "version_txt": "33002_03.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "ftpbkclamp_zve10m2_v1",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x15f8010",
+          "old": "c0decc0400000000010100003d030000",
+          "new": "0f7c8052ef59a0720e781c12df010f6b"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x15f8020",
+          "old": "000000000000000098e0cc0400000000",
+          "new": "a1000054810000b42e0040394e000035"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x15f8030",
+          "old": "010100003d0300000000000000000000",
+          "new": "8101001071f26e140f7c8052ef59a072"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x15f8040",
+          "old": "68e2cc0400000000010100003d030000",
+          "new": "8e781c12df010f6b81000054bf1c0072"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x15f8050",
+          "old": "000000000000000038e4cc0400000000",
+          "new": "41000054a50040b2a41703a947f26e14"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x15f8060",
+          "old": "010100003d0300000000000000000000",
+          "new": "01000000000000000000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2cd0a50",
+          "old": "ea8f1394",
+          "new": "709da497"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2cd1598",
+          "old": "188d1394",
+          "new": "9e9aa497"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2ce1f94",
+          "old": "994a1394",
+          "new": "1f58a497"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2ce237c",
+          "old": "9f491394",
+          "new": "2557a497"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x31b4974",
+          "old": "a41703a9",
+          "new": "b10d9117"
+        }
+      ]
+    }
+  ]
+}

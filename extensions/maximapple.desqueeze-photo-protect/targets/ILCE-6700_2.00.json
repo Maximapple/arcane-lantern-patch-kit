@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "desqueeze_photo_protect",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x6ba3b0",
+          "bytes": "022815d0012808d1022e15d0052e04d140f2a329"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x6ba3ca",
+          "bytes": "0020a8f80000a8f80200200ca8f80440"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x6ba3b0",
+          "old": "022815d0012808d1022e15d0052e04d140f2a329",
+          "new": "022e01d0052e08d1022811d0012804d112e000bf"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x6ba3ca",
+          "old": "0020a8f80000a8f80200200ca8f80440",
+          "new": "21463346bde8000bbde8f0403bf7cbb6"
+        }
+      ]
+    }
+  ]
+}

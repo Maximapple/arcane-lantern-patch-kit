@@ -1,0 +1,340 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "ddxbase_a6700",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xc12f30",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xc12fe8",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x8c45d0",
+          "bytes": "1df84046b6f652f9fff70af941465a46"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x8c45e4",
+          "bytes": "79fa0fb0bde8000ff0bdb0b502af0546"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f40",
+          "old": "00000000",
+          "new": "2b46d6f8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f44",
+          "old": "00000000",
+          "new": "00c02cf4"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f48",
+          "old": "00000000",
+          "new": "005c2cf0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f4c",
+          "old": "00000000",
+          "new": "100cbcf5"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f50",
+          "old": "00000000",
+          "new": "026f05d0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f54",
+          "old": "00000000",
+          "new": "bcf5086f"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f58",
+          "old": "00000000",
+          "new": "02d0bcf5"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f5c",
+          "old": "00000000",
+          "new": "0c6f3ed1"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f60",
+          "old": "00000000",
+          "new": "d2f800c0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f64",
+          "old": "00000000",
+          "new": "4ff6ff7e"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f68",
+          "old": "00000000",
+          "new": "f44538d0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f6c",
+          "old": "00000000",
+          "new": "92f814c0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f70",
+          "old": "00000000",
+          "new": "1cf0020f"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f74",
+          "old": "00000000",
+          "new": "33d1b3f8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f78",
+          "old": "00000000",
+          "new": "00c040f6"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f7c",
+          "old": "00000000",
+          "new": "145ef445"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f80",
+          "old": "00000000",
+          "new": "2dd9b2f8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f84",
+          "old": "00000000",
+          "new": "1ce0f445"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f88",
+          "old": "00000000",
+          "new": "29d00fb4"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f8c",
+          "old": "00000000",
+          "new": "8ab00020"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f90",
+          "old": "00000000",
+          "new": "0021cde9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f94",
+          "old": "00000000",
+          "new": "0001cde9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f98",
+          "old": "00000000",
+          "new": "0201cde9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12f9c",
+          "old": "00000000",
+          "new": "0401cde9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fa0",
+          "old": "00000000",
+          "new": "06014ff4"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fa4",
+          "old": "00000000",
+          "new": "00400890"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fa8",
+          "old": "00000000",
+          "new": "307900f0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fac",
+          "old": "00000000",
+          "new": "600040f0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fb0",
+          "old": "00000000",
+          "new": "10008df8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fb4",
+          "old": "00000000",
+          "new": "24006846"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fb8",
+          "old": "00000000",
+          "new": "08a94a46"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fbc",
+          "old": "00000000",
+          "new": "b1f4c3fb"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fc0",
+          "old": "00000000",
+          "new": "9df814c0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fc4",
+          "old": "00000000",
+          "new": "0df1280e"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fc8",
+          "old": "00000000",
+          "new": "9ee80f00"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fcc",
+          "old": "00000000",
+          "new": "1cf0020f"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fd0",
+          "old": "00000000",
+          "new": "18bf6a46"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fd4",
+          "old": "00000000",
+          "new": "b0f480fd"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fd8",
+          "old": "00000000",
+          "new": "0eb0b1f4"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fdc",
+          "old": "00000000",
+          "new": "04bbb0f4"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fe0",
+          "old": "00000000",
+          "new": "7bfdb1f4"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xc12fe4",
+          "old": "00000000",
+          "new": "00bb00bf"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x8c45e0",
+          "old": "2b46fff7",
+          "new": "4ef3aebc"
+        }
+      ]
+    }
+  ]
+}

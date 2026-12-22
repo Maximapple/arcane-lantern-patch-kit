@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "version_txt": "31182_15.2025122501",
+  "modules": [
+    {
+      "name": "og2k_container",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x21ff1c",
+          "bytes": "03008052e503022a040180520687805207f0805207000014"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x21ff28",
+          "old": "06878052",
+          "new": "06a08052"
+        },
+        {
+          "op": "guard",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x2200b0",
+          "bytes": "03008052e503022a440180520687805207f08052b7ffff17"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x2200bc",
+          "old": "06878052",
+          "new": "06a08052"
+        }
+      ]
+    }
+  ]
+}

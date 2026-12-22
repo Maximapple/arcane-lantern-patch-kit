@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.ntsc30-hevc",
+  "name": "Full-Frame HEVC 4K 29.97p (ntsc30-hevc)",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Switches XAVC S 4K VideoParamComb selectors in appFw.so from AVC (0/2) to HEVC 10-bit (5/7) in both record and status paths across 15 BIONZ XR bodies (FX6 excluded).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Per-camera ntsc30_hevc appFw.so designs (6-site direct and 5-site branch-retarget)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged 11 existing verified designs and 4 newly ported 6-site bodies (ILCE-1, ILCE-1M2, ILCE-7CR, ILCE-9M3) into alext/1 Core API 1 format."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 3363623b38b6...); patched 4:2:0/4:2:2 paths in mpr_SetMovieRecParam and convert2MovieMainParams passed offline Unicorn ARM64 emulation (VPC 0->5, 2->7; w23 preserved). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 d04cc70b4138...); patched 4:2:0/4:2:2 paths in mpr_SetMovieRecParam and convert2MovieMainParams passed offline Unicorn ARM64 emulation (VPC 0->5, 2->7; w23 preserved). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "All 5 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 e65fd595052b...); source design (ntsc30_hevc_a6700_v1, 5site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 2ea02f7ecbc5...); source design (ntsc30_hevc_c2_v1, 6site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 6848096ac8c0...); patched 4:2:0/4:2:2 paths in mpr_SetMovieRecParam and convert2MovieMainParams passed offline Unicorn ARM64 emulation (VPC 0->5, 2->7; w23 preserved). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 1e1b9202eaa6...); source design (ntsc30_hevc_a7iv_v1, 6site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 41bd8f4cda1f...); source design (ntsc30_hevc_a7r5_v1, 6site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 eba892992735...); source design (ntsc30_hevc_s3_v1, 6site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 81a40044a4a2...); patched 4:2:0/4:2:2 paths in mpr_SetMovieRecParam and convert2MovieMainParams passed offline Unicorn ARM64 emulation (VPC 0->5, 2->7; w23 preserved). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 b111be7d3cc3...); source design (ntsc30_hevc_fx2_v1, 6site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "All 5 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 545c5053a74e...); source design (ntsc30_hevc_fx3_v1, 5site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "All 5 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 72d9136ff0ac...); source design (ntsc30_hevc_fx30_v1, 5site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "All 5 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 1c69fa202820...); source design (ntsc30_hevc_fx3a_v1, 5site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 88146fa5f584...); source design (ntsc30_hevc_zv_v1, 6site) emulated offline. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "All 6 appFw.so patch sites and 3 guards verified byte-for-byte against stock appFw.so (sha256 bf000e13f331...); source design (ntsc30_hevc_zve10m2_v1, 6site) emulated offline. Not yet run on a camera."
+    }
+  ]
+}

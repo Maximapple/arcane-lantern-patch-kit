@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-9M3",
+  "firmware": "4.00",
+  "version_txt": "32005_07.2025101101",
+  "core_api_min": 4,
+  "values": {
+    "look": {
+      "s709": "00190000",
+      "vintage709": "00100000",
+      "aces": "00160000",
+      "tando": "001a0000"
+    }
+  },
+  "modules": [
+    {
+      "name": "mlut_a9m3_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x53e9d8",
+          "bytes": "80b56f46844643f24800c0f2b01090f8"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x53e9e8",
+          "bytes": "4d0018b1ff2808bf002080bd142919d8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1b03094",
+          "old": "00000000",
+          "new": {
+            "option": "look"
+          }
+        }
+      ]
+    }
+  ]
+}

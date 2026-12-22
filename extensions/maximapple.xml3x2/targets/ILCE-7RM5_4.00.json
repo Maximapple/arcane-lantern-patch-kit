@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7RM5",
+  "firmware": "4.00",
+  "version_txt": "31180_08.2025103103",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "xml3x2_a7r5",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x69fb8",
+          "old": "10a42f000000000001010000560b0000",
+          "new": "80be4079290080521fc02171a1010054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x69fc8",
+          "old": "000000000000000028a42f0000000000",
+          "new": "88ba40791f013c71410100544a130090"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x69fd8",
+          "old": "010100002e0400000000000000000000",
+          "new": "485d46b90a7d10535fc12171a9000054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x69fe8",
+          "old": "30a42f000000000001010000c40a0000",
+          "new": "083d0053a87300b9e0030a2a09008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x69ff8",
+          "old": "000000000000000038a42f0000000000",
+          "new": "bf030239a07700b9bfa30239a9e30139"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x6a008",
+          "old": "01010000",
+          "new": "94a30714"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x2225f4",
+          "old": "20040054",
+          "new": "22040054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x252e40",
+          "old": "80be4079",
+          "new": "5e5cf817"
+        }
+      ]
+    }
+  ]
+}

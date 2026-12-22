@@ -1,0 +1,112 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "version_txt": "31182_15.2025122501",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "gyro120_cp_fx30_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa8d7e0",
+          "bytes": "207ac0f2611109780843000601d06078"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa8d7f4",
+          "bytes": "b0bda17a002019b9e17a0029"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa8d800",
+          "bytes": "08bf0120b0bd"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa8d7f0",
+          "old": "08b10020",
+          "new": "01e00020"
+        }
+      ]
+    },
+    {
+      "name": "gyro120_collo_fx30_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1075a0",
+          "bytes": "f5ffff17df0e007148feff54eaffff17"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1075b8",
+          "bytes": "fd7bbda9200e00d000601491fd030091"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1075ec",
+          "bytes": "61d24239000080d2c1000034611642b9"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x107e6c",
+          "bytes": "03fdff97a0af4039e0000035a02f40b9"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x107e80",
+          "bytes": "e0879f1af30b40f9fd7bc3a8c0035fd6"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1075b0",
+          "old": "5f1c0071",
+          "new": "5f240071"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1075dc",
+          "old": "00486238610000102088208b00001fd6",
+          "new": "5f0c0071290200541f2003d51f2003d5"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x107e7c",
+          "old": "1ff00071",
+          "new": "1fe00171"
+        }
+      ]
+    }
+  ]
+}

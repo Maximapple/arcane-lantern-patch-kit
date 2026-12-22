@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.arri-red-curves",
+  "name": "ARRI LogC4/AWG4 & RED Log3G10/RWG Curves",
+  "version": "1.1.0",
+  "category": "look",
+  "summary": "RAM-only S-Log3 -> ARRI LogC4 or RED Log3G10 (15 bodies, Core API 4 cp). Gamut Table A (0x02a4000d backup-block RAM) is opt-in via include-gamut (default off).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ARRI LogC4/AWG4 and RED Log3G10/RWG coprocessor RAM curve replacements",
+      "by": "zayday2255 / Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged all 15 verified BIONZ XR body curve sets (gamma + opt-in Table A gamut) as a single alext/1 Core API 4 extension. Gamma curves (7x516 B in cpapp-b.bin) apply by default; Table A (156 B in coprocessor backup block 0x02a4000d RAM) is gated behind the opt-in include-gamut switch (default false). Restore stock S-Gamut3.Cine before powering down when include-gamut is enabled. ILME-FX6 6.02 skipped (different LUT/matrix format)."
+    }
+  ],
+  "class": "data",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "options": [
+    {
+      "id": "look",
+      "label": "Log Curve & Gamut",
+      "help": "Choose whether S-Log3 / S-Gamut3.Cine is replaced by ARRI LogC4 + AWG4 or RED Log3G10 v3 + RWG.",
+      "type": "choice",
+      "default": "arri",
+      "choices": [
+        {
+          "id": "arri",
+          "label": "ARRI LogC4 + AWG4"
+        },
+        {
+          "id": "red",
+          "label": "RED Log3G10 + RWG"
+        }
+      ]
+    },
+    {
+      "id": "include-gamut",
+      "label": "Include Gamut Table A (Backup RAM)",
+      "help": "OFF by default (safe volatile cpapp-b.bin gamma curves only). Enabling writes Table A (156 B) in backup block 0x02a4000d RAM; restore stock S-Gamut3.Cine before power-off.",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4 / RED Log3G10 (903 gamma words + opt-in 39 Table A gamut words via include-gamut; 0110_backup verified)."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4 / RED Log3G10 (903 gamma words + opt-in 39 Table A gamut words via include-gamut; 0110_backup verified)."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4 / RED Log3G10 (903 gamma words + opt-in 39 Table A gamut words via include-gamut; 0110_backup verified)."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4 / RED Log3G10 (903 gamma words + opt-in 39 Table A gamut words via include-gamut; 0110_backup verified)."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4 / RED Log3G10 (903 gamma words + opt-in 39 Table A gamut words via include-gamut; 0110_backup not unpacked; descriptor verified vs ILME-FX3 7.02)."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ARRI LogC4+AWG4 / RED Log3G10+RWG (903 gamma words + opt-in 39 Table A gamut words via include-gamut)."
+    }
+  ]
+}

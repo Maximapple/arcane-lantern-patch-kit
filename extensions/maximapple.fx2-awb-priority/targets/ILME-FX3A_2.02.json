@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX3A",
+  "firmware": "2.02",
+  "version_txt": "39181_05.2025122504",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "fx2awb_fx3a_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x23a792",
+          "bytes": "00210023"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "erlla-97"
+          },
+          "space": "cp",
+          "addr": "0x23a77e",
+          "old": "96f83019",
+          "new": "4ff06101"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "erlla-97"
+          },
+          "space": "cp",
+          "addr": "0x23a788",
+          "old": "96f83119",
+          "new": "4ff0ff01"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "fx2-stock-88"
+          },
+          "space": "cp",
+          "addr": "0x23a77e",
+          "old": "96f83019",
+          "new": "4ff05801"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "fx2-stock-88"
+          },
+          "space": "cp",
+          "addr": "0x23a788",
+          "old": "96f83119",
+          "new": "4ff0ff01"
+        }
+      ]
+    }
+  ]
+}

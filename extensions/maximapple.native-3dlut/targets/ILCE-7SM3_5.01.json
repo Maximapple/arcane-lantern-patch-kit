@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7SM3",
+  "firmware": "5.01",
+  "version_txt": "39183_16.2026041504",
+  "core_api_min": 4,
+  "values": {
+    "look": {
+      "s709": "00190000",
+      "vintage709": "00100000",
+      "aces": "00160000",
+      "tando": "001a0000"
+    }
+  },
+  "modules": [
+    {
+      "name": "mlut_s3_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x438c6c",
+          "bytes": "80b56f4684464ff27030c0f2451090f8"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x438c7c",
+          "bytes": "4d0018b1ff2808bf002080bd0b2909d8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x145f3bc",
+          "old": "00000000",
+          "new": {
+            "option": "look"
+          }
+        }
+      ]
+    }
+  ]
+}

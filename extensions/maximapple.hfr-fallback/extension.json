@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.hfr-fallback",
+  "name": "HFR 50p/60p/120p 16:9 Auto-Fallback",
+  "version": "1.1.0",
+  "category": "recording",
+  "summary": "Automatic 16:9 fallback at 50p/60p/120p while keeping 3:2 open gate at 24p/25p(/30p) across 10/16 BIONZ XR bodies (cpapp-b.bin + libmpr.so).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified hfr_fallback_*_v3 designs (zve1#62, a7siii 9f4ffe0, fx3 38a619e) as an alext/1 extension across 4 camera firmwares, plus Wave 25C ILME-FX30 6.01 port (24/24 Unicorn PASS)."
+    },
+    {
+      "what": "Wave 27A/28C tightened 210-224 B Thumb-2 HFR fallback ports",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Added ILCE-6700 2.00 (224 B cave, 18/18 + 17/17 Unicorn PASS) and tightened 210-238 B ports for ZV-E10M2 1.02, ILCE-7M4 6.02, ILCE-7CM2 2.01, and ILME-FX2 1.01 (142/142 Unicorn PASS); ILCE-7CR 2.01 excluded (conflicts with og60-61mp)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "conflicts": [
+    "maximapple.xml3x2",
+    "maximapple.waveform-v2",
+    "maximapple.hdmi32",
+    "maximapple.lcd-display-cal"
+  ],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP cave 0x00b79c90..0x00b79d96 (262/272 B, +10 B spare) + libmpr.so cave 0x0006eb10..0x0006eca0 (400/400 B, 0 .rela.dyn overlaps), 11/11 hooks verified, 24/24 Unicorn PASS (13/13 Thumb-2 + 11/11 AArch64), putback SHA-256 exact. Confirm Imager+0x530 (0x013bd894) with a read-only probe before camera use."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Tightened CP cave 0x00c12d68..0x00c12e48 (224/244 B, +20 B spare, 0 B touching desqueeze-af/ddxbase) + libmpr.so cave 0x00063dd0..0x00063f5c (396/400 B, 0 .rela.dyn overlaps); 35/35 Unicorn PASS (18/18 Thumb-2 + 17/17 AArch64); putback SHA-256 exact. Confirm Imager+0x530 (0x017fb2c8) before HW use. Conflicts with xml3x2, hdmi32, lcd-display-cal."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP cave 0x00bc35c0..0x00bc36ae (238/256 B, +18 B spare) + libmpr.so cave 0x00066f00..0x0006708c (396/400 B, 0 .rela.dyn overlaps); 37/37 Unicorn PASS (20/20 Thumb-2 + 17/17 AArch64); putback SHA-256 exact. Confirm Imager+0x530 (0x0145a3c4) before HW use. Conflicts with xml3x2."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Tightened CP cave 0x00b10e5c..0x00b10f2e (210/212 B, +2 B spare, clear of ddxbase 0xb10f30) + libmpr.so cave 0x0006e240..0x0006e3d0 (400/400 B, 0 .rela.dyn overlaps); 35/35 Unicorn PASS (18/18 Thumb-2 + 17/17 AArch64); putback SHA-256 exact. Confirm Imager+0x530 (0x012ba69c) before HW use. Conflicts with xml3x2, hdmi32, lcd-display-cal."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Tightened CP cave 0x00c2f8c0..0x00c2f992 (210/288 B, +78 B spare) + libmpr.so cave 0x0006e2e0..0x0006e470 (400/400 B, 0 .rela.dyn overlaps); 35/35 Unicorn PASS (18/18 Thumb-2 + 17/17 AArch64); putback SHA-256 exact. Confirm Imager+0x530 (0x018af34c) before HW use. Conflicts with xml3x2."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Tightened CP cave 0x00ccc700..0x00ccc7d2 (210/256 B, +46 B spare) + libmpr.so cave 0x0006e740..0x0006e8d0 (400/400 B, 0 .rela.dyn overlaps); 35/35 Unicorn PASS (18/18 Thumb-2 + 17/17 AArch64); putback SHA-256 exact. Confirm Imager+0x530 (0x01751024) before HW use. Conflicts with xml3x2."
+    }
+  ]
+}

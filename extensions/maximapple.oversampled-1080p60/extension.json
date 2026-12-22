@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.oversampled-1080p60",
+  "name": "6K-to-1080p Oversampled HD Video",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Routes HD 24p/25p/30p/50p/60p through native 6K (5952x3348) readout with PSF slot B and SPC distortion-coordinate clamping in cpapp-b.bin (3 APS-C bodies, RAM-only, core API 4).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin 6K->1080p oversampling research (1080p_binning) and CP_1080OS_UIPC table (ILCE-6700 2.00)",
+      "by": "Himpq and Pilot/FireHydrant contributors",
+      "url": "https://github.com/Himpq/Pilot",
+      "licence": "MIT",
+      "changes": "Packaged the 13 ILCE-6700 2.00 cpapp-b.bin patches and ported byte-verified equivalents to ILME-FX30 6.01 (PolyEval struct offset +0x40/+0x42!) and ZV-E10M2 1.02 (+0x60/+0x62) as an alext/1 extension."
+    },
+    {
+      "what": "alext/1 extension format and core API 4 cp space",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified CP-RAM patches as an alext/1 extension."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=61b7fe5c0ce227ea (13/13 guards+writes; Unicorn SPC 5/5 width-clamp cases + PSF slot B sel=0/1 passed; PolyEval=0x389d10 w_off=0x60 h_off=0x62)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=2877ba56332e9157 (13/13 guards+writes; Unicorn SPC 5/5 width-clamp cases + PSF slot B sel=0/1 passed; PolyEval=0x34cf04 w_off=0x40 h_off=0x42)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=99a1d5ac2f1c873c (13/13 guards+writes; Unicorn SPC 5/5 width-clamp cases + PSF slot B sel=0/1 passed; PolyEval=0x34c114 w_off=0x60 h_off=0x62)."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "ftpbkclamp_a6700_v1",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1753000",
+          "old": "e0fc9f040000000001010000d4000000",
+          "new": "0f7c8052ef59a0720e781c12df010f6b"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1753010",
+          "old": "000000000000000098fe9f0400000000",
+          "new": "a1000054810000b42e0040394e000035"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1753020",
+          "old": "01010000d40000000000000000000000",
+          "new": "81010010ab6f78140f7c8052ef59a072"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1753030",
+          "old": "5000a0040000000001010000d4000000",
+          "new": "8e781c12df010f6b81000054bf1c0072"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1753040",
+          "old": "00000000000000000802a00400000000",
+          "new": "41000054a50040b2a41703a9816f7814"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1753050",
+          "old": "01010000d40000000000000000000000",
+          "new": "01000000000000000000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x31ec3d0",
+          "old": "c00a0e94",
+          "new": "0c9b9597"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x31ec78c",
+          "old": "d1090e94",
+          "new": "1d9a9597"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x31ecfa8",
+          "old": "ca070e94",
+          "new": "16989597"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x356ee4c",
+          "old": "a41703a9",
+          "new": "77908717"
+        }
+      ]
+    }
+  ]
+}

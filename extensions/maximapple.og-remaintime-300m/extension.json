@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.og-remaintime-300m",
+  "name": "Open Gate 300 Mbps Remaining-Time Fix",
+  "version": "1.1.0",
+  "category": "recording",
+  "summary": "Scopes CalcRecordableTime main-video lookup to 300 Mbps for the 11 bumped Open Gate / HBR profiles only; leaves GetVideoBitrate and all other modes untouched (11/16 bodies).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Open Gate 300 Mbps encoder bitrate tables and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Added a scoped 100 B ARM64 tail-cave hook on MovieRemain::CalcRecordableTime (+0x68) matching the 11 bumped 300 Mbps (VideoParamComb, FrameRate, VQuality) tuples without altering the global GetVideoBitrate table. Expanded from 6 to 11 bodies in Wave 28B."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "targets": [
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=1a7a8007828810f9 (hook=0x12c2b8, cave=0x2e9e44..0x2e9ea8, 100 B, plt=0x7ca80); 127/127 Unicorn ARM64 checks; putback SHA-256 exact. Mutually exclusive with og35k_mpr_av_a7iv_v1."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=4fb6d886c1ac6203 (hook=0x12b150, cave=0x2e4700..0x2e4764, 100 B, plt=0x7cad0); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=c749bfaf0bf66421 (hook=0x12b2ec, cave=0x2e4800..0x2e4864, 100 B, plt=0x7cad0); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=e45dde41291cf45d (hook=0x116bd8, cave=0x2c7ee0..0x2c7f44, 100 B, plt=0x74ac0); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=59ea134f5a401663 (hook=0x12c920, cave=0x2eaf9c..0x2eb000, 100 B, plt=0x7cd30); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=9aeef3b9edb3d011 (hook=0x12a1f4, cave=0x2e1930..0x2e1994, 100 B, plt=0x7cf70); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=db4e1734f0f40f73 (hook=0x12a1f4, cave=0x2e1930..0x2e1994, 100 B, plt=0x7cf70); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. Matches FX3 7.02 layout and og_highbitrate_fx3a_200 tier_300M_profiles (108/108 old-byte match on fx3a_202 av-cam.bin)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=2ba4e927c2f9eef1 (hook=0x12a1f4, cave=0x2e195c..0x2e19c0, 100 B, plt=0x7cf70); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. Covers ogfile57r300m1_fx30_v3/v4 (exact 11 300.0M profiles)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=8adab656b6ee3e2c (hook=0x112990, cave=0x2bcf54..0x2bcfb8, 100 B, plt=0x74240); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. Covers ogfile57r300m1_zve10m2_v3/v4 (exact 11 300.0M profiles) and hbr_zve10m2_v1 (11/16 300.0M subset)."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=95756ae25a7ca0fb (hook=0x108028, cave=0x291484..0x2914e8, 100 B, plt=0x70a30); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for hbr_a6700_v1 (11/16 23.98p/25p 300.0M subset); DO NOT enable with ogfile57r260_a6700_v1 (260.0M) or --rate100."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=ba1aa289a142c2d0 (hook=0x12ba84, cave=0x2e82a4..0x2e8308, 100 B, plt=0x7cd30); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for hbr_a7r5_v1 (11/16 23.98p/25p 300.0M subset); DO NOT enable with --rate100."
+    }
+  ]
+}

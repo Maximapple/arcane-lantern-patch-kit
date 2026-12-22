@@ -1,0 +1,217 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.desqueeze-multi-ratio",
+  "name": "De-Squeeze Multi-Ratio Selector (16:9 & 3:2)",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Overrides VDF De-Squeeze Mode 1 height/width ratio (1.33x-2.0x full-width, 16:9 or 3:2 OpenGate) in cpapp-b.bin (14 bodies, RAM-only, core API 4; conflicts w/ hdmi32).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "VDF de-squeeze dynamic ratio instruction sites (0x6ba3e8 / 0x1f659a / 0x1f662e on ILCE-6700 2.00) and ratio table",
+      "by": "Himpq and Pilot/FireHydrant contributors",
+      "url": "https://github.com/Himpq/Pilot",
+      "licence": "MIT",
+      "changes": "Ported Mode 1 ratio overrides across 14 BIONZ XR firmwares (Family A/B/B2/C) as a declarative alext/1 choice extension with Capstone and Unicorn verification."
+    },
+    {
+      "what": "alext/1 extension format and core API 4 cp space",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified CP-RAM ratio patches as an alext/1 choice extension."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "conflicts": [
+    "maximapple.hdmi32"
+  ],
+  "options": [
+    {
+      "id": "ratio",
+      "label": "De-Squeeze Ratio (Mode 1)",
+      "help": "Height/width ratio for VDF De-Squeeze Mode 1 (1.3x slot). 2.0x crop (Mode 2) stays stock 3/8 (2.67:1 on both 16:9 and 3:2). Pair with desqueeze-photo-protect.",
+      "type": "choice",
+      "default": "r150-169",
+      "choices": [
+        {
+          "id": "r133-169",
+          "label": "1.33x (16:9 -> 2.37:1)",
+          "help": "16:9 base, 1.33x lens (4/3): height/width = 27/64 (LCD 720x304)."
+        },
+        {
+          "id": "r130-169",
+          "label": "1.3x (16:9 -> 2.31:1, stock)",
+          "help": "16:9 base, 1.3x lens (13/10): height/width = 45/104 (LCD 720x312, stock)."
+        },
+        {
+          "id": "r150-169",
+          "label": "1.5x (16:9 -> 2.67:1)",
+          "help": "16:9 base, 1.5x lens: height/width = 3/8 (LCD 720x272)."
+        },
+        {
+          "id": "r160-169",
+          "label": "1.6x (16:9 -> 2.84:1)",
+          "help": "16:9 base, 1.6x lens: height/width = 45/128 (LCD 720x252)."
+        },
+        {
+          "id": "r180-169",
+          "label": "1.8x (16:9 -> 3.20:1)",
+          "help": "16:9 base, 1.8x lens: height/width = 5/16 (LCD 720x224)."
+        },
+        {
+          "id": "r200-169",
+          "label": "2.0x Full (16:9 -> 3.56:1)",
+          "help": "16:9 base, 2.0x full-width: height/width = 9/32 (LCD 720x204). Mode 2 crop stays 3/8."
+        },
+        {
+          "id": "r133-32",
+          "label": "1.33x (3:2 OG -> 2.00:1)",
+          "help": "3:2 OpenGate base, 1.33x lens (4/3): height/width = 1/2 (LCD 720x360)."
+        },
+        {
+          "id": "r130-32",
+          "label": "1.3x (3:2 OG -> 1.95:1)",
+          "help": "3:2 OpenGate base, 1.3x lens (13/10): height/width = 20/39 (LCD 720x368)."
+        },
+        {
+          "id": "r150-32",
+          "label": "1.5x (3:2 OG -> 2.25:1)",
+          "help": "3:2 OpenGate base, 1.5x lens: height/width = 4/9 (LCD 720x320)."
+        },
+        {
+          "id": "r160-32",
+          "label": "1.6x (3:2 OG -> 2.40:1)",
+          "help": "3:2 OpenGate base, 1.6x lens: height/width = 5/12 (LCD 720x300)."
+        },
+        {
+          "id": "r180-32",
+          "label": "1.8x (3:2 OG -> 2.70:1)",
+          "help": "3:2 OpenGate base, 1.8x lens: height/width = 10/27 (LCD 720x268)."
+        },
+        {
+          "id": "r200-32",
+          "label": "2.0x Full (3:2 OG -> 3.00:1)",
+          "help": "3:2 OpenGate base, 2.0x full-width: height/width = 1/3 (LCD 720x240). Mode 2 crop stays 3/8."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=61b7fe5c0ce227ea: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1f659a', '0x1f662e']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=8e1ee4c48ee1c94c: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1f6286', '0x1f631a']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=f5a477588698ef96: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1f954a', '0x1f95de']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=2160603247968bb1: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1f956a', '0x1f95fe']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=5da0e9124aa927f2: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1fbc76', '0x1fbd0a']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=5c8528f46f5a8aa4: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1e5e74', '0x1e5f84']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=96b41427958c1b41: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1fb3ac', '0x1fb480']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=63122fceaeed8934: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1e539c', '0x1e54ac']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=99a1d5ac2f1c873c: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1e0b70', '0x1e0c80']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=c90d00d807874a53: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1dfb50', '0x1dfc60']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=7dd27e9d1b2e2a9f: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1dfb50', '0x1dfc60']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=2877ba56332e9157: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1e33e0', '0x1e34f0']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=eba723db657117a3: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; HDMI=['0x1fa766', '0x1fa876']); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin sha256=b432af7212a4f938: Capstone+fresh Unicorn passed all 12 ratios (DSQ_CALC 720x480 & 1920x1080; DSQ_CALC only (no HDMI_MANUAL on FX6)); 0 B overlap w/ desqueeze-photo-protect & desqueeze-af; conflicts w/ hdmi32; putback SHA-256 exact."
+    }
+  ]
+}

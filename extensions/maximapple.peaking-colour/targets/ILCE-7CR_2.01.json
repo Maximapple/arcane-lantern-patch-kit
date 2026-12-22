@@ -1,0 +1,285 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7CR",
+  "firmware": "2.01",
+  "version_txt": "32013_05.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "peaking_cyan",
+      "kind": "app-code",
+      "if": {
+        "option": "colour",
+        "is": "cyan"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8634",
+          "bytes": "f3ffff17"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e863c",
+          "bytes": "a0770139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8644",
+          "bytes": "a07b0139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e864c",
+          "bytes": "a07f0139a3030191"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8638",
+          "old": "200a8052",
+          "new": "40158052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8640",
+          "old": "400b8052",
+          "new": "c0148052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8648",
+          "old": "e0018012",
+          "new": "00028052"
+        }
+      ]
+    },
+    {
+      "name": "peaking_neon_green",
+      "kind": "app-code",
+      "if": {
+        "option": "colour",
+        "is": "neon-green"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8634",
+          "bytes": "f3ffff17"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e863c",
+          "bytes": "a0770139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8644",
+          "bytes": "a07b0139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e864c",
+          "bytes": "a07f0139a3030191"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8638",
+          "old": "200a8052",
+          "new": "20128052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8640",
+          "old": "400b8052",
+          "new": "c0068052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8648",
+          "old": "e0018012",
+          "new": "40048052"
+        }
+      ]
+    },
+    {
+      "name": "peaking_magenta",
+      "kind": "app-code",
+      "if": {
+        "option": "colour",
+        "is": "magenta"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8634",
+          "bytes": "f3ffff17"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e863c",
+          "bytes": "a0770139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8644",
+          "bytes": "a07b0139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e864c",
+          "bytes": "a07f0139a3030191"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8638",
+          "old": "200a8052",
+          "new": "400d8052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8640",
+          "old": "400b8052",
+          "new": "40198052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8648",
+          "old": "e0018012",
+          "new": "c01b8052"
+        }
+      ]
+    },
+    {
+      "name": "peaking_orange",
+      "kind": "app-code",
+      "if": {
+        "option": "colour",
+        "is": "orange"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8634",
+          "bytes": "f3ffff17"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e863c",
+          "bytes": "a0770139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8644",
+          "bytes": "a07b0139"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e864c",
+          "bytes": "a07f0139a3030191"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8638",
+          "old": "200a8052",
+          "new": "c0138052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8640",
+          "old": "400b8052",
+          "new": "80058052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x34e8648",
+          "old": "e0018012",
+          "new": "80188052"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.gyro-120p",
+  "name": "4K 100p/120p Gyroflow Metadata (LmbCollo)",
+  "version": "2.0.0",
+  "category": "recording",
+  "summary": "Enables 4K 100p/120p Gyroflow LmbCollo metadata (KLV 20520000..20520004) via cpapp-b.bin IsColloProducerEnabled + libmpr.so IsColloEnabled/GetLargeMetaInfoForCollo across 16 BIONZ XR bodies.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Switched from LmbMlog (GetLmbMlogRecStatus, 0xf010) to the hardware-verified LmbCollo pair (cpapp-b.bin IsColloProducerEnabled + libmpr.so IsColloEnabled & GetLargeMetaInfoForCollo) across all 16/16 unpacked BIONZ XR firmwares."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a1_v1 + gyro120_collo_a1_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 87/87 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a1m2_v1 + gyro120_collo_a1m2_v1, xavcsMovieMeta; extra safety flag 0x1950b1d bit 1 preserved). Unicorn ARM32+ARM64: 102/102 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a6700_v1 + gyro120_collo_a6700_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 93/93 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a7c2_v1 + gyro120_collo_a7c2_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 93/93 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a7cr_v1 + gyro120_collo_a7cr_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 93/93 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a7iv_v1 + gyro120_collo_a7iv_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 87/87 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a7r5_v1 + gyro120_collo_a7r5_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 90/90 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_s3_v1 + gyro120_collo_s3_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 87/87 PASS, revert exact."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_a9m3_v1 + gyro120_collo_a9m3_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 93/93 PASS, revert exact."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_fx2_v1 + gyro120_collo_fx2_v1, xavcsMovieMeta; extra safety flag 0x190ea6d bit 1 preserved). Unicorn ARM32+ARM64: 102/102 PASS, revert exact."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_fx3_v1 + gyro120_collo_fx3_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 87/87 PASS, revert exact."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_fx30_v1 + gyro120_collo_fx30_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 90/90 PASS, revert exact."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_fx3a_v1 + gyro120_collo_fx3a_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 87/87 PASS, revert exact."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_fx6_v1 + gyro120_collo_fx6_v1, xavcsMovieMeta + mxfMovieMeta). Unicorn ARM32+ARM64: 180/180 PASS, revert exact."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "works",
+      "evidence": "Hardware-verified on physical ZV-E1 2.02: paired LmbCollo patch (cpapp-b.bin IsColloProducerEnabled 0xb1d460 + libmpr.so IsColloEnabled 0xf6304 & GetLargeMetaInfoForCollo 0xf5a38/0xf5a64) enables Catalyst Browse / Gyroflow KLV groups 20520000..20520004 at 4K 100p/120p while keeping interlaced, 200p/240p, and IBIS flag [0x19aff4d] untouched. Unicorn: 96/96 PASS."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. LmbCollo pair (gyro120_cp_zve10m2_v1 + gyro120_collo_zve10m2_v1, xavcsMovieMeta). Unicorn ARM32+ARM64: 96/96 PASS, revert exact."
+    }
+  ]
+}

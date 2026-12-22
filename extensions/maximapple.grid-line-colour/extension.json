@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.grid-line-colour",
+  "name": "Grid Line Colour",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Replace stock white grid lines inside appFw.so view_grid_line with a selectable stella::CColor preset (alpha kept at 255).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "alext/1 extension format and selectable colour option schema",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Implemented stella::CColor [R, G, B, A] channel zeroing inside view_grid_line with alpha guarded at 0xff across 15 camera firmwares."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "options": [
+    {
+      "id": "colour",
+      "label": "Grid Line Colour",
+      "help": "Select the grid line colour replacing stock opaque white (255, 255, 255, 255). Alpha remains guarded at 255.",
+      "type": "choice",
+      "default": "cyan",
+      "choices": [
+        {
+          "id": "cyan",
+          "label": "Cyan",
+          "help": "Cyan grid lines (#00FFFF, alpha 255)."
+        },
+        {
+          "id": "green",
+          "label": "Green",
+          "help": "Green grid lines (#00FF00, alpha 255)."
+        },
+        {
+          "id": "magenta",
+          "label": "Magenta",
+          "help": "Magenta grid lines (#FF00FF, alpha 255)."
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow",
+          "help": "Yellow grid lines (#FFFF00, alpha 255)."
+        },
+        {
+          "id": "red",
+          "label": "Red",
+          "help": "Red grid lines (#FF0000, alpha 255)."
+        },
+        {
+          "id": "blue",
+          "label": "Blue",
+          "help": "Blue grid lines (#0000FF, alpha 255)."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1546200, 0x1546204, 0x1546208; w0, [x19]), alpha 0x154620c guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x16cb118, 0x16cb11c, 0x16cb120; w0, [x19]), alpha 0x16cb124 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x196cd98, 0x196cd9c, 0x196cda0; w2, [x1]), alpha 0x196cda4 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x17e4a88, 0x17e4a8c, 0x17e4a90; w0, [x19]), alpha 0x17e4a94 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x17e4b68, 0x17e4b6c, 0x17e4b70; w0, [x19]), alpha 0x17e4b74 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1880cb4, 0x1880cb8, 0x1880cbc; w0, [x19]), alpha 0x1880cc0 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1841bb4, 0x1841bb8, 0x1841bbc; w0, [x19]), alpha 0x1841bc0 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x183fbbc, 0x183fbc0, 0x183fbc4; w0, [x19]), alpha 0x183fbc8 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1946464, 0x1946468, 0x194646c; w0, [x19]), alpha 0x1946470 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1b177e8, 0x1b177ec, 0x1b177f0; w0, [x19]), alpha 0x1b177f4 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1741570, 0x1741574, 0x1741578; w2, [x1]), alpha 0x174157c guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1741140, 0x1741144, 0x1741148; w2, [x1]), alpha 0x174114c guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x1741570, 0x1741574, 0x1741578; w2, [x1]), alpha 0x174157c guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x195b458, 0x195b45c, 0x195b460; w0, [x19]), alpha 0x195b464 guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. view_grid_line stella::CColor [R,G,B,A] stores (0x179a710, 0x179a714, 0x179a718; w0, [x19]), alpha 0x179a71c guarded at 0xff. Verified in AArch64 Unicorn across stock + 6 presets + exact restore."
+    }
+  ]
+}

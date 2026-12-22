@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.peaking-colour",
+  "name": "Focus Peaking Colour",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Replace the stock Red focus peaking colour in appFw.so vdf_set_peaking with a selectable BT.601 YCbCr preset.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "alext/1 extension format and selectable colour option schema",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Implemented BT.601 [Y, Cb, Cr] Red-slot replacement inside infra_wrapper_bb::detail::vdf_set_peaking across 16 camera firmwares."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "options": [
+    {
+      "id": "colour",
+      "label": "Peaking Colour",
+      "help": "Select the custom BT.601 YCbCr colour replacing Sony's stock Red focus peaking slot. Yellow, Blue, and White peaking slots remain untouched.",
+      "type": "choice",
+      "default": "cyan",
+      "choices": [
+        {
+          "id": "cyan",
+          "label": "Cyan",
+          "help": "Cool cyan peaking (#01FFFF approx., BT.601 YCbCr 170/166/16)."
+        },
+        {
+          "id": "neon-green",
+          "label": "Neon Green",
+          "help": "High-contrast neon green peaking (#00FF01 approx., BT.601 YCbCr 145/54/34)."
+        },
+        {
+          "id": "magenta",
+          "label": "Magenta",
+          "help": "Bright magenta peaking (#FF00FE approx., BT.601 YCbCr 106/202/222)."
+        },
+        {
+          "id": "orange",
+          "label": "Orange",
+          "help": "Warm amber-orange peaking (#FF8F00 approx., BT.601 YCbCr 158/44/196)."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x2ebcda8, 0x2ebcdb0, 0x2ebcdb8), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x319b4ec, 0x319b4f4, 0x319b4fc), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x34afb6c, 0x34afb74, 0x34afb7c), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x34e8150, 0x34e8158, 0x34e8160), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x34e8638, 0x34e8640, 0x34e8648), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x35b9b6c, 0x35b9b74, 0x35b9b7c), stack Y offset 0x3d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x35223fc, 0x3522404, 0x352240c), stack Y offset 0x3d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x351b84c, 0x351b854, 0x351b85c), stack Y offset 0x3d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x32e43fc, 0x32e4404, 0x32e440c), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x387e918, 0x387e920, 0x387e928), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x2dea0a8, 0x2dea0b0, 0x2dea0b8), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x2dea244, 0x2dea24c, 0x2dea254), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x2dea0e4, 0x2dea0ec, 0x2dea0f4), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x20f0148, 0x20f0150, 0x20f0158), stack Y offset 0x3d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x33c4044, 0x33c404c, 0x33c4054), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. vdf_set_peaking Red slot (0x30fb1b0, 0x30fb1b8, 0x30fb1c0), stack Y offset 0x5d; Yellow/Blue/White untouched. Verified in AArch64 Unicorn across stock + 4 presets + exact restore."
+    }
+  ]
+}

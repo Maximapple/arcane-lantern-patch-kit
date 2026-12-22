@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.cine-ei",
+  "name": "Cine EI & Base ISO",
+  "version": "1.0.0",
+  "category": "menu",
+  "summary": "Unlocks Cine EI, Cine EI Quick, Base ISO auto-switching, and Backup clamping on non-Cinema-Line BIONZ XR bodies.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ZV-E1 cineei2 + ceiiso + bkclamp3 RAM-only suite (PR #50)",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged across seven BIONZ XR firmwares as an alext/1 code extension with a position-independent one-shot HAITA initializer."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "conflicts": [
+    "maximapple.native-3dlut"
+  ],
+  "options": [],
+  "resources": [
+    {
+      "name": "zv-e1-2-02-init",
+      "file": "resources/zv-e1-2-02-init.bin",
+      "type": "bin",
+      "sha256": "0c691ea9c58eaa6858eade028d634b9c58b7c5ce17ceceb3168c669ff5501785"
+    },
+    {
+      "name": "ilce-6700-2-00-init",
+      "file": "resources/ilce-6700-2-00-init.bin",
+      "type": "bin",
+      "sha256": "8b2d16189860c0844df980513c549da9a9c3753c163575a921142a91f456ef4f"
+    },
+    {
+      "name": "ilce-7cm2-2-01-init",
+      "file": "resources/ilce-7cm2-2-01-init.bin",
+      "type": "bin",
+      "sha256": "b229ed524e936b5a88e98be4256cbb24547fdf59e247dd01a6ba72c53540b57b"
+    },
+    {
+      "name": "ilce-7m4-6-02-init",
+      "file": "resources/ilce-7m4-6-02-init.bin",
+      "type": "bin",
+      "sha256": "bbf019b4289e5603dd68f296e87243892f69853153e0cca01c8f97b378e06416"
+    },
+    {
+      "name": "ilce-7sm3-5-01-init",
+      "file": "resources/ilce-7sm3-5-01-init.bin",
+      "type": "bin",
+      "sha256": "27f42ce06e171bad4a3d345292e3d32b60fb6e3271bd4da9cd2e5759659d0919"
+    },
+    {
+      "name": "ilce-7rm5-4-00-init",
+      "file": "resources/ilce-7rm5-4-00-init.bin",
+      "type": "bin",
+      "sha256": "f03621b568402c0b58d2553427861575347cea36ea680ba7871ef6e8c311b5a4"
+    },
+    {
+      "name": "zv-e10m2-1-02-init",
+      "file": "resources/zv-e10m2-1-02-init.bin",
+      "type": "bin",
+      "sha256": "d27cab14e2b84aa44939a27818c0b386594ccfd2d6e6d2c7b759c287a1308b7a"
+    },
+    {
+      "name": "ilce-7cr-2-01-init",
+      "file": "resources/ilce-7cr-2-01-init.bin",
+      "type": "bin",
+      "sha256": "b229ed524e936b5a88e98be4256cbb24547fdf59e247dd01a6ba72c53540b57b"
+    }
+  ],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "test"
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "test"
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Dedicated port from ILCE-7CM2 2.01 verified in Unicorn ARM64."
+    }
+  ]
+}

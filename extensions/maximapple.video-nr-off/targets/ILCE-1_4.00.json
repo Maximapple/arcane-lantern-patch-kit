@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-1",
+  "firmware": "4.00",
+  "version_txt": "39185_14.2025110501",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "video_nr_off",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x6d6cf2",
+          "bytes": "06e0002313604df6400290f8240088500120c1f810097047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x6d6d00",
+          "old": "88",
+          "new": "8b"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x33a5c0",
+          "bytes": "1bf80010032980f00781c80700f0088100205421"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x33a5ca",
+          "old": "c807",
+          "new": "0120"
+        }
+      ]
+    }
+  ]
+}

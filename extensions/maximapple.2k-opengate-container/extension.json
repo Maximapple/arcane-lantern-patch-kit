@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.2k-opengate-container",
+  "name": "2K OpenGate Container Height Fix",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Patches libmpr.so HD writer height 1080->1280 so 2K OpenGate clips write 1920x1280 in tkhd/avc1 (enable ONLY while 2K OpenGate is active).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ILCE-6700 2.00 2K OpenGate container height fix (libmpr.so +0x1ec180)",
+      "by": "Himpq and Pilot contributors",
+      "url": "https://github.com/Himpq/Pilot",
+      "licence": "MIT",
+      "changes": "Packaged as an alext/1 libmpr.so patchset, added the 10-bit S-I HD twin (+0x1ec300), and ported/Unicorn-verified on ILME-FX30 6.01 and ZV-E10M2 1.02 (w6 register shift)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "options": [
+    {
+      "id": "depth",
+      "label": "HD Writer Branches",
+      "help": "8-bit covers XAVC S HD (default). Enable 8-bit + 10-bit to also patch the XAVC S-I HD writer branch.",
+      "type": "choice",
+      "default": "s-hd",
+      "choices": [
+        {
+          "id": "s-hd",
+          "label": "8-bit (XAVC S HD)"
+        },
+        {
+          "id": "s-and-si-hd",
+          "label": "8-bit + 10-bit (XAVC S + S-I HD)"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=95756ae25a7ca0fb (8bit=0x1ec180, 10bit=0x1ec300, w5: #1080->#1280); Unicorn ARM64 verified (1920x1080 -> 1920x1280); putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=2ba4e927c2f9eef1 (8bit=0x21ff28, 10bit=0x2200bc, w6: #1080->#1280); Unicorn ARM64 verified (1920x1080 -> 1920x1280); putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=8adab656b6ee3e2c (8bit=0x1fd650, 10bit=0x1fd7e4, w6: #1080->#1280); Unicorn ARM64 verified (1920x1080 -> 1920x1280); putback SHA-256 exact."
+    }
+  ]
+}

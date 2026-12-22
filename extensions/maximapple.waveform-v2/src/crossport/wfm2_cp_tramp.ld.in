@@ -1,0 +1,15 @@
+ENTRY(wfm2_cp_gate_opd_publish)
+SECTIONS {
+  . = __CP_TRAMP_VA__;
+  .text : ALIGN(4) {
+    KEEP(*(.text.wfm2_cp_gate_opd_publish))
+    KEEP(*(.text.wfm2_cp_gate_vsync_arm))
+    KEEP(*(.text.wfm2_cp_gate_vdf_div))
+    KEEP(*(.text.wfm2_cp_gate_orient_rx))
+    KEEP(*(.text.wfm2_cp_tramp_notify))
+    *(.text .text.*)
+  }
+  /DISCARD/ : {
+    *(.ARM.exidx* .ARM.extab* .comment .note* .eh_frame* .bss .data .rodata)
+  }
+}

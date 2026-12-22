@@ -1,0 +1,330 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E10M2",
+  "firmware": "1.02",
+  "version_txt": "33002_03.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "lcd_dcal_warm_d65",
+      "kind": "patchset",
+      "if": {
+        "option": "preset",
+        "is": "warm-d65"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xbc3d00",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xbc3d7c",
+          "bytes": "0000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5216a4",
+          "bytes": "59f2adf4"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb7535c",
+          "bytes": "05f051fe"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb7540a",
+          "bytes": "05f0fafd"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb75a62",
+          "bytes": "05f0cefa"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x521550",
+          "bytes": "59f280f5"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x521560",
+          "bytes": "59f2f8f5"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xbc3d00",
+          "old": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "new": "0cb1b7f77eb97fb518a46b460326186814f8015b68434030a0f3c81001c3013ef5d10fbcb7f76df970bd04b910a0b7f791b90cb1b7f70eba70b5cab00ba4e58a6a46932340f2005630f8024b6c4304f50074a40ab44288bf344622f8024b013bf2d16846b7f7f6f94ab070bd858078000002000000000000000200000000000000020004"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x5216a4",
+          "old": "59f2adf4",
+          "new": "a2f22cf3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb7535c",
+          "old": "05f051fe",
+          "new": "4ef0d0fc"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb7540a",
+          "old": "05f0fafd",
+          "new": "4ef079fc"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb75a62",
+          "old": "05f0cefa",
+          "new": "4ef04df9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x521550",
+          "old": "59f280f5",
+          "new": "a2f2ebf3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x521560",
+          "old": "59f2f8f5",
+          "new": "a2f2e7f3"
+        }
+      ]
+    },
+    {
+      "name": "lcd_dcal_cool_d75",
+      "kind": "patchset",
+      "if": {
+        "option": "preset",
+        "is": "cool-d75"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xbc3d00",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xbc3d7c",
+          "bytes": "0000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5216a4",
+          "bytes": "59f2adf4"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb7535c",
+          "bytes": "05f051fe"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb7540a",
+          "bytes": "05f0fafd"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb75a62",
+          "bytes": "05f0cefa"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x521550",
+          "bytes": "59f280f5"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x521560",
+          "bytes": "59f2f8f5"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xbc3d00",
+          "old": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "new": "0cb1b7f77eb97fb518a46b460326186814f8015b68434030a0f3c81001c3013ef5d10fbcb7f76df970bd04b910a0b7f791b90cb1b7f70eba70b5cab00ba4e58a6a46932340f2005630f8024b6c4304f50074a40ab44288bf344622f8024b013bf2d16846b7f7f6f94ab070bd7a8086000002000000000000000200000000000000020004"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x5216a4",
+          "old": "59f2adf4",
+          "new": "a2f22cf3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb7535c",
+          "old": "05f051fe",
+          "new": "4ef0d0fc"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb7540a",
+          "old": "05f0fafd",
+          "new": "4ef079fc"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb75a62",
+          "old": "05f0cefa",
+          "new": "4ef04df9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x521550",
+          "old": "59f280f5",
+          "new": "a2f2ebf3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x521560",
+          "old": "59f2f8f5",
+          "new": "a2f2e7f3"
+        }
+      ]
+    },
+    {
+      "name": "lcd_dcal_neutral",
+      "kind": "patchset",
+      "if": {
+        "option": "preset",
+        "is": "neutral"
+      },
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xbc3d00",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xbc3d7c",
+          "bytes": "0000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5216a4",
+          "bytes": "59f2adf4"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb7535c",
+          "bytes": "05f051fe"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb7540a",
+          "bytes": "05f0fafd"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb75a62",
+          "bytes": "05f0cefa"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x521550",
+          "bytes": "59f280f5"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x521560",
+          "bytes": "59f2f8f5"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xbc3d00",
+          "old": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "new": "0cb1b7f77eb97fb518a46b460326186814f8015b68434030a0f3c81001c3013ef5d10fbcb7f76df970bd04b910a0b7f791b90cb1b7f70eba70b5cab00ba4e58a6a46932340f2005630f8024b6c4304f50074a40ab44288bf344622f8024b013bf2d16846b7f7f6f94ab070bd808080000002000000000000000200000000000000020004"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x5216a4",
+          "old": "59f2adf4",
+          "new": "a2f22cf3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb7535c",
+          "old": "05f051fe",
+          "new": "4ef0d0fc"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb7540a",
+          "old": "05f0fafd",
+          "new": "4ef079fc"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xb75a62",
+          "old": "05f0cefa",
+          "new": "4ef04df9"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x521550",
+          "old": "59f280f5",
+          "new": "a2f2ebf3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x521560",
+          "old": "59f2f8f5",
+          "new": "a2f2e7f3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX6",
+  "firmware": "6.02",
+  "version_txt": "49186_18.2026091001",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "desqueeze_photo_protect",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x60b310",
+          "bytes": "04281fd002280ad0012810d1022e1dd0052e0cd140f2a32a4ff4d06619e0022e10d0052e03d14ff02d0a802611e0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x60b33e",
+          "bytes": "0020abf80000abf80200200cabf80440abf8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x60b310",
+          "old": "04281fd002280ad0012810d1022e1dd0052e0cd140f2a32a4ff4d06619e0022e10d0052e03d14ff02d0a802611e0",
+          "new": "022e01d0052e12d104281bd0022808d001280cd1022e19d040f2a32a4ff4d06617e0022e0ed04ff02d0a802611e0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x60b33e",
+          "old": "0020abf80000abf80200200cabf80440abf8",
+          "new": "01b021463346bde8000fbde8f040cff7eeb7"
+        }
+      ]
+    }
+  ]
+}

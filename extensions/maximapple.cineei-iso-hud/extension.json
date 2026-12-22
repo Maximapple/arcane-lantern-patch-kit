@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.cineei-iso-hud",
+  "name": "Cine EI Live-View Base ISO Readout",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Keeps the live shooting screen Base ISO readout visible under Cine EI and Cine EI Quick on 11 non-FX BIONZ XR bodies (4 bytes, RAM-only).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "alext/1 extension format and loader specification",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Original translator_mp_iso_sensitivity::translate hide_flag_50 patch packaged for 11 non-FX BIONZ XR bodies (offline-emulated)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "4-byte translator_mp_iso_sensitivity::translate patch (0x2496990: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed. The same 4-byte 0x2496990 patch was verified on physical PAL ZV-E1 2.02 silicon (2026-12-21 standalone RAM apply/read-back/put-back: im.elf=530 unchanged, 0 crashes, final stock dump clean; companion ZV-E1 Cine EI tooling step cineei_hud h40-h42 restores the live shooting-screen Base ISO readout without the omitted FX3/FX30 Big-6 overlay). Packaged alext target status remains 'emulated' pending an on-camera alext run."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x229888c: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility + send_to_mp_distributor)."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x2ca3dec: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility + send_to_mp_distributor)."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x207fb74: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility + send_to_mp_distributor)."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x22666dc: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility + send_to_mp_distributor)."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x2488630: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility + send_to_mp_distributor)."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x23e75d8: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility [vis=2] + send_to_mp_distributor). Body also ships Big 6 / Base ISO widgets; restores live view_mp_iso_sensitivity readout alongside them."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x23e779c: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility [vis=2] + send_to_mp_distributor). Body also ships Big 6 / Base ISO widgets; restores live view_mp_iso_sensitivity readout alongside them."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x244d608: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility [vis=2] + send_to_mp_distributor [frame+0x3a]). Body also ships Big 6 / Base ISO widgets; restores live view_mp_iso_sensitivity readout alongside them."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x240c030: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility [vis=2] + send_to_mp_distributor [frame+0x3a]). Body also ships Big 6 / Base ISO widgets; restores live view_mp_iso_sensitivity readout alongside them."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not tested on physical hardware. 4-byte translator_mp_iso_sensitivity::translate patch (0x240e154: e1179f1a -> 01008052) with ELF + 56B before + 16B after guards; Unicorn ARM64 9/9 cases passed (translate + update_visibility [vis=2] + send_to_mp_distributor [frame+0x3a]). Body also ships Big 6 / Base ISO widgets; restores live view_mp_iso_sensitivity readout alongside them."
+    }
+  ]
+}

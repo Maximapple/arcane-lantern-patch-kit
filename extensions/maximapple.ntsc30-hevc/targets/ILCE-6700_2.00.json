@@ -1,0 +1,76 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "ntsc30hevc_a6700",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x352a9a0",
+          "bytes": "d5ffff17e0008052d3ffff17802740b9"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3524750",
+          "bytes": "75feff97000c40b9800200b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x352a9b0",
+          "old": "60030034",
+          "new": "60ffff34"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x352a9b8",
+          "old": "80040054",
+          "new": "60ffff54"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x352478c",
+          "old": "7f0200b9",
+          "new": "a0008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3524790",
+          "old": "f5ffff17",
+          "new": "f4ffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x352475c",
+          "old": "40008052",
+          "new": "e0008052"
+        }
+      ]
+    }
+  ]
+}

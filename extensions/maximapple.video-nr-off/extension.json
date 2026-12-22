@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.video-nr-off",
+  "name": "Video NR Off (Temporal + Spatial)",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Disables Temporal (CamNrv D840) and Spatial (CAMNRS/IsCamNrsDisabled) video NR in cpapp-b.bin RAM across all 16 BIONZ XR bodies (core API 4, 0 caves, 3 B).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ILCE-6700 2.00 video_nr.h (CamNrv D840, CAMNRS CalcParam, IsCamNrsDisabled)",
+      "by": "Himpq and Pilot contributors",
+      "url": "https://github.com/Himpq/Pilot",
+      "licence": "MIT",
+      "changes": "Converted to RAM-only alext/1 cp patchset with full guards and ported/Unicorn-verified across all 15 additional BIONZ XR firmwares (Gen-1 inline lsls->movs, Gen-2 exact, Gen-3 hoisted movs r0,#0)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=61b7fe5c0ce227ea (gen2; 3 writes / 3 B; CamNrv=0x76ce00, CAMNRS=0x380d90, IsCamNrsDisabled=0x382710); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=f5a477588698ef96 (gen2; 3 writes / 3 B; CamNrv=0x77f40c, CAMNRS=0x38c214, IsCamNrsDisabled=0x38db94); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=2160603247968bb1 (gen2; 3 writes / 3 B; CamNrv=0x77f624, CAMNRS=0x38c380, IsCamNrsDisabled=0x38dd00); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=3269bf6242633979 (gen2; 3 writes / 3 B; CamNrv=0x74bb24, CAMNRS=0x374358, IsCamNrsDisabled=0x375cd8); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=2877ba56332e9157 (gen2; 3 writes / 3 B; CamNrv=0x716376, CAMNRS=0x343fc8, IsCamNrsDisabled=0x345948); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=8e1ee4c48ee1c94c (gen2; 3 writes / 3 B; CamNrv=0x76a9de, CAMNRS=0x3806ac, IsCamNrsDisabled=0x38202c); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=96b41427958c1b41 (gen3; 3 writes / 3 B; CamNrv=0x7d6632, CAMNRS=0x3ba12c, IsCamNrsDisabled=0x3bb970); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=5da0e9124aa927f2 (gen3; 3 writes / 3 B; CamNrv=0x7dbd02, CAMNRS=0x3c15c2, IsCamNrsDisabled=0x3c2e20); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=eba723db657117a3 (gen3; 3 writes / 3 B; CamNrv=0x7d85e6, CAMNRS=0x3b9e34, IsCamNrsDisabled=0x3bb678); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=99a1d5ac2f1c873c (gen3; 3 writes / 3 B; CamNrv=0x7416a0, CAMNRS=0x342e1c, IsCamNrsDisabled=0x344660); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=5c8528f46f5a8aa4 (gen1; 2 writes / 3 B; CamNrv=0x6d6cf2, IsCamNrsDisabled_inline=0x33a5c0); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=7b9b137d696e5972 (gen1; 2 writes / 3 B; CamNrv=0x6cfedc, IsCamNrsDisabled_inline=0x33b55c); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=63122fceaeed8934 (gen1; 2 writes / 3 B; CamNrv=0x6be6ca, IsCamNrsDisabled_inline=0x328824); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=c90d00d807874a53 (gen1; 2 writes / 3 B; CamNrv=0x6a9352, IsCamNrsDisabled_inline=0x323b00); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=7dd27e9d1b2e2a9f (gen1; 2 writes / 3 B; CamNrv=0x6a9352, IsCamNrsDisabled_inline=0x323b00); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. cpapp-b.bin sha256=b432af7212a4f938 (gen1; 2 writes / 3 B; CamNrv=0x6b2c62, IsCamNrsDisabled_inline=0x32b9ac); Unicorn Thumb-2 stock vs patched verified; putback SHA-256 exact."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E10M2",
+  "firmware": "1.02",
+  "version_txt": "33002_03.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "gyro120_cp_zve10m2_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xace418",
+          "bytes": "1351207ac0f26c1109780843000605d0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xace42c",
+          "bytes": "a07a08b9e07a08b10020b0bd217b0020"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xace43c",
+          "bytes": "19b9e17b"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xace440",
+          "bytes": "002908bf0120b0bd"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xace428",
+          "old": "607818b9",
+          "new": "607800bf"
+        }
+      ]
+    },
+    {
+      "name": "gyro120_collo_zve10m2",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf19f0",
+          "bytes": "f5ffff17df0e007148feff54eaffff17"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf1a08",
+          "bytes": "fd7bbda9c00d009000401b91fd030091"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf1a3c",
+          "bytes": "61ca4239000080d2c1000034610642b9"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf22bc",
+          "bytes": "03fdff97a0af4039e0000035a02f40b9"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf22d0",
+          "bytes": "e0879f1af30b40f9fd7bc3a8c0035fd6"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf1a00",
+          "old": "5f1c0071",
+          "new": "5f240071"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf1a2c",
+          "old": "00486238610000102088208b00001fd6",
+          "new": "5f0c0071290200541f2003d51f2003d5"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf22cc",
+          "old": "1ff00071",
+          "new": "1fe00171"
+        }
+      ]
+    }
+  ]
+}

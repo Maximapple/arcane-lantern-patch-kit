@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "ibisroll_zv",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9c230",
+          "bytes": "2de9000f89b00d46044606f0f9fa0028"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9c244",
+          "bytes": "706100204bf67802c0f2a011c0f29412"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9cd58",
+          "bytes": "c0f2a5110870704746f27062c0f2a012"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9cd6c",
+          "bytes": "46f27260c0f2a010"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9cd78",
+          "bytes": "704746f27460c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9cd84",
+          "bytes": "0000704746f27460c0f2a010"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xa9cd94",
+          "bytes": "70474af2fe71c0f2a5110870704700f0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa9c240",
+          "old": "5ed046f2",
+          "new": "00bf46f2"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa9cd68",
+          "old": "12880280",
+          "new": "00220280"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa9cd74",
+          "old": "00880880",
+          "new": "00200880"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa9cd80",
+          "old": "a010b0f9",
+          "new": "a0104ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0xa9cd90",
+          "old": "b0f90000",
+          "new": "4ff00000"
+        }
+      ]
+    }
+  ]
+}

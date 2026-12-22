@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX3A",
+  "firmware": "2.02",
+  "version_txt": "39181_05.2025122504",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "lut_custom_keys",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30a5f48",
+          "bytes": "6f010000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30a5fbc",
+          "bytes": "0000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30c43e0",
+          "bytes": "5a040000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30c4454",
+          "bytes": "0000000000000000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30a5fc2",
+          "old": "0000",
+          "new": "0101"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30a5fc7",
+          "old": "00",
+          "new": "01"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30c445a",
+          "old": "0000",
+          "new": "0101"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x30c445f",
+          "old": "000000",
+          "new": "010101"
+        }
+      ]
+    }
+  ]
+}

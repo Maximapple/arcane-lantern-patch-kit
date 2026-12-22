@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7RM5",
+  "firmware": "4.00",
+  "version_txt": "31180_08.2025103103",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "cineei_hud_a7rm5",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x240e11c",
+          "bytes": "fd7b01a9fd430091608843b9f35302a9f40301aa00080051f55b03a91f040071f76304a9f30303aa010080528800005460d043b91f040071"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x240e158",
+          "bytes": "760240b91700805281420139618a40b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x240e154",
+          "old": "e1179f1a",
+          "new": "01008052"
+        }
+      ]
+    }
+  ]
+}

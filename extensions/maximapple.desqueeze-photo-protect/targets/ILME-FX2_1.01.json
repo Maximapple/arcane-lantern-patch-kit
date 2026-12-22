@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX2",
+  "firmware": "1.01",
+  "version_txt": "45002_02.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "desqueeze_photo_protect",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1fa0ee",
+          "bytes": "dfe800f0030d1c41170076b3022e31d0052e1cd14ff4d06940f2a32a33e076b3022e06d0052e12d14ff080094ff02d0a29e04ff008094ff0030a24e0022e11d0052e04d14ff430794ff0e10a1be0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1fa13c",
+          "bytes": "0020a8f80000a8f80200200ca8f80440a8f80600b9e0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1fa0ee",
+          "old": "dfe800f0030d1c41170076b3022e31d0052e1cd14ff4d06940f2a32a33e076b3022e06d0052e12d14ff080094ff02d0a29e04ff008094ff0030a24e0022e11d0052e04d14ff430794ff0e10a1be0",
+          "new": "022e01d0052e16d103283cd01ad8022e15d030b1012809d04ff430794ff0e10a31e04ff4d06940f2a32a2ce04ff080094ff02d0a27e056b9012820d010e0c8b102280fd04ff008094ff0030a1be0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1fa13c",
+          "old": "0020a8f80000a8f80200200ca8f80440a8f80600b9e0",
+          "new": "03b021463346bde8000fbde8f04000f0edb818b1f4e7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7SM3",
+  "firmware": "5.01",
+  "version_txt": "39183_16.2026041504",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "desqueeze_photo_protect",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1e4e82",
+          "bytes": "020b1332"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1e4e86",
+          "bytes": "022e22d0052e15d140f2a32a4ff4d06526e0022e1dd0052e0cd14ff02d0a80251ee0022e19d0052e04d14ff04b0a4ff4807515e0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1e4eba",
+          "bytes": "0020a8f80000a8f80200200ca8f80440a8f80600"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1e4e82",
+          "old": "020b1332",
+          "new": "02020202"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1e4e86",
+          "old": "022e22d0052e15d140f2a32a4ff4d06526e0022e1dd0052e0cd14ff02d0a80251ee0022e19d0052e04d14ff04b0a4ff4807515e0",
+          "new": "022e13d0052e15d1022829d804d040b14ff02d0a802523e04ff04b0a4ff480751ee040f2a32a4ff4d06519e0022817d813d007e0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1e4eba",
+          "old": "0020a8f80000a8f80200200ca8f80440a8f80600",
+          "new": "21463346bde80007bde8f04000f04db808b104e0"
+        }
+      ]
+    }
+  ]
+}

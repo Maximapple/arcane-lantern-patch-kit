@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-1M2",
+  "firmware": "4.00",
+  "version_txt": "34023_06.2025100701",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "desqueeze_photo_protect",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1faea6",
+          "bytes": "dfe800f0020b251e022e1dd0052e0cd140f2a32a4ff4d06519e0022e10d0052e03d14ff02d0a802511e0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x1faed0",
+          "bytes": "0020a8f80000a8f80200200ca8f80440a8f8060041e0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1faea6",
+          "old": "dfe800f0020b251e022e1dd0052e0cd140f2a32a4ff4d06519e0022e10d0052e03d14ff02d0a802511e0",
+          "new": "022e0dd0052e10d1012816d804d040f2a32a4ff4d0651ae04ff02d0a802516e001280ad880b10be000bf"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x1faed0",
+          "old": "0020a8f80000a8f80200200ca8f80440a8f8060041e0",
+          "new": "21463346bde80007bde8f04000f048b8032800d006e0"
+        }
+      ]
+    }
+  ]
+}

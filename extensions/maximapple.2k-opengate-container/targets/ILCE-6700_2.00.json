@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "modules": [
+    {
+      "name": "og2k_container",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1ec174",
+          "bytes": "0200805203018052240080520587805206f0805206000014"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1ec180",
+          "old": "05878052",
+          "new": "05a08052"
+        },
+        {
+          "op": "guard",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1ec2f4",
+          "bytes": "0200805243018052240080520587805206f08052b8ffff17"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1ec300",
+          "old": "05878052",
+          "new": "05a08052"
+        }
+      ]
+    }
+  ]
+}

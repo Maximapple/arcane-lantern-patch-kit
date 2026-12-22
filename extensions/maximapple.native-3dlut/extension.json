@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.native-3dlut",
+  "name": "Native 3D-LUT and VFX MLUT (RAM-Only)",
+  "version": "1.1.0",
+  "category": "look",
+  "summary": "RAM-only built-in VFX MLUT lookname override (14/16 bodies, 4 options) and native 17^3 3D-LUT/PPLUT hooks (ILCE-7M4 6.02, zero /cert/lut). ILCE-7RM5 4.00 excluded (stripped 12-entry CP table).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified RAM-only VFX MLUT override (ILCE-7SM3 5.01) and native 3D-LUT/PPLUT hooks (ILCE-7M4 6.02) as an alext/1 extension."
+    },
+    {
+      "what": "a7iv-video-extensions (native 3D-LUT / Log Shooting / PPLUT1-4 offsets & payload)",
+      "by": "xcsilent",
+      "url": "https://github.com/xcsilent/a7iv-video-extensions",
+      "licence": "Apache-2.0",
+      "changes": "Audited for ILCE-7M4 6.02 RAM-only scope; removed /cert/lut flash patches, superseded .rela.dyn writes, and isolated boot-only hook 0x00150a66."
+    },
+    {
+      "what": "Wave 28E VFX MLUT expansion across 13 additional 29-entry BIONZ XR firmwares",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Added 13 verified mlut_*_v1 CP targets (588/588 Unicorn Thumb-2 PASS across all 14 29-entry bodies; lane-3 FX3/FX3A and shifted-enum FX2 handled; ILCE-7RM5 4.00 excluded)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "conflicts": [
+    "maximapple.cine-ei",
+    "maximapple.lut-custom-keys"
+  ],
+  "options": [
+    {
+      "id": "look",
+      "label": "Built-in VFX MLUT look",
+      "help": "Selects the built-in MLUT_LOOKNAME override byte on all 14 29-entry bodies (strict 32-bit 00000000 sibling-byte guard). FX2 1.01 uses shifted enums (0x1b/0x11/0x18/0x1c); FX3 7.02 and FX3A 2.02 write lane 3 (0x1435c83). Unused on ILCE-7M4 6.02.",
+      "type": "choice",
+      "default": "s709",
+      "choices": [
+        {
+          "id": "s709",
+          "label": "S709 (enum 0x19)"
+        },
+        {
+          "id": "vintage709",
+          "label": "Vintage709 (enum 0x10)"
+        },
+        {
+          "id": "aces",
+          "label": "ACES (enum 0x16)"
+        },
+        {
+          "id": "tando",
+          "label": "TANDO (enum 0x1a)"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "lut3d-a7iv-cp-mlut",
+      "file": "resources/lut3d_a7iv_cp_mlut.bin",
+      "type": "bin",
+      "sha256": "4ed964b49f53dc1383c46690cbaa997e430d33002c56fff6ff40291a2dbb89e2"
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_a1m2_v1 word 0x19386f8 (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_a1_v1 word 0x152b54c (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_a6700_v1 word 0x199eeec (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_c2_v1 word 0x1a533f0 (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_cr_v1 word 0x1a521a0 (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_a9m3_v1 word 0x1b03094 (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_fx2_v1 word 0x18f6324 (lane 1, shifted enums 1b/11/18/1c); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_fx30_v1 word 0x155d66c (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_fx3a_v1 word 0x1435c80 (lane 3, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_fx3_v1 word 0x1435c80 (lane 3, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_fx6_v1 word 0x1626dec (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_zve10m2_v1 word 0x15ff0cc (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. mlut_zv_v1 word 0x1996784 (lane 1, standard enums 19/10/16/1a); 42/42 Unicorn Thumb-2 PASS, putback SHA-256 exact, 0 pr_c overlaps. Requires 64 B aligned CP window in platform.json."
+    }
+  ]
+}

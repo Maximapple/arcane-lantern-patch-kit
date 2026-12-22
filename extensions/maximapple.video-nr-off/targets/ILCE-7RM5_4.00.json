@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7RM5",
+  "firmware": "4.00",
+  "version_txt": "31180_08.2025103103",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "video_nr_off",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x74bb24",
+          "bytes": "06e0002313604df6400290f8240088500120c1f810097047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x74bb32",
+          "old": "88",
+          "new": "8b"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x374358",
+          "bytes": "392099f88a01012805d100207082c6e90000b060f1e099f8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x374360",
+          "old": "05",
+          "new": "ff"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x375cd8",
+          "bytes": "1af80010032902d201f0010004e00ff6444098f3d2f00020"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x375ce0",
+          "old": "01",
+          "new": "41"
+        }
+      ]
+    }
+  ]
+}

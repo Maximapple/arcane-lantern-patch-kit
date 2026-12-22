@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX3A",
+  "firmware": "2.02",
+  "version_txt": "39181_05.2025122504",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "ntscpal_fx3a_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2325160",
+          "bytes": "682a1894150040b9e00313aa63f21d94"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2325174",
+          "bytes": "a0af40b9e00400341f040071e0040054"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2325630",
+          "bytes": "34291894150040b9e00313aa2ff11d94"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2325644",
+          "bytes": "a0af40b9600300341f04007160030054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2325170",
+          "old": "f5300034",
+          "new": "87010014"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2325640",
+          "old": "35040034",
+          "new": "21000014"
+        }
+      ]
+    }
+  ]
+}

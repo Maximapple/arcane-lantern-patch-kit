@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.hdmi32",
+  "name": "Clean 3:2 HDMI and Cinema OSD",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Enables clean 3:2 HDMI output with optional Cinema OSD cave hooks in cpapp-b.bin (15 bodies, XN=0, core API 4; ILME-FX6 NO_PATH).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged verified hdmi32 (two-phase picture_ratio ordered writes) and optional hdmi32_pro Cinema OSD patches as an alext/1 extension across 15 camera firmwares (core hdmi32 on ILCE-1, ILCE-1M2, ILCE-9M3; ILME-FX6 lacks picture_ratio/mode_fn/ratio_fn)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "conflicts": [
+    "maximapple.desqueeze-multi-ratio",
+    "maximapple.lcd-display-cal",
+    "maximapple.waveform-v2",
+    "maximapple.hfr-fallback"
+  ],
+  "options": [
+    {
+      "id": "osd",
+      "label": "Cinema OSD hooks (hdmi32_pro)",
+      "help": "Also install the XN=0 .text cave and bl hooks so Cinema OSD stays aligned on 3:2 HDMI output.",
+      "type": "switch",
+      "default": true
+    }
+  ],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xbef200..0xbef230 and 0xbef2a0..0xbef394; 0 B overlap with siblings)."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xccc680..0xccc6c0 and 0xccc4c0..0xccc5b4; 0 B overlap with siblings)."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xbc3410..0xbc3428 and 0xbc3480..0xbc3564; 0 B overlap with siblings)."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin (Wave 19E Unicorn PASS; 18 guards / 78 writes, 0 B overlap with siblings)."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Core hdmi32 module (XN=0 cave 0xb11d80..0xb11dc0, 64 B; 14g/39w; sha256 5c8528f46f5a8aa4; Unicorn Thumb-2 PASS, putback SHA-256 exact). Optional Cinema OSD hdmi32_pro hooks not staged. Requires Core API 4 platform.json coprocessor windows."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Core hdmi32 module (XN=0 cave 0xcc8480..0xcc84c0, 64 B; 13g/31w; sha256 96b41427958c1b41; atomic 4 B clean-output branches 0x72233c/0x722c54 avoiding cache-line cross; Unicorn Thumb-2 PASS, putback SHA-256 exact). Optional Cinema OSD hdmi32_pro hooks not staged. Requires Core API 4 platform.json coprocessor windows."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Core hdmi32 module (XN=0 cave 0xccb900..0xccb930, 48 B; 11g/24w; sha256 5da0e9124aa927f2; Unicorn Thumb-2 PASS, putback SHA-256 exact). Optional Cinema OSD hdmi32_pro hooks not staged. Requires Core API 4 platform.json coprocessor windows."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX6",
+  "firmware": "6.02",
+  "version_txt": "49186_18.2026091001",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "desqueeze_multi_ratio",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x60b35c",
+          "bytes": "4ff02d0a6826"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r133-169"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff01b0a4026"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r150-169"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0030a0826"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r160-169"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff02d0a8026"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r180-169"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0050a1026"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r200-169"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0090a2026"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r133-32"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0010a0226"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r130-32"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0140a2726"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r150-32"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0040a0926"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r160-32"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0050a0c26"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r180-32"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff00a0a1b26"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "ratio",
+            "is": "r200-32"
+          },
+          "space": "cp",
+          "addr": "0x60b35c",
+          "old": "4ff02d0a6826",
+          "new": "4ff0010a0326"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7CM2",
+  "firmware": "2.01",
+  "version_txt": "32014_05.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "vertical_disp_toggle",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x286caa0",
+          "bytes": "20af0290006013910088409100803791c0035fd620af0290006013910088409100a03791c0035fd6"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x7e732b8",
+          "old": "01000000",
+          "new": "00000000"
+        }
+      ]
+    }
+  ]
+}

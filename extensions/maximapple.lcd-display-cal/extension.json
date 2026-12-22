@@ -1,0 +1,181 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.lcd-display-cal",
+  "name": "LCD Display Color Calibration (RAM-only)",
+  "version": "0.3.0",
+  "category": "display",
+  "summary": "Pure RAM-only, LCD-only (r4==0) VPH P1 RGB Gain, MTX2, and Gamma hooks inside cpapp-b.bin (Core API 4). EVF stays 100% stock; zero /setting/dcal.bin writes.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Erlla Method 18 VPH P1 post-blend display color calibration hook architecture",
+      "by": "Erlla",
+      "url": "https://github.com/Erlla/sony-a7m4-custom-firmware",
+      "licence": "GPL-3.0-only",
+      "changes": "Stripped /setting/dcal.bin flash persistence, CMD 0x4000 RPC, and libObj.so edits; converted into pure RAM-only LCD-only (r4==0) option-selected cpapp-b.bin hooks in pr_c-disjoint .text RX tails."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "options": [
+    {
+      "id": "preset",
+      "label": "LCD Calibration Preset",
+      "help": "Select a RAM-only LCD VPH P1 calibration preset (EVF always stays 100% stock; zero flash writes).",
+      "type": "choice",
+      "default": "warm-d65",
+      "choices": [
+        {
+          "id": "warm-d65",
+          "label": "Warm D65 (+4% R, -6% B)",
+          "help": "Gentle warm shift for cooler LCD panels (R=133/128, G=128/128, B=120/128, identity MTX2, gamma=1.00x). EVF untouched."
+        },
+        {
+          "id": "cool-d75",
+          "label": "Cool D75 (-5% R, +5% B)",
+          "help": "Gentle cool shift for warmer LCD panels (R=122/128, G=128/128, B=134/128, identity MTX2, gamma=1.00x). EVF untouched."
+        },
+        {
+          "id": "neutral",
+          "label": "Neutral (1.0x Identity Check)",
+          "help": "1.0x identity passthrough through all hooks (R=G=B=128, identity MTX2, gamma=1024/1024) for safe verification."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00c2fcb0..0x00c2ff20 (132/624 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 6 BL hooks verified (phys_map 0x1a7e808, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00acac40..0x00acae00 (132/448 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x13eb294, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor (r4==0); non-zero passthrough."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00c0fe88..0x00c0ff30 (132/168 B pure-zero .text tail; 3 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x19c1ba0, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor (r4==0); HW XN=0 tail (132/168 B, +36 B spare)."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b11dc0..0x00b11f80 (132/448 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x14dfd30, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00cc8e00..0x00cc9000 (132/512 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 6 BL hooks verified (phys_map 0x196402c, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00c2fcb0..0x00c2fe80 (132/464 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 6 BL hooks verified (phys_map 0x1a7d5b8, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00ae3b40..0x00ae3d00 (132/448 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x1414570, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00ccbe00..0x00ccc000 (132/512 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x1b2e984, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00cccd00..0x00cccf30 (132/560 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 6 BL hooks verified (phys_map 0x1921eac, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b79c00..0x00b79db0 (132/432 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x15862d0, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor (r4==0); non-zero passthrough."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00acad00..0x00acae00 (132/256 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x13eb294, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor (r4==0); non-zero passthrough; 0-ref cave disjoint from hfr-fallback."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00ad8e00..0x00ad9000 (132/512 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x164f1ec, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor only (no built-in EVF); generic cmp r4,#2 retained, gates strictly on r4==0."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00bc3d00..0x00bc3f30 (132/560 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 6 BL hooks verified (phys_map 0x162a9b4, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD only (no EVF); generic cmp r4,#2 retained, gates strictly on r4==0."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00bef168..0x00bef1f0 (132/136 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x193e9a0, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched); native .text RX (XN=0) tail 0xbef168..0xbef1f0 (132/136 B, +4 B spare before hdmi32 guard)."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b10e60..0x00b10f20 (132/192 B pure-zero .text tail; 0 aligned refs; conflicts=maximapple.hdmi32); 3 BL hooks verified (phys_map 0x14648d8, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched); native .text RX (XN=0) tail 0xb10e60..0xb10ee4 (132/192 B, +60 B spare before hdmi32 guard 0xb10f20, 76 B clear of ddxbase 0xb10f30); conflicts with maximapple.hdmi32 (osd=true)."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00c12d78..0x00c12e30 (132/184 B pure-zero .text tail; 0 aligned refs; conflicts=maximapple.hdmi32); 6 BL hooks verified (phys_map 0x19ca308, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched); native .text RX (XN=0) tail 0xc12d78..0xc12dfc (132/184 B, +52 B spare before hdmi32 guard 0xc12e30, 96 B clear of desqueeze-af 0xc12e5c & 280 B clear of ddxbase 0xc12f30); conflicts with maximapple.hdmi32 (osd=true)."
+    }
+  ],
+  "conflicts": [
+    "maximapple.hdmi32",
+    "maximapple.hfr-fallback",
+    "maximapple.waveform-v2"
+  ]
+}

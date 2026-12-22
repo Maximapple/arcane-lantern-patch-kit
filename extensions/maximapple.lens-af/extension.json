@@ -1,0 +1,122 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.lens-af",
+  "name": "Third-Party Lens Model-ID Filter Bypass (lens-af)",
+  "version": "1.0.0",
+  "category": "sensor",
+  "summary": "Patches cp_Mount_IsModelIdFiltered in cpapp-b.bin RAM (Core API 4, 4-byte movs r0,#0; bx lr) across 11/16 BIONZ XR bodies (5 gen-1 bodies have no filter).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "4-byte cp_Mount_IsModelIdFiltered bypass (lens-af) in CPAPP-B.BIN",
+      "by": "xcsilent",
+      "url": "https://github.com/xcsilent/a7iv-video-extensions/commit/ad4f4d6",
+      "licence": "Apache-2.0",
+      "changes": "Generalized signature across all 16 unpacked BIONZ XR CPAPP-B.BIN images (11/16 matched and Unicorn-verified; 5 gen-1 bodies lack the filter) with 8-byte pre- and post-bracket guards and reproducible src/generate.py."
+    },
+    {
+      "what": "Third-party lens AF mechanism analysis (Method 05)",
+      "by": "Erlla",
+      "url": "https://github.com/Erlla/sony-a7m4-custom-firmware/tree/main/methods/05-third-party-lens-af",
+      "licence": "GPL-3.0-only",
+      "changes": "Reference documentation comparing the 5-caller cave helper (M05, 52 B + XN mapping change) against xcsilent's 4-byte getter bypass (all 12-13 callers)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "targets": [
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xb34c22) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xa7d2d2) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xa9902a) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xa98ed0) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0x997618) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xa6bce2) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xb2fe16) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xb377d8) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0x9f1458) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xa3369e) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "cp_Mount_IsModelIdFiltered (0xa7ae3e) Unicorn PASS (returns 0 for all tested model IDs including 0xC000..0xD123); re-verified against stock cpapp-b.bin. Requires Core API 4 platform.json window. Not yet run on a camera."
+    }
+  ]
+}

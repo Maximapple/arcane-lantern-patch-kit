@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX2",
+  "firmware": "1.01",
+  "version_txt": "45002_02.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "video_nr_off",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x7d85e6",
+          "bytes": "06e0002313604df6400290f8240088500120c1f810097047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x7d85f4",
+          "old": "88",
+          "new": "8b"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3b9e34",
+          "bytes": "91f8a211012904d17082c6e90000b060d5e0069991f89111"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3b9e3a",
+          "old": "04",
+          "new": "ff"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3bb678",
+          "bytes": "1af80010032902d201f0010004e00ff6444023f066db0020"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3bb680",
+          "old": "01",
+          "new": "41"
+        }
+      ]
+    }
+  ]
+}

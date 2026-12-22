@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.opengate-zpd-fix",
+  "name": "OpenGate ZpdController SensorIF Height Fix",
+  "version": "1.0.0",
+  "category": "sensor",
+  "summary": "Patches 7 ZpdController L0 SensorIF words (28 B) in cpapp-b.bin RAM so Still->Movie reuse stops reverting OpenGate live view to 16:9 height (pink/black bottom band).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ILCE-6700 ZpdController SensorIF height fix (opengate_glitch & al6k_tables.h)",
+      "by": "Himpq / Pilot & FireHydrant contributors",
+      "url": "https://github.com/Himpq/FireHydrant",
+      "licence": "MIT",
+      "changes": "Ported verbatim 0/624-diff records across ILME-FX30 6.01 and ZV-E10M2 1.02 and packaged as a RAM-only alext/1 extension (core API 4)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "targets": [
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Records 0xd4ab5c/0xd4adcc/0xd4b03c (0/624 byte diffs); Unicorn Thumb ran 17-entry SensorIF loop 0x267b70; putback SHA-256 exact."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Records 0xc8b740/0xc8b9b0/0xc8bc20 (0/624 byte diffs); Unicorn Thumb ran 17-entry SensorIF loop 0x253df4; putback SHA-256 exact."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Records 0xcdb7a0/0xcdba50/0xcdb240 (0/624 byte diffs); Unicorn Thumb ran 17-entry SensorIF loop 0x2555f4; putback SHA-256 exact."
+    }
+  ]
+}

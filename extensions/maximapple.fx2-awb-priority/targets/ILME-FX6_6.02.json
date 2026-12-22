@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX6",
+  "firmware": "6.02",
+  "version_txt": "49186_18.2026091001",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "fx2awb_fx6_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x24b04a",
+          "bytes": "00210023"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "erlla-97"
+          },
+          "space": "cp",
+          "addr": "0x24b036",
+          "old": "96f83019",
+          "new": "4ff06101"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "erlla-97"
+          },
+          "space": "cp",
+          "addr": "0x24b040",
+          "old": "96f83119",
+          "new": "4ff0ff01"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "fx2-stock-88"
+          },
+          "space": "cp",
+          "addr": "0x24b036",
+          "old": "96f83019",
+          "new": "4ff05801"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "fx2-stock-88"
+          },
+          "space": "cp",
+          "addr": "0x24b040",
+          "old": "96f83119",
+          "new": "4ff0ff01"
+        }
+      ]
+    }
+  ]
+}

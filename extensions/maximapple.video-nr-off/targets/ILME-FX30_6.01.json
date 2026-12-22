@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "version_txt": "31182_15.2025122501",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "video_nr_off",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x716376",
+          "bytes": "06e0002313604df6400290f8240088500120c1f810097047"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x716384",
+          "old": "88",
+          "new": "8b"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x343fc8",
+          "bytes": "392099f88a01012805d100207082c6e90000b060f1e099f8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x343fd0",
+          "old": "05",
+          "new": "ff"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x345948",
+          "bytes": "1af80010032902d201f0010004e00ff644404cf387f20020"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x345950",
+          "old": "01",
+          "new": "41"
+        }
+      ]
+    }
+  ]
+}

@@ -462,3 +462,44 @@ fx3-open-gate-test 31, a6700-open-gate-test 27, a7rv-open-gate-test 7).
 Copyright (C) 2026 Maximapple, licensed under GPL-3.0-only as it was
 contributed. The places on the A7CR were found with Arcane Lantern's research
 tools.
+
+Contributed extensions (extensions/maximapple.*)
+------------------------------------------------
+
+The extensions under extensions/maximapple.* are Copyright (C) 2026
+Maximapple and licensed under GPL-3.0-only (building on Arcane Lantern's
+work, https://github.com/ArcaneLantern). Where an extension adapts or
+ports a third-party design, its extension.json `based_on` entry records
+the source and licence:
+
+- Himpq and contributors — Pilot (https://github.com/Himpq/Pilot, MIT)
+  and FireHydrant (https://github.com/Himpq/FireHydrant, MIT):
+  maximapple.2k-opengate-container, maximapple.desqueeze-multi-ratio,
+  maximapple.desqueeze-photo-protect, maximapple.opengate-zpd-fix,
+  maximapple.oversampled-1080p60, maximapple.video-nr-off.
+- Erlla — sony-a7m4-custom-firmware
+  (https://github.com/Erlla/sony-a7m4-custom-firmware, GPL-3.0-only):
+  maximapple.fx2-awb-priority (Method 10),
+  maximapple.histogram-level-overlay (Method 20, with Hearts-Ace),
+  maximapple.lcd-display-cal (Method 18), maximapple.lens-af (Method 05
+  reference), maximapple.usb-ssd-ram (Method 19), maximapple.waveform-v2
+  (Method 20).
+- xcsilent — a7iv-video-extensions
+  (https://github.com/xcsilent/a7iv-video-extensions, Apache-2.0):
+  maximapple.lens-af (commit ad4f4d6), maximapple.lut-custom-keys
+  (commit 2aea302), maximapple.native-3dlut.
+- Hearts-Ace — sony-a7r5-custom-firmware
+  (https://github.com/hearts-ace/sony-a7r5-custom-firmware, GPL-3.0-only):
+  maximapple.waveform-v2 (waveform-display-v2, ILCE-7RM5 4.00) and
+  maximapple.histogram-level-overlay (with Erlla).
+- Mehanna98 — Project-Wildcard-a6700
+  (https://github.com/Mehanna98/Project-Wildcard-a6700, GPL-3.0-only):
+  maximapple.wifi-5ghz-unlock.
+- QAQLeonard — a7c2-tools (https://github.com/QAQLeonard/a7c2-tools,
+  GPL-3.0-only): maximapple.vertical-display (RAM-only vertical_ram.c
+  toggle only).
+- zayday2255 — ARRI LogC4/AWG4 and RED Log3G10/RWG curve steps
+  (fx2-open-gate-test#34, GPL-3.0-only): maximapple.arri-red-curves.
+- lynchseattle — a7rv-open-gate-test PR #10
+  (https://github.com/ArcaneLantern/a7rv-open-gate-test/pull/10,
+  GPL-3.0-only): maximapple.og60-61mp.

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E10M2",
+  "firmware": "1.02",
+  "version_txt": "33002_03.2025101101",
+  "modules": [
+    {
+      "name": "og2k_container",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1fd644",
+          "bytes": "03008052e503022a040180520687805207f0805207000014"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1fd650",
+          "old": "06878052",
+          "new": "06a08052"
+        },
+        {
+          "op": "guard",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1fd7d8",
+          "bytes": "03008052e503022a440180520687805207f08052beffff17"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1fd7e4",
+          "old": "06878052",
+          "new": "06a08052"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.waveform-v2",
+  "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
+  "version": "1.1.0",
+  "category": "display",
+  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 11/16 BIONZ XR bodies (ILCE-7M4, ILCE-7RM5, ILCE-7CM2, ZV-E1 with LCD-only AP payload source, plus 7 opt-in CP-only cross-ports).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "cpapp-b.bin coprocessor patching, core API 4 cp space, and alext/1 extension format",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged RAM-only Waveform V2 CP staging payloads, MMU unlock stubs, and stock AP/CP hook guards for ILCE-7M4 6.02 and ILCE-7RM5 4.00 as an alext/1 extension."
+    },
+    {
+      "what": "Waveform V2 live exposure display design (Erlla Method 20 for ILCE-7M4 6.02/6.39)",
+      "by": "Erlla",
+      "licence": "GPL-3.0-only",
+      "changes": "Re-implemented strictly RAM-only with zero UXC edits and relocated caves for ILCE-7M4 6.02 (a7iv-open-gate-test@68874e6)."
+    },
+    {
+      "what": "waveform-display-v2 (ILCE-7RM5 4.00)",
+      "by": "Hearts-Ace",
+      "url": "https://github.com/hearts-ace/sony-a7r5-custom-firmware",
+      "licence": "GPL-3.0-only",
+      "changes": "Ported strictly RAM-only with disjoint CP/AP caves for ILCE-7RM5 4.00 (relocated to .text RX 0x00bef3c0..0x00befef0 at a7rv-open-gate-test@74f6734, clearing hdmi32/hdmi32_pro guards and DMA cache line)."
+    },
+    {
+      "what": "Waveform V2 RAM-only port (ILCE-7CM2 2.01)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Synced verified waveform2_a7cii_v1 (a7cii-open-gate-test@760c15c) CP staging payloads, MMU unlock stub, opt-in .text-tail one-shot mmu_map trampoline (waveform2_a7cii_tramp_v1, 0x00c2fb00..0x00c2fc98), and read-only AP/CP hook guards."
+    },
+    {
+      "what": "Waveform V2 CP trampoline + payload (ZV-E1 2.02)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Added opt-in ZV-E1 2.02 CP trampoline (408/496 B @ 0x00c0fc98..0x00c0fe30, HW XN=0 tail) + 2,850 B payload @ 0x00cda000 with read-only AP guards (pending LCD-only AP port). Conflicts with hdmi32 and hfr-fallback to keep the RX tail free."
+    },
+    {
+      "what": "Wave 28A ZV-E1 LCD-only AP overlay payload & Wave 28D 7-body CP-only cross-ports",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Added ZV-E1 2.02 LCD-only PIC AP payload (wfm2_ap_ram_zve1.bin, 12,424 B, 26/26 dual-ASLR Unicorn PASS; AP hooks guarded in static alext/1) and 7 opt-in CP-only cross-ports (ILCE-7CR, ILCE-7SM3, ILME-FX3, ILME-FX3A, ILCE-6700, ILME-FX30, ILME-FX2; 91/91 Unicorn Thumb-2 PASS)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "conflicts": [
+    "maximapple.hdmi32",
+    "maximapple.hfr-fallback",
+    "maximapple.desqueeze-af",
+    "maximapple.lcd-display-cal"
+  ],
+  "resources": [
+    {
+      "name": "wfm2-cp-mmu-stub-a7iv",
+      "file": "resources/wfm2_cp_mmu_stub_a7iv.bin",
+      "type": "bin",
+      "sha256": "e416d466785112be591d435a6b9380d35878e2025482bec6bb2b80fe46d0317a"
+    },
+    {
+      "name": "wfm2-cp-ram-a7iv",
+      "file": "resources/wfm2_cp_ram_a7iv.bin",
+      "type": "bin",
+      "sha256": "26ff5e7afe5692f7ca94fc2099fb4a1e276fb9b1c5e7b8d9f1e9e18b5d196056"
+    },
+    {
+      "name": "wfm2-cp-ram-a7rv",
+      "file": "resources/wfm2_cp_ram_a7rv.bin",
+      "type": "bin",
+      "sha256": "76b9e3c5f0b9f3eaf703ef4dc0fd3c7da6566078cda698c3e752537961abe478"
+    },
+    {
+      "name": "wfm2-cp-mmu-stub-a7cii",
+      "file": "resources/wfm2_cp_mmu_stub_a7cii.bin",
+      "type": "bin",
+      "sha256": "20b43fa6ed93bb73f8d0dbf46e076e6451d5fc4fc9d66d9b3663b352c21e0c43"
+    },
+    {
+      "name": "wfm2-cp-ram-a7cii",
+      "file": "resources/wfm2_cp_ram_a7cii.bin",
+      "type": "bin",
+      "sha256": "878c470a99e098326204be49ca8fb855fd1be7081f72cd8879ad95c6279c116c"
+    },
+    {
+      "name": "wfm2-cp-tramp-a7cii",
+      "file": "resources/wfm2_cp_tramp_a7cii.bin",
+      "type": "bin",
+      "sha256": "c46579e4be3969d9f3aec1800c5c1ae875b0019ba9132ea9bef1f8fae357bdd8"
+    },
+    {
+      "name": "wfm2-cp-ram-zve1",
+      "file": "resources/wfm2_cp_ram_zve1.bin",
+      "type": "bin",
+      "sha256": "5e090632a300be358806d40589c944c208b9b3c5880277f56e2f45f34a2fc65a"
+    },
+    {
+      "name": "wfm2-cp-tramp-zve1",
+      "file": "resources/wfm2_cp_tramp_zve1.bin",
+      "type": "bin",
+      "sha256": "335d96a601e2133f829a895f5e7336e6265ceac9143a4e204df77e9659315b87"
+    },
+    {
+      "name": "wfm2-ap-ram-zve1",
+      "file": "resources/wfm2_ap_ram_zve1.bin",
+      "type": "bin",
+      "sha256": "2953d50eccf19c22527a5d3001538934ddc36a694c955a16a60daf4fa6f882e7"
+    },
+    {
+      "name": "wfm2-cp-tramp-a7cr",
+      "file": "resources/wfm2_cp_tramp_a7cr.bin",
+      "type": "bin",
+      "sha256": "6afabb04bd66799bd4e07735b6bf71852068f600a47e577a649b70bd1246df20"
+    },
+    {
+      "name": "wfm2-cp-ram-a7cr",
+      "file": "resources/wfm2_cp_ram_a7cr.bin",
+      "type": "bin",
+      "sha256": "49eebefe68c20b9972ba621849c2cee505f50f70996942d6b616c302cdf2afc8"
+    },
+    {
+      "name": "wfm2-cp-tramp-a7s3",
+      "file": "resources/wfm2_cp_tramp_a7s3.bin",
+      "type": "bin",
+      "sha256": "b837fa5de092eb7857082f50f16f6422f668c1317244bf88d80e4ab55836e4e0"
+    },
+    {
+      "name": "wfm2-cp-ram-a7s3",
+      "file": "resources/wfm2_cp_ram_a7s3.bin",
+      "type": "bin",
+      "sha256": "3735a568f4e2a29e5363c66ee3b726e137189585b29df922b82142b73629b161"
+    },
+    {
+      "name": "wfm2-cp-tramp-fx3",
+      "file": "resources/wfm2_cp_tramp_fx3.bin",
+      "type": "bin",
+      "sha256": "64e9ac1a3ef981c33d63b7db8fed5dae67ca99c74b7b9bb1ef708f6f95a3d830"
+    },
+    {
+      "name": "wfm2-cp-ram-fx3",
+      "file": "resources/wfm2_cp_ram_fx3.bin",
+      "type": "bin",
+      "sha256": "32b318532bce7fdec243d6bdd589e00d7a493f74cc8e97ee8d4d44e39d7edadf"
+    },
+    {
+      "name": "wfm2-cp-tramp-fx3a",
+      "file": "resources/wfm2_cp_tramp_fx3a.bin",
+      "type": "bin",
+      "sha256": "64e9ac1a3ef981c33d63b7db8fed5dae67ca99c74b7b9bb1ef708f6f95a3d830"
+    },
+    {
+      "name": "wfm2-cp-ram-fx3a",
+      "file": "resources/wfm2_cp_ram_fx3a.bin",
+      "type": "bin",
+      "sha256": "32b318532bce7fdec243d6bdd589e00d7a493f74cc8e97ee8d4d44e39d7edadf"
+    },
+    {
+      "name": "wfm2-cp-tramp-a6700",
+      "file": "resources/wfm2_cp_tramp_a6700.bin",
+      "type": "bin",
+      "sha256": "a1d77e6079cfdc575fb99070b4d3e2d2c8f7fc8e3bbd86c940652071b46f0f93"
+    },
+    {
+      "name": "wfm2-cp-ram-a6700",
+      "file": "resources/wfm2_cp_ram_a6700.bin",
+      "type": "bin",
+      "sha256": "8ad60672d7c29e5dd411830adb590058a68f1054d99447e619807db8a5fbcbbb"
+    },
+    {
+      "name": "wfm2-cp-tramp-fx30",
+      "file": "resources/wfm2_cp_tramp_fx30.bin",
+      "type": "bin",
+      "sha256": "2a9eb02dd55c4e2feb8eeaccf73f9d11d07b121dd45861965011e3dba0614de8"
+    },
+    {
+      "name": "wfm2-cp-ram-fx30",
+      "file": "resources/wfm2_cp_ram_fx30.bin",
+      "type": "bin",
+      "sha256": "97f5c6316ee4232fb37e5efd3037dea9949164a96df2d66e6ada03b08e365c81"
+    },
+    {
+      "name": "wfm2-cp-tramp-fx2",
+      "file": "resources/wfm2_cp_tramp_fx2.bin",
+      "type": "bin",
+      "sha256": "0e569362dec50a2a58d5c1b4c14d93f155e9bf729bb1b962981e342b6e4d7791"
+    },
+    {
+      "name": "wfm2-cp-ram-fx2",
+      "file": "resources/wfm2_cp_ram_fx2.bin",
+      "type": "bin",
+      "sha256": "1c250a62083ae32cae071d0c0d50f9a50a004473a846a5ce81ffbe0d7d92b087"
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated"
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Relocated .text RX (XN=0) payload at 0x00bef3c0..0x00befef0 (a7rv-open-gate-test@74f6734); 0 B overlap with hdmi32, hdmi32_pro (incl. 16 B guard & DMA line), and ddxbase."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Default stages legacy 96 B stub (0xc2fa00) + payload (0xd02000); opt-in a7cii-trampoline=on stages 408 B one-shot mmu_map trampoline (0xc2fb00..0xc2fc98) + payload (0xd02000). Hooks remain guarded."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Opt-in CP trampoline 408/496 B @ 0x00c0fc98..0x00c0fe30 (HW XN=0 tail, +88 B spare) + 2,850 B payload @ 0x00cda000 (10/10 Unicorn Thumb-2 PASS); paired LCD-only PIC AP overlay wfm2_ap_ram_zve1.bin (12,424 B, 4x16 B relays @ 0x04afa880..0x04afa8c0, 26/26 dual-ASLR Unicorn AArch64 PASS). Static alext/1 keeps AP/CP hooks guarded (7 AP guards incl. 0x3bb7d1c & relay cave). Conflicts with maximapple.hdmi32 & maximapple.hfr-fallback."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/1,584 B @ 0xc2f680 + payload 2,852 B @ 0xd06000 (RW 0x118800). 13/13 Unicorn Thumb-2 PASS. 5 AP guards."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in (Gen1). Tramp 408/2,328 B @ 0xae3078 + payload 2,844 B @ 0xf1b000 (RW 0x118300). 13/13 Unicorn Thumb-2 PASS. 2 AP guards."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in (Gen1). Tramp 408/432 B @ 0xacaa90 + payload 2,844 B @ 0xef3000 (RW 0x116600). 13/13 Unicorn Thumb-2 PASS. 1 AP guard. Conflicts with desqueeze-af."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in (Gen1). Tramp 408/624 B @ 0xacaa90 + payload 2,844 B @ 0xef3000 (RW 0x116600). 13/13 Unicorn Thumb-2 PASS. 1 AP guard. Conflicts with desqueeze-af."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/456 B @ 0xc12d68 + payload 2,844 B @ 0xcdd000 (RW 0x118800). 13/13 Unicorn Thumb-2 PASS. 1 AP guard. Conflicts with hdmi32, desqueeze-af, lcd-display-cal."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/688 B @ 0xb79950 + payload 2,844 B @ 0xc26000 (RW 0x116600). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (pending AP audit). Conflicts with desqueeze-af."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/1,584 B @ 0xccc6d0 + payload 2,848 B @ 0xd9d000 (RW 0x113000). 13/13 Unicorn Thumb-2 PASS. 2 AP guards. Verify RW 0x113000..0x114000 unused on HW before arming."
+    }
+  ],
+  "options": [
+    {
+      "id": "a7cii-trampoline",
+      "label": "A7C II .text-tail one-shot mmu_map trampoline (opt-in)",
+      "help": "On ILCE-7CM2 2.01 only, stage the 408 B .text RX (XN=0) one-shot mmu_map trampoline and 4 RX gate stubs at 0xc2fb00..0xc2fc98 alongside the 2,868 B CP payload at 0xd02000 (instead of the legacy 96 B stub at 0xc2fa00). Hooks remain guarded in static alext/1. Unused on ILCE-7M4 and ILCE-7RM5. OFFLINE-EMULATED ONLY.",
+      "type": "switch",
+      "default": false
+    }
+  ]
+}

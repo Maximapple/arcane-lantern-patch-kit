@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.camid",
+  "name": "Camera ID, Reel & Position",
+  "version": "1.0.0",
+  "category": "menu",
+  "summary": "Unlocks Camera ID, Reel Number, Camera Position, and Cam ID + Reel# file naming with Backup_write safety clamps and static inhibit bypasses.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "camid v2 + camid_bkclamp (ZV-E1 5c33332, A7 IV, A7C II, A7S III, A7R V)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged as alext/1 extension; replaced runtime .bss inhibit byte writes with static 1-instruction .text inhibit bypasses (mov w20, #0) matching A7R V."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "options": [],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY via alext/1 — not yet tested on physical hardware through ALPK. v2 + inhibit_bypass 0x1d13fe0 (USB-kit HW-verified w/ bss variant)."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY via alext/1 — not yet tested on physical hardware through ALPK. v2 + inhibit_bypass 0x1c855d8."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY via alext/1 — not yet tested on physical hardware through ALPK. v2 + inhibit_bypass 0x1bd6df4."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY via alext/1 — not yet tested on physical hardware through ALPK. v2 + inhibit_bypass 0x1c384ec."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY via alext/1 — not yet tested on physical hardware through ALPK. v2 + native inhibit_bypass 0x1c3a5c0."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. v2 + inhibit_bypass 0x1bd6ed4, camid_bkclamp at 0x165ec24 (STUB+4, 0 overlap w/ bkclamp3)."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. v2 + inhibit_bypass 0x1aa20b0, reel-scan skips 0x3041f98/0x304b24c, support byte 0x47113e1 (struct 0x521fda0), 34/34 menu flags, camid_bkclamp_a1m2_v1 at 0x1560194 -> pure R_AARCH64_RELATIVE cave 0x151f680 (176 B, BKIDs 0x02cf18ef/0x02cf02a5); Unicorn 9/9 bkclamp + 3/3 inhibit/skips PASS, 0 overlaps, putback SHA-256 exact."
+    }
+  ]
+}

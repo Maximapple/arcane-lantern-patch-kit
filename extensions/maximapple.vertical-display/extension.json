@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.vertical-display",
+  "name": "Vertical Shooting Display (RAM Toggle Only)",
+  "version": "1.1.1",
+  "category": "display",
+  "summary": "RAM-only toggle for PID 0x02cf1906 Vertical Display on ILCE-7CM2 & ILCE-7CR (NO /usr remount, NO UXC symlinks). ILCE-1M2 4.00 removed in v1.1.1 (wrong BKID).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "vertical_ram.c RAM-only PID 0x02cf1906 toggle",
+      "by": "QAQLeonard / a7c2-tools",
+      "url": "https://github.com/QAQLeonard/a7c2-tools",
+      "licence": "GPL-3.0-only",
+      "changes": "Extracted strictly the volatile appFw.so RAM flag write (0=ON, 1=OFF) and extended to ILCE-7CR 2.01. Removed erroneous ILCE-1M2 4.00 target in v1.1.1 after Wave 28E proved 0x02cf1906 is BKID_APP_MR_SETTING_LIGHT_ON_TIME on ILCE-1M2 4.00 (which already ships 3/3 native 23_IPSX portrait icons). Flash /usr/share/app symlink installer (aliases.c) intentionally excluded per AGENTS.md."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "targets": [
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. RAM toggle only (getter 0x286caa0 -> BSS 0x7e732b8: 1->0). Flash UXC symlinks rejected per AGENTS.md."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. RAM toggle only (getter 0x286ce64 -> BSS 0x7e732b8: 1->0). Flash UXC symlinks rejected per AGENTS.md."
+    }
+  ]
+}

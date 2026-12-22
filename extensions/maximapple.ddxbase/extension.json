@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.ddxbase",
+  "name": "Open-Gate Dead/Hot-Pixel Fix (ddxbase)",
+  "version": "1.0.0",
+  "category": "sensor",
+  "summary": "Redirects open-gate movie defect-pixel lookup to the full-sensor BASE DDX table inside cpapp-b.bin RAM (Core API 4) across all 16 BIONZ XR bodies.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Per-camera ddxbase cave+commit cpapp-b.bin RAM designs",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged 16 verified cave+commit cpapp-b.bin designs (100% of BIONZ XR bodies) into alext/1 Core API 4 format with exact coprocessor window requirements."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. a7r5-family ABI, thresh=0x12fc (4860), XN=0 cave 0xb11e80..0xb11f24 (164 B), commit 0x7d6ca0 (4g/42w; sha256 5c8528f46f5a8aa4); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. fx2-family ABI, thresh=0x12fc (4860), XN=0 cave 0xcc8500..0xcc8574 (116 B), commit 0x950870 (4g/30w; sha256 96b41427958c1b41); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "All 43 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 61b7fe5c0ce2...); source design ddxbase_a6700_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "All 40 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "All 40 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 216060324796...); ported from 61MP ILCE-7RM5 4.00 ddxbase_a7r5 (threshold 0xa84) with relocated A7CR 2.01 targets (0x8dffa2, 0x8df334, 0x8dfe42), passed offline Unicorn Thumb-2 emulation (4/4 cases). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "All 40 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "All 40 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "All 45 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. fx2-family ABI, thresh=0x0d30 (3376), XN=0 cave 0xccb980..0xccb9f4 (116 B), commit 0x9604c4 (4g/30w; sha256 5da0e9124aa927f2); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "All 30 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 eba723db6571...); source design ddxbase_fx2_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "All 45 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "All 135 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "All 45 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 7dd27e9d1b2e...); byte-identical match to ILME-FX3 7.02 ddxbase_fx3. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. a7r5-family ABI, thresh=0x0968 (2408), XN=0 cave 0xad8400..0xad84a4 (164 B), commit 0x79bfa4 (4g/42w; sha256 b432af7212a4f938); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "All 45 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 8e1ee4c48ee1...); extracted from ddxbase_zv_v1 (origin/pr-ddxbase @ b8ad165, includes Issue #30 4224x2816 +8-row vertical origin fix). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "All 42 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 99a1d5ac2f1c...); source design ddxbase_zve10m2_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    }
+  ]
+}

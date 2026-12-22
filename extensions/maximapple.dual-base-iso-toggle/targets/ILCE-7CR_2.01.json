@@ -1,0 +1,390 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7CR",
+  "firmware": "2.01",
+  "version_txt": "32013_05.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "dualbaseiso_cr_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653010",
+          "old": "68128e05000000000101000013010000",
+          "new": "601204d000001891010040b962488a52"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653020",
+          "old": "000000000000000038148e0500000000",
+          "new": "4288a8723f00026b20010054020000b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653030",
+          "old": "01010000130100000000000000000000",
+          "new": "1f0400b91f0800b9c1018052010c00b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653040",
+          "old": "08168e05000000000101000013010000",
+          "new": "1f1000b91f1400b91f1800b9c0035fd6"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653050",
+          "old": "0000000000000000d8178e0500000000",
+          "new": "fd7bbfa9fd030091eb304894010040b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653060",
+          "old": "01010000130100000000000000000000",
+          "new": "220080523f0c007140009f1afd7bc1a8"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653070",
+          "old": "a8198e05000000000101000013010000",
+          "new": "c0035fd6fd7bbfa9fd03009169514894"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653080",
+          "old": "0000000000000000781b8e0500000000",
+          "new": "010040b9200080523f08007180000054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653090",
+          "old": "01010000130100000000000000000000",
+          "new": "3f0c00714000005400008052fd7bc1a8"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16530a0",
+          "old": "481d8e05000000000101000013010000",
+          "new": "c0035fd6fd7bbfa9fd03009103f24894"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16530b0",
+          "old": "0000000000000000181f8e0500000000",
+          "new": "000040b9600000348058489402000014"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16530c0",
+          "old": "01010000130100000000000000000000",
+          "new": "74584894000040b9fd7bc1a8c0035fd6"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16530d0",
+          "old": "e8208e05000000000101000013010000",
+          "new": "fd7bbca9fd030091f35301a9f303002a"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16530e0",
+          "old": "0000000000000000b8228e0500000000",
+          "new": "ccffff97f40300aa21008052810a00b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16530f0",
+          "old": "01010000130100000000000000000000",
+          "new": "e08300911f0000f91f0400f9822b3b94"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653100",
+          "old": "88248e05000000000101000013010000",
+          "new": "e0830091e103132acad93e94e0830091"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653110",
+          "old": "000000000000000058268e0500000000",
+          "new": "812b3b949f0a00b9f35341a9fd7bc4a8"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653120",
+          "old": "01010000130100000000000000000000",
+          "new": "c0035fd6691204d0290118912a0140b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653130",
+          "old": "28288e05000000000101000013010000",
+          "new": "6b488a524b88a8725f010b6b81000054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653140",
+          "old": "0000000000000000f8298e0500000000",
+          "new": "2a0940b94a000034c0035fd66ead1614"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653150",
+          "old": "01010000130100000000000000000000",
+          "new": "691204d0290118912a0140b96b488a52"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653160",
+          "old": "c82b8e05000000000101000013010000",
+          "new": "4b88a8725f010b6b610100542a0540b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653170",
+          "old": "0000000000000000982d8e0500000000",
+          "new": "2a0100344a668052ea59a0723f000a6b"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653180",
+          "old": "01010000130100000000000000000000",
+          "new": "e0000054aa138252ea59a0723f000a6b"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653190",
+          "old": "682f8e05000000000101000013010000",
+          "new": "6000005410a23691a52e001400008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16531a0",
+          "old": "000000000000000038318e0500000000",
+          "new": "c0035fd6290840b94a0b80524a43a072"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16531b0",
+          "old": "01010000130100000000000000000000",
+          "new": "3f010a6b200200546a0b80524a43a072"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16531c0",
+          "old": "08338e05000000000101000013010000",
+          "new": "3f010a6b000200540a0b40b90b008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16531d0",
+          "old": "0000000000000000d8348e0500000000",
+          "new": "6b40a0724c010b4b9f09007168060054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16531e0",
+          "old": "01010000130100000000000000000000",
+          "new": "2d0080524e0080529f010071ab018e1a"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16531f0",
+          "old": "a8368e05000000000101000013010000",
+          "new": "ec030a2a060000142b008052ec03092a"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653200",
+          "old": "000000000000000078388e0500000000",
+          "new": "030000144b008052ec03092afd7bbca9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653210",
+          "old": "01010000130100000000000000000000",
+          "new": "fd030091f35301a9f55b02a9f30300aa"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653220",
+          "old": "483a8e05000000000101000013010000",
+          "new": "f40301aaf5030b2af6030c2a89ffff97"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653230",
+          "old": "0000000000000000183c8e0500000000",
+          "new": "2003003490ffff97e002003529008052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653240",
+          "old": "01010000130100000000000000000000",
+          "new": "0900a472890a00b9bf06007141020054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653250",
+          "old": "e83d8e05000000000101000013010000",
+          "new": "95ffff97f503002a6effff97c9018052"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653260",
+          "old": "0000000000000000b83f8e0500000000",
+          "new": "6a028052bf02096b4901891a151800b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653270",
+          "old": "01010000130100000000000000000000",
+          "new": "090c00b9161400b92a0080520a0400b9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653280",
+          "old": "88418e05000000000101000013010000",
+          "new": "0b1040b96b0500110b1000b9e003092a"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1653290",
+          "old": "000000000000000058438e0500000000",
+          "new": "90ffff97e00313aae10314aaf55b42a9"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16532a0",
+          "old": "01010000130100000000000000000000",
+          "new": "f35341a9fd7bc4a89cfa041400000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x1e79f68",
+          "old": "6c5fe497",
+          "new": "8f64df97"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x26097d4",
+          "old": "ccd3d797",
+          "new": "5426c197"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2609814",
+          "old": "bcd3d797",
+          "new": "4426c197"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x165ec28",
+          "old": "10a23691",
+          "new": "4ad1ff17"
+        }
+      ]
+    }
+  ]
+}

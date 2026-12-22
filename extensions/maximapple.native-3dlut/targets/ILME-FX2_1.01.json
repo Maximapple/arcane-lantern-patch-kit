@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX2",
+  "firmware": "1.01",
+  "version_txt": "45002_02.2025101101",
+  "core_api_min": 4,
+  "values": {
+    "look": {
+      "s709": "001b0000",
+      "vintage709": "00110000",
+      "aces": "00180000",
+      "tando": "001c0000"
+    }
+  },
+  "modules": [
+    {
+      "name": "mlut_fx2_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x535f0c",
+          "bytes": "80b56f46844646f2d820c0f28f1090f8"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x535f1c",
+          "bytes": "4d0018b1ff2808bf002080bd142919d8"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x18f6324",
+          "old": "00000000",
+          "new": {
+            "option": "look"
+          }
+        }
+      ]
+    }
+  ]
+}

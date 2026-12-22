@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "ntscpal_zve1_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2145cec",
+          "bytes": "bf801d94150040b9e00313aaa5d13194"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2145d00",
+          "bytes": "f80400341f070071e0040054b4d200d0"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x21461c8",
+          "bytes": "887f1d94150040b9e00313aa6ed03194"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x21461dc",
+          "bytes": "780300341f070071a0030054b4d200b0"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x2145cfc",
+          "old": "95050034",
+          "new": "2c000014"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x21461d8",
+          "old": "55040034",
+          "new": "22000014"
+        }
+      ]
+    }
+  ]
+}

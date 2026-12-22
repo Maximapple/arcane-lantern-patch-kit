@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.fx2-awb-priority",
+  "name": "FX2-Style AWB Priority",
+  "version": "1.0.0",
+  "category": "look",
+  "summary": "Overrides CP AWB priority LDRB.W read sites in volatile RAM to -1/0/97 (Erlla M10) or -1/0/88 (FX2 1.01 stock) across 15 non-FX2 BIONZ XR bodies without writing BK4 backup.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Method 10 AWB priority CP read-site override (-1/0/97 recipe and FX2 1.01 comparison)",
+      "by": "Erlla",
+      "url": "https://github.com/Erlla/sony-a7m4-custom-firmware/tree/main/methods/10-awb-priority",
+      "licence": "GPL-3.0-only",
+      "changes": "Generalized signature across all 15 non-FX2 BIONZ XR CPAPP-B.BIN images (including r3 register variant on ZV-E10M2/A1M2/FX2) and added fx2-stock-88 (-1/0/88) choice alongside erlla-97 (-1/0/97)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 4
+  },
+  "options": [
+    {
+      "id": "preset",
+      "label": "AWB Priority Preset",
+      "help": "Choose Erlla M10 custom tuning (-1/0/97, coeffs 254/256/450) or exact ILME-FX2 1.01 BK4 factory values (-1/0/88, coeffs 254/256/432). Standard stays 0 (coeff 256).",
+      "type": "choice",
+      "default": "erlla-97",
+      "choices": [
+        {
+          "id": "erlla-97",
+          "label": "Erlla M10 (-1 / 0 / 97)",
+          "help": "Ambience -1 (0xFF), Standard 0, White 97 (0x61). Local coefficients 254 / 256 / 450."
+        },
+        {
+          "id": "fx2-stock-88",
+          "label": "FX2 1.01 Stock (-1 / 0 / 88)",
+          "help": "Ambience -1 (0xFF), Standard 0, White 88 (0x58). Exact FX2 1.01 BK4 defaults; local coefficients 254 / 256 / 432."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x23fd02/0x23fd0c (BK4 stock Amb=-24/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x25de1a/0x25de24 (BK4 stock Amb=-16/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x254df2/0x254dfc (BK4 not in unpacked FW); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x25774e/0x257758 (BK4 stock Amb=-24/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x25776e/0x257778 (BK4 stock Amb=-16/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x23a93e/0x23a948 (BK4 stock Amb=-24/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x24adfa/0x24ae04 (BK4 stock Amb=-24/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x23f3d6/0x23f3e0 (BK4 stock Amb=-24/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x260a0a/0x260a14 (BK4 stock Amb=-16/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x23a77e/0x23a788 (BK4 not in unpacked FW); Unicorn PASS."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x241376/0x241380 (BK4 not in unpacked FW); Unicorn PASS."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x23a77e/0x23a788 (BK4 not in unpacked FW); Unicorn PASS."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x24b036/0x24b040 (BK4 not in unpacked FW); Unicorn PASS."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x253dee/0x253df8 (BK4 stock Amb=-24/Wht=88); Unicorn PASS."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP RX code override @ 0x24235a/0x242364 (BK4 stock Amb=-16/Wht=88); Unicorn PASS."
+    }
+  ]
+}

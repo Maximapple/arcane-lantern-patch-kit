@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7CR",
+  "firmware": "2.01",
+  "version_txt": "32013_05.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "fx2awb_a7cr_v1",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x257782",
+          "bytes": "00210023"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "erlla-97"
+          },
+          "space": "cp",
+          "addr": "0x25776e",
+          "old": "96f83019",
+          "new": "4ff06101"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "erlla-97"
+          },
+          "space": "cp",
+          "addr": "0x257778",
+          "old": "96f83119",
+          "new": "4ff0ff01"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "fx2-stock-88"
+          },
+          "space": "cp",
+          "addr": "0x25776e",
+          "old": "96f83019",
+          "new": "4ff05801"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "preset",
+            "is": "fx2-stock-88"
+          },
+          "space": "cp",
+          "addr": "0x257778",
+          "old": "96f83119",
+          "new": "4ff0ff01"
+        }
+      ]
+    }
+  ]
+}

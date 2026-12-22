@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.aspect-markers",
+  "name": "Aspect Markers Unlock",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Unlocks missing Movie Aspect Marker ratios (16-ratio set; 14 on A6700) with volatile RAM-only Backup_write safety clamps. Variable Shutter is already stock.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Wave 3.5 aspect-markers-varshutter per-body RAM-only kits (7 bodies)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged paired Backup_write clamp + marker unlock appFw.so modules as an alext/1 extension."
+    },
+    {
+      "what": "Wave 25A flagship appFw.so aspect-markers ports (ILCE-1, ILCE-1M2, ILCE-9M3)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Added 3 flagship targets (BKID string-table resolved, default/Movie b.hi col 16/18, 8->16 ratio unlock, paired Backup_write clamp)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "options": [],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 15->16 ratios (16:9 val=15), Backup_write clamp 0x02cf0323/24."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8->16 ratios, Backup_write clamp 0x02cf02c4/25."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 15->16 ratios, Backup_write clamp 0x02cf0323/24."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8->16 ratios, Backup_write clamp 0x02cf0326/27."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 14-ratio unlock (aspect15), Backup_write clamp 0x02cf0323/24."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 15->16 ratios (16:9), Backup_write clamp 0x02cf031d/1e."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 15->16 ratios (16:9), Backup_write clamp 0x02cf0328/29."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 15->16 ratios (16:9 val=15), Backup_write clamp 0x02cf0323/24."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8->16 ratios (col 16, unstock mask 0xb30e), Backup_write clamp 0x02cf0328/29; 105/105 Unicorn ARM64 PASS (77 bkclamp + 28 aspect), putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8->16 ratios (col 18, unstock mask 0xb30e), Backup_write clamp 0x02cf0326/27; 105/105 Unicorn ARM64 PASS (77 bkclamp + 28 aspect), putback SHA-256 exact."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 8->16 ratios (col 16, unstock mask 0xb30e), Backup_write clamp 0x02cf0328/29; 105/105 Unicorn ARM64 PASS (77 bkclamp + 28 aspect), putback SHA-256 exact."
+    }
+  ]
+}
