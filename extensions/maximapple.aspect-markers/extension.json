@@ -37,6 +37,9 @@
   "requires": {
     "core_api": 1
   },
+  "conflicts": [
+    "maximapple.hdmi-raw-unlock"
+  ],
   "options": [],
   "targets": [
     {

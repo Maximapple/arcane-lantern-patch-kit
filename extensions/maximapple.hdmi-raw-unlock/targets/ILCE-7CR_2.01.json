@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7CR",
+  "firmware": "2.01",
+  "version_txt": "32013_05.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "hdmiraw_clamp_a7cr_v1",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x51a7270",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x35aad34",
+          "bytes": "207c1053"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x35aad3c",
+          "bytes": "daffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x51a7250",
+          "old": "00000000000000000000000000000000",
+          "new": "90928052f059a0723000104b1f0a0071"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x51a7260",
+          "old": "00000000000000000000000000000000",
+          "new": "6800005400008052c0035fd66dde1217"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x35aad38",
+          "old": "bacf8297",
+          "new": "46f16f94"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "hdmiraw_clamp_zv_v1",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4afa8a0",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3479268",
+          "bytes": "207c1053"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3479270",
+          "bytes": "daffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4afa880",
+          "old": "00000000000000000000000000000000",
+          "new": "90928052f059a0723000104b1f0a0071"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4afa890",
+          "old": "00000000000000000000000000000000",
+          "new": "6800005400008052c0035fd685903317"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x347926c",
+          "old": "11968d97",
+          "new": "85055a94"
+        }
+      ]
+    },
+    {
+      "name": "hdmiraw_ui_zv_v1",
+      "kind": "data",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x55af50e",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x55bd306",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x55bd906",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x552654e",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5526606",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5561cf6",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5561dae",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5561e66",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5561f1e",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5561fd6",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5562146",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5593226",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x55932de",
+          "old": "0000",
+          "new": "0100"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x5593396",
+          "old": "0000",
+          "new": "0100"
+        }
+      ]
+    }
+  ]
+}

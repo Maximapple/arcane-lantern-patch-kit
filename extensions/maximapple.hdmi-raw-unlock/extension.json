@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.hdmi-raw-unlock",
+  "name": "HDMI RAW Unlock",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Volatile RAM-only Backup_write clamp for HDMI RAW BKIDs (0x02cf0494..0x02cf0496) on 5 BIONZ XR bodies, plus ZV-E1 2.02 col[13] menu unlock (offline-emulated only).",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "alext/1 extension format and target step schema",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Packaged volatile RAM-only async Backup_write clamp (BKIDs 0x02cf0494..0x02cf0496) for 5 BIONZ XR firmwares plus ZV-E1 2.02 col[13] menu descriptor unlock."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "requires": {
+    "core_api": 1
+  },
+  "conflicts": [
+    "maximapple.aspect-markers",
+    "maximapple.dual-base-iso-toggle",
+    "maximapple.waveform-v2"
+  ],
+  "options": [],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4afa880 (32 B) + async Backup_write hook 0x347926c (PLT 0x17deab0) + 14x u16 col[13] UI unlocks (DCI 24.00p left stock). Sync wrapper 0x34792b8 UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR (movie_4k.bin fallback). Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x51a6d00 (32 B) + async Backup_write hook 0x35aa850 (PLT 0x165eb40). UI col[M] pending live model_id RO check (opt_vis @ opt+0x20). Sync wrapper 0x35aa89c UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR. Unicorn PASS."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x51a7250 (32 B) + async Backup_write hook 0x35aad38 (PLT 0x165ec20). Unique among the 5 targets: ships sabin/dcv_psf_table_movie_hdmiraw.bin (33,408 B); CP PSF bit 5 still kept CLEAR pending live RO check. UI col[M] pending live model_id RO check (opt_vis @ opt+0x20). Sync wrapper 0x35aad84 UNCLAMPED (5 callers). Unicorn PASS."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4f5a430 (32 B) + async Backup_write hook 0x3949a98 (PLT 0x19915c0). Conflicts with maximapple.dual-base-iso-toggle on 0x3949a98. UI col[M] pending live model_id RO check (opt_vis @ opt+0x20). Sync wrapper 0x3949ae4 UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR. Unicorn PASS."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x46374c8 (32 B) + async Backup_write hook 0x31b49b8 (PLT 0x16109b0). UI col[M] pending live model_id RO check (18-col schema, stride 0xb0, opt_vis @ opt+0x1c). Sync wrapper 0x31b4a04 UNCLAMPED (4 callers). CP PSF bit 5 kept CLEAR. Unicorn PASS."
+    }
+  ]
+}

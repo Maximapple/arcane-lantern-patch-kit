@@ -68,7 +68,8 @@
     "maximapple.hdmi32",
     "maximapple.hfr-fallback",
     "maximapple.desqueeze-af",
-    "maximapple.lcd-display-cal"
+    "maximapple.lcd-display-cal",
+    "maximapple.hdmi-raw-unlock"
   ],
   "resources": [
     {

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX2",
+  "firmware": "1.01",
+  "version_txt": "45002_02.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "hdmiraw_clamp_fx2_v1",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4f5a450",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3949a94",
+          "bytes": "207c1053"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3949a9c",
+          "bytes": "daffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4f5a430",
+          "old": "00000000000000000000000000000000",
+          "new": "90928052f059a0723000104b1f0a0071"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4f5a440",
+          "old": "00000000000000000000000000000000",
+          "new": "6800005400008052c0035fd65ddc2817"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x3949a98",
+          "old": "ca1e8197",
+          "new": "66425894"
+        }
+      ]
+    }
+  ]
+}
