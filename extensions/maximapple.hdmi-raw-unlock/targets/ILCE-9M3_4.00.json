@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-9M3",
+  "firmware": "4.00",
+  "version_txt": "32005_07.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "hdmiraw_clamp_a9m3_v1",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4978da0",
+          "bytes": "00000000000000000000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x33a0a0c",
+          "bytes": "207c1053"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x33a0a14",
+          "bytes": "daffff17"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4978d80",
+          "old": "00000000000000000000000000000000",
+          "new": "90928052f059a0723000104b1f0a0071"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x4978d90",
+          "old": "00000000000000000000000000000000",
+          "new": "6800005400008052c0035fd6950e3917"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x33a0a10",
+          "old": "786f9097",
+          "new": "dc605794"
+        }
+      ]
+    }
+  ]
+}

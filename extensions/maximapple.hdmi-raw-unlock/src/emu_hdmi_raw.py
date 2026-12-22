@@ -140,6 +140,17 @@ BODY_META = {
         "psf_kind": "mb",
         "ui_check_compact": (0x22E41F0, 0x22E45F8, 0x4C4E5F8, 0x4C0CA98, 0x2C, 0x1C),
     },
+    ("ILCE-9M3", "4.00"): {
+        "dir": "a9m3_400",
+        "plt": 0x17BC7F0,
+        "hook": 0x33A0A10,
+        "cave": 0x4978D80,
+        "psf_sel": 0x009A50C6,
+        "psf_end": 0x009A50E0,
+        "psf_b5": 0x01937C01,
+        "psf_str": 0x01226D48,
+        "psf_kind": "mb",
+    },
 }
 
 ZVE1_UI_SITES = [

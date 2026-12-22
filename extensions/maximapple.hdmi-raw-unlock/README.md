@@ -2,7 +2,7 @@
 
 > **Status: `OFFLINE-EMULATED ONLY — not tested on physical hardware`**
 >
-> All 6 targets were verified offline against unpacked `appFw.so` and
+> All 7 targets were verified offline against unpacked `appFw.so` and
 > `cpapp-b.bin` binaries using AArch64 and ARM32 Thumb-2 Unicorn emulation.
 > None have been run on physical cameras yet.
 
@@ -16,7 +16,7 @@ register and stack preservation.
 On `ZV-E1@2.02`, this extension also flips the 14 verified `col[13]` (`YT`)
 `u16` menu visibility flags in `.data.rel.ro` (`0x0000 -> 0x0001`) for
 `RAW Output`, `RAW Output Setting`, and `Color Gamut for RAW Output` (leaving
-optional DCI `24.00p` at `0x556208e` untouched at `0x0000`). On the other 5
+optional DCI `24.00p` at `0x556208e` untouched at `0x0000`). On the other 6
 bodies, only the async `Backup_write` clamp is applied because their exact
 `model_id -> menu_column` mapping still requires a live read-only check.
 
@@ -24,7 +24,7 @@ No `cpapp-b.bin` patches are applied on any body. The CP PSF selector bit-5
 flag is kept **CLEAR** so firmware falls back safely to
 `/usr/sabin/dcv_psf_table_movie_4k.bin`.
 
-## Supported targets (6 bodies — `emulated`)
+## Supported targets (7 bodies — `emulated`)
 
 | Target | `version_txt` | RX Cave (32 B) | Async Hook | `Backup_write@PLT` | `BKID 0x494..496 -> PRM` | UI Descriptor Patch | CP PSF Bit-5 Byte (kept CLEAR) |
 |---|---|---|---|---|---|---|---|
@@ -34,10 +34,11 @@ flag is kept **CLEAR** so firmware falls back safely to
 | `ILME-FX2@1.01` | `45002_02.2025101101` | `0x4f5a430` | `0x3949a98` | `0x19915c0` | `0x811 / 0x812 / 0x813` | Pending live `model_id` (`opt+0x20`) | `0x0172fad5` (`sel 0x0099590e`) |
 | `ZV-E10M2@1.02` | `33002_03.2025101101` | `0x46374c8` | `0x31b49b8` | `0x16109b0` | `0x7c8 / 0x7c9 / 0x7ca` | Pending live `model_id` (18-col, `opt+0x1c`) | `0x01439571` (`sel 0x008a8e14`) |
 | `ILCE-6700@2.00` | `32001_06.2025052401` | `0x4488ef0` | `0x356ee90` | `0x176b6d0` | `0x6a6 / 0x6a7 / 0x6a8` | Pending live `model_id` (compact `0x2944`, 10-col, `item+0x2c`, `opt+0x1c`, stride `0xa0`) | `0x017df3b1` (`sel 0x00906e4c`) |
+| `ILCE-9M3@4.00` | `32005_07.2025101101` | `0x4978d80` | `0x33a0a10` | `0x17bc7f0` | `BKID 0x494..496` (clamp only) | Pending live `model_id` check | `0x01937c01` (`sel 0x009a50c6`) |
 
 ### `ILCE-7CR@2.01` note on `dcv_psf_table_movie_hdmiraw.bin`
 
-Among these 6 bodies, **`ILCE-7CR@2.01` is the only one that ships
+Among these 7 bodies, **`ILCE-7CR@2.01` is the only one that ships
 `/usr/sabin/dcv_psf_table_movie_hdmiraw.bin`** on flash:
 
 - Size: **`33,408` bytes** (`hdr[0x30] == 0x8280`), matching stock
@@ -63,14 +64,13 @@ ruled out statically):
 | `ILME-FX2@1.01` | `0x3949ad8 -> 0x3949ae4` | 5 | UNCLAMPED |
 | `ZV-E10M2@1.02` | `0x31b49f8 -> 0x31b4a04` | 4 | UNCLAMPED |
 | `ILCE-6700@2.00` | `0x356eed0 -> 0x356eedc` | 3 | UNCLAMPED |
+| `ILCE-9M3@4.00` | `0x33a0a50 -> 0x33a0a5c` | dynamic | UNCLAMPED |
 
 ## Declared conflicts (symmetric)
 
-- **`maximapple.aspect-markers`**: On `ILCE-7CM2@2.01` (`0x35aa84c`) and
-  `ILCE-7CR@2.01` (`0x35aad34`), `aspect_bkclamp_*` patches the instruction
-  immediately preceding this extension's async `Backup_write` hook (`hook_va - 4`),
-  which this extension guards as stock `207c1053` and which would otherwise
-  branch past the HDMI RAW clamp.
+- **`maximapple.aspect-markers`**: On `ILCE-7CM2@2.01` (`0x35aa84c`),
+  `ILCE-7CR@2.01` (`0x35aad34`), and `ILCE-9M3@4.00` (`0x33a0a10`), `aspect_bkclamp_*` patches or guards the async `Backup_write` hook site,
+  which conflicts directly with this extension's clamp trampoline.
 - **`maximapple.dual-base-iso-toggle`**: Both extensions hook the async
   `Backup_write` call site on `ZV-E1@2.02` (`0x347926c`) and `ILME-FX2@1.01`
   (`0x3949a98`). Co-installation requires chaining the clamp trampoline tail
@@ -111,7 +111,7 @@ original bytes, and verifies exact SHA-256 equality and restored forwarding.
 - Live Movie-mode `PRM 0xce` HAITA behavior with an HDMI RAW-capable recorder
   attached (and physical HDMI TX / EDID negotiation on every body).
 - Live read-only `PRM 0x0000` / `model_id -> menu_column` check on
-  `ILCE-7CM2@2.01`, `ILCE-7CR@2.01`, `ILME-FX2@1.01`, `ZV-E10M2@1.02`, and
-  `ILCE-6700@2.00` before enabling their UI visibility patches.
+  `ILCE-7CM2@2.01`, `ILCE-7CR@2.01`, `ILME-FX2@1.01`, `ZV-E10M2@1.02`,
+  `ILCE-6700@2.00`, and `ILCE-9M3@4.00` before enabling their UI visibility patches.
 - Confirmation of whether any synchronous `Backup_write` caller passes
   `0x02cf0494..0x02cf0496`.

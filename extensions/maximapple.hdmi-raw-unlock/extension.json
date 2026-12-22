@@ -3,9 +3,9 @@
   "format": "alext/1",
   "id": "maximapple.hdmi-raw-unlock",
   "name": "HDMI RAW Unlock",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "category": "recording",
-  "summary": "Volatile RAM-only Backup_write clamp for HDMI RAW BKIDs (0x02cf0494..0x02cf0496) on 6 BIONZ XR bodies, plus ZV-E1 2.02 col[13] menu unlock (offline-emulated only).",
+  "summary": "Volatile RAM-only Backup_write clamp for HDMI RAW BKIDs (0x02cf0494..0x02cf0496) on 7 BIONZ XR bodies, plus ZV-E1 2.02 col[13] menu unlock (offline-emulated only).",
   "authors": [
     {
       "name": "Maximapple"
@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Packaged volatile RAM-only async Backup_write clamp (BKIDs 0x02cf0494..0x02cf0496) for 6 BIONZ XR firmwares plus ZV-E1 2.02 col[13] menu descriptor unlock."
+      "changes": "Packaged volatile RAM-only async Backup_write clamp (BKIDs 0x02cf0494..0x02cf0496) for 7 BIONZ XR firmwares plus ZV-E1 2.02 col[13] menu descriptor unlock."
     }
   ],
   "class": "code",
@@ -80,6 +80,13 @@
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4488ef0 (32 B) + async Backup_write hook 0x356ee90 (PLT 0x176b6d0). Compact 0x2944 10-col UI schema RE'd (item_vis=0x22e41f0 reads desc+0x2c, opt_vis=0x22e45f8 reads opt+0x1c, stride 0xa0); UI col[M] pending live model_id RO check. Sync wrapper 0x356eedc UNCLAMPED (3 callers). CP PSF bit 5 @ 0x017df3b1 kept CLEAR. Unicorn PASS."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4978d80 (32 B) + async Backup_write hook 0x33a0a10 (PLT 0x17bc7f0). Conflicts symmetrically with maximapple.aspect-markers on 0x33a0a10. UI col[M] pending live model_id RO check. Sync wrapper 0x33a0a5c UNCLAMPED. CP PSF bit 5 @ 0x01937c01 kept CLEAR (sabin/dcv_psf_table_movie_hdmiraw.bin absent -> movie_4k.bin fallback). Unicorn PASS."
     }
   ]
 }
