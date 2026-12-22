@@ -477,6 +477,9 @@ Arcane Lantern added on top of them is its own:
 - Maximapple: the start-up loader's emulation and two of its tests run on Linux
   itself, without WSL (loader/emu/emu.py, loader/tests/test_alb.py and
   loader/tests/test_fatro.py; this repository, pull request 33).
+- Maximapple: macOS IOKit takeover of the kernel's mass-storage driver for
+  NativeTransport (crates/engine/src/usb/native.rs; issue 15; run on grlessa's
+  ILME-FX30 6.01 on macOS Apple Silicon, issue 40).
 
 The Noise Reduction and Roll Lock menu (catalogue/features/nr-menu/ and its
 camera files) is Arcane Lantern's own code, except for the change behind its
