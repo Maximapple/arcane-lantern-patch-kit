@@ -128,6 +128,18 @@ BODY_META = {
         "psf_str": 0x00EEFE84,
         "psf_kind": "mb",
     },
+    ("ILCE-6700", "2.00"): {
+        "dir": "a6700_200",
+        "plt": 0x176B6D0,
+        "hook": 0x356EE90,
+        "cave": 0x4488EF0,
+        "psf_sel": 0x00906E4C,
+        "psf_end": 0x00906E66,
+        "psf_b5": 0x017DF3B1,
+        "psf_str": 0x00F575DB,
+        "psf_kind": "mb",
+        "ui_check_compact": (0x22E41F0, 0x22E45F8, 0x4C4E5F8, 0x4C0CA98, 0x2C, 0x1C),
+    },
 }
 
 ZVE1_UI_SITES = [
@@ -153,6 +165,7 @@ def find_fw_file(fw_root: Path, model: str, fw: str, rel: str) -> Path:
     dirname = BODY_META[(model, fw)]["dir"]
     for candidate in (
         fw_root / dirname / "0700_part_image/dev" / rel,
+        fw_root / dirname / "0700_part_image/dev/nflasha8_unpacked" / Path(rel).name,
         fw_root / dirname / Path(rel).name,
         fw_root / f"{model}_{fw}" / Path(rel).name,
     ):
@@ -284,7 +297,7 @@ def verify_zve1_ui(patched_elf: bytes, stock_elf: bytes) -> int:
     return checks
 
 
-def verify_opt_offset_reader(appfw: bytes, spec: tuple[int, int, int, int, int, int]) -> int:
+def verify_opt_offset_reader(appfw: bytes, spec: tuple[int, int, int, int, int, int], item_arg_delta: int = 8) -> int:
     ir_va, or_va, d_va, o_va, col_off, ocol_off = spec
     mu = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     load_slice(mu, appfw, ir_va, 0x1000)
@@ -322,15 +335,23 @@ def verify_opt_offset_reader(appfw: bytes, spec: tuple[int, int, int, int, int, 
         mu.emu_start(fn_va, STOP_VA)
         return mu.reg_read(A64.UC_ARM64_REG_W0) & 0xFF
 
-    assert call(ir_va, d_va + 8) == 0
+    assert call(ir_va, d_va + item_arg_delta) == 0
     mu.mem_write(d_va + col_off + 4, struct.pack("<H", 1))
-    assert call(ir_va, d_va + 8) == 1
-    mu.mem_write(o_va + 0x1C + 4, struct.pack("<H", 1))
-    mu.mem_write(o_va + ocol_off + 4, struct.pack("<H", 0))
-    assert call(or_va, o_va) == 0
-    mu.mem_write(o_va + 0x1C + 4, struct.pack("<H", 0))
-    mu.mem_write(o_va + ocol_off + 4, struct.pack("<H", 1))
-    assert call(or_va, o_va) == 1
+    assert call(ir_va, d_va + item_arg_delta) == 1
+    if ocol_off == 0x20:
+        mu.mem_write(o_va + 0x1C + 4, struct.pack("<H", 1))
+        mu.mem_write(o_va + 0x20 + 4, struct.pack("<H", 0))
+        assert call(or_va, o_va) == 0
+        mu.mem_write(o_va + 0x1C + 4, struct.pack("<H", 0))
+        mu.mem_write(o_va + 0x20 + 4, struct.pack("<H", 1))
+        assert call(or_va, o_va) == 1
+    else:
+        mu.mem_write(o_va + 0x20 + 4, struct.pack("<H", 1))
+        mu.mem_write(o_va + 0x1C + 4, struct.pack("<H", 0))
+        assert call(or_va, o_va) == 0
+        mu.mem_write(o_va + 0x20 + 4, struct.pack("<H", 0))
+        mu.mem_write(o_va + 0x1C + 4, struct.pack("<H", 1))
+        assert call(or_va, o_va) == 1
     return 1
 
 
@@ -505,7 +526,9 @@ def verify_target(fw_root: Path, entry: dict) -> int:
     if meta.get("zve1_ui"):
         checks += verify_zve1_ui(patched, orig)
     if meta.get("ui_check"):
-        checks += verify_opt_offset_reader(orig, meta["ui_check"])
+        checks += verify_opt_offset_reader(orig, meta["ui_check"], item_arg_delta=8)
+    if meta.get("ui_check_compact"):
+        checks += verify_opt_offset_reader(orig, meta["ui_check_compact"], item_arg_delta=0)
     if meta.get("sabin_hdmiraw_sha256"):
         sdir = app_path.resolve().parent.parent / "sabin"
         raw_b = (sdir / "dcv_psf_table_movie_hdmiraw.bin").read_bytes()
