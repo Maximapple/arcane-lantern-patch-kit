@@ -24,6 +24,13 @@ pub trait Transport {
             how.what()
         )))
     }
+    /// Clear a stall (halt) on the bulk-in endpoint, as USB Bulk-Only Mass Storage requires before reading the CSW
+    /// after a stalled data-in phase.
+    fn clear_halt_in(&mut self) -> Result<(), Error> {
+        Err(Error::Transport(
+            "this connection cannot clear a bulk-in stall".into(),
+        ))
+    }
 }
 
 /// The two USB link resets, in the order they are tried when a camera in Mass Storage does not answer the first exchange
