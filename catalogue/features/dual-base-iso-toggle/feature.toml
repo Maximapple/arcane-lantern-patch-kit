@@ -1,0 +1,19 @@
+id = "dual-base-iso-toggle"
+name = "Dual Base ISO toggle (Movie)"
+version = "1.0.0"
+category = "sensor"
+summary = "One-button Dual Base ISO toggle in Movie mode (Trash/Delete / C4) with a volatile RAM-only Backup_write clamp in appFw.so."
+use = "In Movie mode, press the Trash/Delete button (C4) to toggle between your camera's low and high S-Log3 base ISO values (for example 800 and 12800 on ZV-E1 and FX3, or 800 and 3200 on A7 IV and A7C II). A paired RAM-only Backup_write clamp stops changes from writing to flash. Verify the actual noise-floor switch point on your body, especially on ILCE-7CR, ILCE-1, and ILCE-1M2."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
