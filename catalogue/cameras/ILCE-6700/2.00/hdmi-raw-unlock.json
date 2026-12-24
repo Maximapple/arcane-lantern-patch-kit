@@ -1,0 +1,156 @@
+{
+ "$comment": "Made by features/hdmi-raw-unlock/recipe.py from `inputs` and the camera's own appFw.so. Change only `inputs`, then run the recipe; catalogue.py check refuses any other hand edit.",
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "hdmi-raw-unlock",
+ "model": "ILCE-6700",
+ "firmware": "2.00",
+ "recipe": {
+  "file": "features/hdmi-raw-unlock/recipe.py",
+  "version": 1,
+  "build": "4de94c0b9cb495b29c3159db95035f0b"
+ },
+ "inputs": {
+  "design": "hdmiraw_clamp_a6700_v1",
+  "design_build": null,
+  "from": "extensions/maximapple.hdmi-raw-unlock",
+  "core_api_min": 1,
+  "allocs": [],
+  "modules": [
+   {
+    "name": "hdmiraw_clamp_a6700_v1",
+    "kind": "app-code",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "len": 16
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x4488f10",
+      "len": 16
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee8c",
+      "len": 4
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee94",
+      "len": 4
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x4488ef0",
+      "new": "90928052f059a0723000104b1f0a0071"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x4488f00",
+      "new": "6800005400008052c0035fd6f1894b17"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee90",
+      "new": "18683c94"
+     }
+    ]
+   }
+  ],
+  "note": "Volatile RAM-only async Backup_write clamp (BKIDs 0x02cf0494..0x02cf0496) using a 32-byte RX tail trampoline inside PT_LOAD[0]'s mapped page tail (all zeros, before PT_LOAD[1] p_offset), plus 14x u16 col[13] UI unlocks on ZV-E1 2.02 (DCI 24.00p left stock). Sync Backup_write wrapper is unclamped; CP PSF bit 5 stays CLEAR. OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+ },
+ "files": {
+  "appFw.so": "e65fd595052be5d0e98ce8000dfcb94f90a2f8309de70ef140375052009b0ef3"
+ },
+ "target": {
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 1,
+  "allocs": [],
+  "modules": [
+   {
+    "name": "hdmiraw_clamp_a6700_v1",
+    "kind": "app-code",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x4488f10",
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee8c",
+      "bytes": "207c1053"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee94",
+      "bytes": "daffff17"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x4488ef0",
+      "old": "00000000000000000000000000000000",
+      "new": "90928052f059a0723000104b1f0a0071"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x4488f00",
+      "old": "00000000000000000000000000000000",
+      "new": "6800005400008052c0035fd6f1894b17"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee90",
+      "old": "10f28797",
+      "new": "18683c94"
+     }
+    ]
+   }
+  ]
+ }
+}

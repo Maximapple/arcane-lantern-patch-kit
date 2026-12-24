@@ -1,0 +1,19 @@
+id = "hdmi-raw-unlock"
+name = "HDMI RAW Backup Clamp (and ZV-E1 Menu)"
+version = "1.0.0"
+category = "recording"
+summary = "Volatile RAM-only async Backup_write clamp for HDMI RAW BKIDs (0x02cf0494..0x02cf0496) on 7 BIONZ XR bodies, plus ZV-E1 2.02 col[13] menu unlock."
+use = "Installs a volatile async Backup_write clamp that drops writes to HDMI RAW BKIDs 0x02cf0494..0x02cf0496 so nothing persists to Backup.bin. On ZV-E1 2.02 it also shows the RAW Output, RAW Output Setting, and Color Gamut for RAW Output menu rows (DCI 24.00p stays hidden); the other six bodies apply the clamp only pending a live model_id column check. This catalogue entry is offline-emulated only and has not yet been tested on physical hardware."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
