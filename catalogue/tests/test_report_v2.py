@@ -123,7 +123,8 @@ class EachItemOnItsOwn(CatalogueCopy):
         C.write_text(path, C.dumps(drafts[0][1]))
         self.assert_clean()
         rc, out, _ = run("matrix")
-        self.assertIn("| A7 IV | ILCE-7M4 | 6.02 | test (big6_v1; not run on a camera) |", out)
+        a7iv = next(line for line in out.splitlines() if line.startswith("| A7 IV | ILCE-7M4 | 6.02 |"))
+        self.assertIn(" | test (big6_v1; not run on a camera) |", a7iv)
 
     def test_an_item_without_a_design_takes_the_catalogues_and_says_so(self):
         drafts, notes = self.draft(items=[item(design=None)])
