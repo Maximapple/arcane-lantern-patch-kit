@@ -1,0 +1,19 @@
+id = "camid"
+name = "Camera ID, Reel & Position"
+version = "1.0.0"
+category = "menu"
+summary = "Unlocks Camera ID, Reel Number, Camera Position, and Cam ID + Reel# file naming with Backup_write safety clamps and static inhibit bypasses."
+use = "Open Setup > File Settings (or File Name Settings): Camera ID, Reel Number, Camera Position, and Cam ID + Reel# file naming are now available. This uses a static inhibit bypass and installs a Backup_write safety clamp in appFw.so to prevent out-of-range settings from reaching backup storage. All changes live in RAM only and clear on battery removal. Note: this catalogue entry is offline-emulated only and has not yet been tested on physical hardware through the start-up loader."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
