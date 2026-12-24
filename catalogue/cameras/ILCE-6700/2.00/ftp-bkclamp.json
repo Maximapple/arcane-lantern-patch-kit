@@ -1,0 +1,219 @@
+{
+ "$comment": "Made by features/ftp-bkclamp/recipe.py from `inputs` and the camera's own appFw.so. Change only `inputs`, then run the recipe; catalogue.py check refuses any other hand edit.",
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "ftp-bkclamp",
+ "model": "ILCE-6700",
+ "firmware": "2.00",
+ "recipe": {
+  "file": "features/ftp-bkclamp/recipe.py",
+  "version": 1,
+  "build": "762d6f07f94021946e4f1e62d4276280"
+ },
+ "inputs": {
+  "design": "ftpbkclamp_a6700_v1",
+  "design_build": null,
+  "from": "extensions/maximapple.ftp-bkclamp",
+  "core_api_min": 1,
+  "allocs": [],
+  "modules": [
+   {
+    "name": "ftpbkclamp_a6700_v1",
+    "kind": "app-code",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "len": 16
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753000",
+      "new": "0f7c8052ef59a0720e781c12df010f6b"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753010",
+      "new": "a1000054810000b42e0040394e000035"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753020",
+      "new": "81010010ab6f78140f7c8052ef59a072"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753030",
+      "new": "8e781c12df010f6b81000054bf1c0072"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753040",
+      "new": "41000054a50040b2a41703a9816f7814"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753050",
+      "new": "01000000000000000000000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x31ec3d0",
+      "new": "0c9b9597"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x31ec78c",
+      "new": "1d9a9597"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x31ecfa8",
+      "new": "16989597"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee4c",
+      "new": "77908717"
+     }
+    ]
+   }
+  ],
+  "note": "RAM-only Backup_write clamp in appFw.so dead .rela.dyn space (0 bytes RW .bss, zero overlapping relocations) forcing FTP_FUNCTION and AUTO_FTP_TRANSFER OFF (0x01) in flash Backup. OFFLINE-EMULATED ONLY — not yet tested on physical hardware through the start-up loader."
+ },
+ "files": {
+  "appFw.so": "e65fd595052be5d0e98ce8000dfcb94f90a2f8309de70ef140375052009b0ef3"
+ },
+ "target": {
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "core_api_min": 1,
+  "allocs": [],
+  "modules": [
+   {
+    "name": "ftpbkclamp_a6700_v1",
+    "kind": "app-code",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753000",
+      "old": "e0fc9f040000000001010000d4000000",
+      "new": "0f7c8052ef59a0720e781c12df010f6b"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753010",
+      "old": "000000000000000098fe9f0400000000",
+      "new": "a1000054810000b42e0040394e000035"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753020",
+      "old": "01010000d40000000000000000000000",
+      "new": "81010010ab6f78140f7c8052ef59a072"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753030",
+      "old": "5000a0040000000001010000d4000000",
+      "new": "8e781c12df010f6b81000054bf1c0072"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753040",
+      "old": "00000000000000000802a00400000000",
+      "new": "41000054a50040b2a41703a9816f7814"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x1753050",
+      "old": "01010000d40000000000000000000000",
+      "new": "01000000000000000000000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x31ec3d0",
+      "old": "c00a0e94",
+      "new": "0c9b9597"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x31ec78c",
+      "old": "d1090e94",
+      "new": "1d9a9597"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x31ecfa8",
+      "old": "ca070e94",
+      "new": "16989597"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x356ee4c",
+      "old": "a41703a9",
+      "new": "77908717"
+     }
+    ]
+   }
+  ]
+ }
+}

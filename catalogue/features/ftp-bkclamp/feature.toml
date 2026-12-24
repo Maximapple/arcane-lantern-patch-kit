@@ -1,0 +1,19 @@
+id = "ftp-bkclamp"
+name = "FTP Backup Clamp"
+version = "1.0.0"
+category = "other"
+summary = "Volatile RAM-only Backup_write clamp forcing FTP_FUNCTION and AUTO_FTP_TRANSFER OFF (0x01) in flash Backup on 3 non-FTP BIONZ XR bodies."
+use = "Intercepts Backup_write calls for FTP_FUNCTION (0x02cf03e0) and AUTO_FTP_TRANSFER (0x02cf03e8) and clamps ON (0x00) back to OFF (0x01) before writing to flash Backup, keeping cold boots safe. The remaining 13 BIONZ XR bodies ship FTP Transfer natively and are omitted. This catalogue entry is offline-emulated only through the start-up loader and has not yet been tested on physical hardware through it."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
