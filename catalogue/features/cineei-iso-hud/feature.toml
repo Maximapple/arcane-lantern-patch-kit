@@ -1,0 +1,19 @@
+id = "cineei-iso-hud"
+name = "Cine EI Live-View Base ISO Readout"
+version = "1.0.0"
+category = "display"
+summary = "Keeps the live shooting screen Base ISO readout visible under Cine EI and Cine EI Quick on 11 non-FX BIONZ XR bodies (4 bytes, RAM-only)."
+use = "With Cine EI or Cine EI Quick active in Movie mode, the live view_mp_iso_sensitivity Base ISO readout (for example 800 or 12800) stays visible instead of being hidden. It does not add the omitted Big 6 EI/E overlay widgets. This catalogue entry is offline-emulated only through the start-up loader and has not yet been run on physical hardware through it."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"

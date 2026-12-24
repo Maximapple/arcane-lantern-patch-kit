@@ -1,0 +1,112 @@
+{
+ "$comment": "Made by features/cineei-iso-hud/recipe.py from `inputs` and the camera's own appFw.so. Change only `inputs`, then run the recipe; catalogue.py check refuses any other hand edit.",
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "cineei-iso-hud",
+ "model": "ILCE-7CR",
+ "firmware": "2.01",
+ "recipe": {
+  "file": "features/cineei-iso-hud/recipe.py",
+  "version": 1,
+  "build": "8554f0ebb640a34925c61f6b396cf092"
+ },
+ "inputs": {
+  "design": "cineei_hud_a7cr",
+  "design_build": null,
+  "from": "extensions/maximapple.cineei-iso-hud",
+  "core_api_min": 1,
+  "allocs": [],
+  "modules": [
+   {
+    "name": "cineei_hud_a7cr",
+    "kind": "patchset",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "len": 16
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x23e7764",
+      "len": 56
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x23e77a0",
+      "len": 16
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x23e779c",
+      "new": "01008052"
+     }
+    ]
+   }
+  ],
+  "note": "4-byte translator_mp_iso_sensitivity::translate patch (cset w1, eq -> mov w1, #0) with ELF + 56B before + 16B after guards in appFw.so. OFFLINE-EMULATED ONLY — not yet tested on physical hardware through the start-up loader."
+ },
+ "files": {
+  "appFw.so": "6848096ac8c0c736dd084ee813215c2937c055908c36660cf274ba7249db608e"
+ },
+ "target": {
+  "model": "ILCE-7CR",
+  "firmware": "2.01",
+  "version_txt": "32013_05.2025101101",
+  "core_api_min": 1,
+  "allocs": [],
+  "modules": [
+   {
+    "name": "cineei_hud_a7cr",
+    "kind": "patchset",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x23e7764",
+      "bytes": "608843b9f35302a9f40301aa00080051f55b03a91f040071f76304a9f96b05a9f30303aafb7306a9010080528800005460d043b91f040071"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x23e77a0",
+      "bytes": "760240b91700805281420139618a40b9"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x23e779c",
+      "old": "e1179f1a",
+      "new": "01008052"
+     }
+    ]
+   }
+  ]
+ }
+}
