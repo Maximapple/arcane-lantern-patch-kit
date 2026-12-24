@@ -1,0 +1,134 @@
+{
+ "$comment": "Made by features/lut-custom-keys/recipe.py from `inputs` and the camera's own appFw.so. Change only `inputs`, then run the recipe; catalogue.py check refuses any other hand edit.",
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "lut-custom-keys",
+ "model": "ILCE-6700",
+ "firmware": "2.00",
+ "recipe": {
+  "file": "features/lut-custom-keys/recipe.py",
+  "version": 1,
+  "build": "a4f9c2e8170b5d369c4e182ab7f03d61"
+ },
+ "inputs": {
+  "design": "lut_custom_keys_ilce6700",
+  "select_id": 410,
+  "select_id_va": "0x3777178",
+  "select_col_va": "0x37771fa",
+  "switch_id": 1215,
+  "switch_id_va": "0x3796b70",
+  "switch_col_va": "0x3796bf2"
+ },
+ "files": {
+  "appFw.so": "e65fd595052be5d0e98ce8000dfcb94f90a2f8309de70ef140375052009b0ef3"
+ },
+ "target": {
+  "model": "ILCE-6700",
+  "firmware": "2.00",
+  "version_txt": "32001_06.2025052401",
+  "modules": [
+   {
+    "name": "lut_custom_keys_ilce6700",
+    "kind": "app-code",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3777178",
+      "bytes": "9a010000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x37771fa",
+      "bytes": "000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3777200",
+      "old": "0000",
+      "new": "0101"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3777202",
+      "bytes": "000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3777205",
+      "old": "00",
+      "new": "01"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3777206",
+      "bytes": "0000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3796b70",
+      "bytes": "bf040000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3796bf2",
+      "bytes": "000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3796bf8",
+      "old": "0000",
+      "new": "0101"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3796bfa",
+      "bytes": "000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3796bfd",
+      "old": "000000",
+      "new": "010101"
+     }
+    ]
+   }
+  ]
+ }
+}
