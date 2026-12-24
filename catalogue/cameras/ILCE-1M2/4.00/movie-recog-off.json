@@ -1,0 +1,156 @@
+{
+ "$comment": "Made by features/movie-recog-off/recipe.py from `inputs` and the camera's own appFw.so. Change only `inputs`, then run the recipe; catalogue.py check refuses any other hand edit.",
+ "format": {
+  "name": "alcat/1",
+  "build": "376f944dc9aa76e2fe57eb9ad677fbb3"
+ },
+ "credit": {
+  "by": "Arcane Lantern",
+  "url": "https://github.com/ArcaneLantern",
+  "licence": "GPL-3.0-only",
+  "terms": "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
+ },
+ "feature": "movie-recog-off",
+ "model": "ILCE-1M2",
+ "firmware": "4.00",
+ "recipe": {
+  "file": "features/movie-recog-off/recipe.py",
+  "version": 1,
+  "build": "e8d1060e3616d647b0cccda2fc7dc21a"
+ },
+ "inputs": {
+  "design": "movierecog_off_a1m2_v1",
+  "trk_slot": "0x3a99770",
+  "trk_data_index": 1316,
+  "rec_slot": "0x3a9a65c",
+  "rec_data_index": 1325,
+  "column": 3,
+  "columns": 19
+ },
+ "files": {
+  "appFw.so": "d04cc70b41382a147ef5c67d7e86ba706d66526aee17619767b07cbb416b77ca"
+ },
+ "target": {
+  "model": "ILCE-1M2",
+  "firmware": "4.00",
+  "version_txt": "34023_06.2025100701",
+  "modules": [
+   {
+    "name": "trk_rec_off_movie",
+    "kind": "patchset",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a99770",
+      "bytes": "24050000010100000001000000000000000001010000000100000000000000000101000000010000000000000000010100000001"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a997a6",
+      "bytes": "000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a997aa",
+      "bytes": "0000010100000001000000000000000000000000000000000000000000000101000000010000000000000000010100000001000000000000000001010000000100000000000000000101000000010000000000000000010100000001000000000000000000000000000000000000000000000101000000010000000000000000010100000001000000000000000000000000000000000000000000000101000000010000000000000000000000000000000000000000000000000000000000000000000000000101000000010000000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a997a4",
+      "old": "00",
+      "new": "01"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a997a5",
+      "old": "00",
+      "new": "01"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a997a9",
+      "old": "00",
+      "new": "01"
+     }
+    ]
+   },
+   {
+    "name": "rec_off_movie",
+    "kind": "patchset",
+    "ops": [
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x0",
+      "bytes": "7f454c46020101030000000000000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a9a65c",
+      "bytes": "2d050000010100000001000000000000000001010000000100000000000000000101000000010000000000000000010100000001"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a9a692",
+      "bytes": "000000"
+     },
+     {
+      "op": "guard",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a9a696",
+      "bytes": "0000010100000001000000000000000000000000000000000000000000000101000000010000000000000000010100000001000000000000000001010000000100000000000000000101000000010000000000000000010100000001000000000000000000000000000000000000000000000101000000010000000000000000010100000001000000000000000000000000000000000000000000000101000000010000000000000000000000000000000000000000000000000000000000000000000000000101000000010000000000000000"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a9a690",
+      "old": "00",
+      "new": "01"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a9a691",
+      "old": "00",
+      "new": "01"
+     },
+     {
+      "op": "write",
+      "space": "app",
+      "file": "appFw.so",
+      "addr": "0x3a9a695",
+      "old": "00",
+      "new": "01"
+     }
+    ]
+   }
+  ]
+ }
+}

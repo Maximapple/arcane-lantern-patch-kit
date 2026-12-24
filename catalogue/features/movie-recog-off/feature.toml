@@ -1,0 +1,19 @@
+id = "movie-recog-off"
+name = "AF Recognition Off in Movie custom keys"
+version = "1.0.0"
+category = "menu"
+summary = "Allows assigning Tracking + Subject Recog. Off and Subject Recognition Off (Toggle) to Movie custom keys in appFw.so."
+use = "In Custom Key (Movie), both Tracking + Subject Recog. Off and Subject Recognition Off (Toggle) appear in the assignable list and can be assigned to Movie custom keys."
+class = "data"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
