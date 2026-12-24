@@ -1,0 +1,19 @@
+id = "bright-monitoring-movie"
+name = "Bright Monitoring in Movie custom keys"
+version = "1.0.0"
+category = "menu"
+summary = "Allows assigning Bright Monitoring to Movie custom keys in appFw.so. On ZV-E1 2.02 the key assigns but shows a runtime caution in Movie mode."
+use = "In Custom Key (Movie), Bright Monitoring appears in the assignable list (slots +6, +7, +11). Known finding on ZV-E1 2.02: pressing the assigned key in Movie mode triggers Sony's runtime caution because the state machine gates activation to Stills. The other 14 bodies are offline-emulated only."
+class = "data"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
