@@ -5,7 +5,7 @@
   "name": "Open Gate 300 Mbps Remaining-Time Fix",
   "version": "1.1.0",
   "category": "recording",
-  "summary": "Scopes CalcRecordableTime main-video lookup to 300 Mbps for the 11 bumped Open Gate / HBR profiles only; leaves GetVideoBitrate and all other modes untouched (11/16 bodies).",
+  "summary": "Scopes CalcRecordableTime main-video lookup to 300 Mbps for the 11 bumped Open Gate / HBR profiles only; leaves GetVideoBitrate and all other modes untouched (15/16 bodies).",
   "authors": [
     {
       "name": "Maximapple"
@@ -18,7 +18,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Added a scoped 100 B ARM64 tail-cave hook on MovieRemain::CalcRecordableTime (+0x68) matching the 11 bumped 300 Mbps (VideoParamComb, FrameRate, VQuality) tuples without altering the global GetVideoBitrate table. Expanded from 6 to 11 bodies in Wave 28B."
+      "changes": "Added a scoped 100 B ARM64 tail-cave hook on MovieRemain::CalcRecordableTime (+0x68) matching the 11 bumped 300 Mbps (VideoParamComb, FrameRate, VQuality) tuples without altering the global GetVideoBitrate table. Expanded from 6 to 11 bodies in Wave 28B and from 11 to 15 bodies (ILCE-1, ILCE-1M2, ILCE-7CR, ILCE-9M3)."
     }
   ],
   "class": "code",
@@ -109,6 +109,34 @@
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=ba1aa289a142c2d0 (hook=0x12ba84, cave=0x2e82a4..0x2e8308, 100 B, plt=0x7cd30); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for hbr_a7r5_v1 (11/16 23.98p/25p 300.0M subset); DO NOT enable with --rate100."
+    },
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=bf2bb4f92dbec60c (hook=0x12824c, cave=0x2e40a4..0x2e4108, 100 B, plt=0x7c2e0); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=a19209d3e40fbfac (hook=0x12d460, cave=0x2e9814..0x2e9878, 100 B, plt=0x7da20); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=f6f8682705bff072 (hook=0x12b150, cave=0x2e4534..0x2e4598, 100 B, plt=0x7cad0); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=b06e09a6bccb70e5 (hook=0x129800, cave=0x2e4dd4..0x2e4e38, 100 B, plt=0x7c2f0); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
     }
   ]
 }

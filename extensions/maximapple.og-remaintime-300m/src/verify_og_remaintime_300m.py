@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Unicorn ARM64 verifier for maximapple.og-remaintime-300m (all 11 targets).
+"""Offline Unicorn ARM64 verifier for maximapple.og-remaintime-300m (all 15 targets).
 
 Usage:
     python3 src/verify_og_remaintime_300m.py --fw-root <unpacked_fw_root> [--out unicorn_results.json]

@@ -4,7 +4,8 @@
 
 Scopes the main-video `GetVideoBitrate` call inside `MovieRemain::CalcRecordableTime` (`+0x68`) to return `300,000` kbps strictly for the 11 bumped `23.98p`/`25p` 300 Mbps Open Gate / HBR profiles (`[3, 4, 102501, 102600, 102409, 102410, 102607, 101901, 102000, 101609, 101702]`). Leaves the global `GetVideoBitrate` table and all other callers untouched.
 
-- **Coverage:** **11 / 16** bodies (6 from Wave 26F + 5 added in Wave 28B).
+- **Coverage:** **15 / 16** bodies (6 from Wave 26F + 5 added in Wave 28B + 4 added: `ILCE-1 4.00`, `ILCE-1M2 4.00`, `ILCE-7CR 2.01`, `ILCE-9M3 4.00`; `1,905/1,905` Unicorn ARM64 checks PASS).
+- **Excluded (`ILME-FX6 6.02`):** `libmpr.so` (`f3c0e3c8c12415b7`) has no `MovieRemain::CalcRecordableTime` function (it uses `MovieRemain::GetRemain` with a different `movieRecParam` layout and has no bumped 11-profile 300 Mbps Open Gate table).
 - **Pairing cautions:**
   - Never enable with `--rate100` or stock unpatched bitrate profiles.
   - On `ILCE-7M4 6.02`, cave `0x2e9e44..0x2e9ea8` is mutually exclusive with `og35k_mpr_av_a7iv_v1`.

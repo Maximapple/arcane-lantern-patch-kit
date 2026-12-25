@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible builder for maximapple.og-remaintime-300m alext/1 targets (11 bodies).
+"""Reproducible builder for maximapple.og-remaintime-300m alext/1 targets (15 bodies).
 
 Builds a 100-byte ARM64 tail-cave stub in libmpr.so that intercepts only the
 main-video GetVideoBitrate BL inside MovieRemain::CalcRecordableTime (+0x68),
@@ -125,7 +125,7 @@ TARGETS = [
         "gvb_tbl": 0x2E0A70,
         "cave_va": 0x2E1930,
     },
-    # --- Wave 28B (new 5 targets) ---
+    # --- Wave 28B (5 targets) ---
     {
         "dir": "fx3a_202",
         "wave": "28b",
@@ -200,6 +200,67 @@ TARGETS = [
         "gvb_va": 0x2C760C,
         "gvb_tbl": 0x2E73D0,
         "cave_va": 0x2E82A4,
+    },
+    # --- 16-body expansion (4 targets) ---
+    {
+        "dir": "a1_400",
+        "wave": "exp15",
+        "model": "ILCE-1",
+        "firmware": "4.00",
+        "version_txt": "39185_14.2025110501",
+        "sha256_prefix": "bf2bb4f92dbec60c",
+        "module": "og_rt300_a1",
+        "calc_va": 0x1281E4,
+        "hook_va": 0x12824C,
+        "gvb_plt": 0x07C2E0,
+        "gvb_va": 0x2C35EC,
+        "gvb_tbl": 0x2E31C8,
+        "cave_va": 0x2E40A4,
+    },
+    {
+        "dir": "a1m2_400",
+        "wave": "exp15",
+        "model": "ILCE-1M2",
+        "firmware": "4.00",
+        "version_txt": "34023_06.2025100701",
+        "sha256_prefix": "a19209d3e40fbfac",
+        "module": "og_rt300_a1m2",
+        "calc_va": 0x12D3F8,
+        "hook_va": 0x12D460,
+        "gvb_plt": 0x07DA20,
+        "gvb_va": 0x2C8C58,
+        "gvb_tbl": 0x2E8940,
+        "cave_va": 0x2E9814,
+    },
+    {
+        "dir": "a7cr_201",
+        "wave": "exp15",
+        "model": "ILCE-7CR",
+        "firmware": "2.01",
+        "version_txt": "32013_05.2025101101",
+        "sha256_prefix": "f6f8682705bff072",
+        "module": "og_rt300_a7cr",
+        "calc_va": 0x12B0E8,
+        "hook_va": 0x12B150,
+        "gvb_plt": 0x07CAD0,
+        "gvb_va": 0x2C3B54,
+        "gvb_tbl": 0x2E3628,
+        "cave_va": 0x2E4534,
+    },
+    {
+        "dir": "a9m3_400",
+        "wave": "exp15",
+        "model": "ILCE-9M3",
+        "firmware": "4.00",
+        "version_txt": "32005_07.2025101101",
+        "sha256_prefix": "b06e09a6bccb70e5",
+        "module": "og_rt300_a9m3",
+        "calc_va": 0x129798,
+        "hook_va": 0x129800,
+        "gvb_plt": 0x07C2F0,
+        "gvb_va": 0x2C4014,
+        "gvb_tbl": 0x2E3F38,
+        "cave_va": 0x2E4DD4,
     },
 ]
 
