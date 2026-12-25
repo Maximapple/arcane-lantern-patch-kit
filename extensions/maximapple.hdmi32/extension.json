@@ -102,7 +102,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xbef200..0xbef230 and 0xbef2a0..0xbef394; 0 B overlap with siblings)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Verified against cpapp-b.bin (XN=0 caves 0xbef200..0xbef230 and 0xbef240..0xbef334; 0 B overlap with siblings)."
     },
     {
       "model": "ILME-FX2",
