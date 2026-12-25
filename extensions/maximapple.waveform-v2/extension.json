@@ -5,7 +5,7 @@
   "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
   "version": "1.1.0",
   "category": "display",
-  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 11/16 BIONZ XR bodies (ILCE-7M4, ILCE-7RM5, ILCE-7CM2, ZV-E1 with LCD-only AP payload source, plus 7 opt-in CP-only cross-ports).",
+  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 13/16 BIONZ XR bodies (ILCE-7M4, ILCE-7RM5, ILCE-7CM2, ZV-E1 with LCD-only AP payload source, plus 9 opt-in CP-only cross-ports).",
   "authors": [
     {
       "name": "Maximapple"
@@ -209,6 +209,30 @@
       "file": "resources/wfm2_cp_ram_fx2.bin",
       "type": "bin",
       "sha256": "1c250a62083ae32cae071d0c0d50f9a50a004473a846a5ce81ffbe0d7d92b087"
+    },
+    {
+      "name": "wfm2-cp-tramp-a1m2",
+      "file": "resources/wfm2_cp_tramp_a1m2.bin",
+      "type": "bin",
+      "sha256": "80b585654b60bb06614da0628e0a0de02f4c7615afbc93f4fdfdda23ea756e9d"
+    },
+    {
+      "name": "wfm2-cp-ram-a1m2",
+      "file": "resources/wfm2_cp_ram_a1m2.bin",
+      "type": "bin",
+      "sha256": "6a125d8a2fecd0704cfd9ca29bba6bc3716519e805be48474596a9fd47a580ae"
+    },
+    {
+      "name": "wfm2-cp-tramp-zve10m2",
+      "file": "resources/wfm2_cp_tramp_zve10m2.bin",
+      "type": "bin",
+      "sha256": "655515456b18105da73d3f6f91cf5d039c25ef38e64594f96ccd31fc2de389b6"
+    },
+    {
+      "name": "wfm2-cp-ram-zve10m2",
+      "file": "resources/wfm2_cp_ram_zve10m2.bin",
+      "type": "bin",
+      "sha256": "aa0452e8053e139d9672ff902bb4516f60efd2135a6e1589e93edccf7e68d56a"
     }
   ],
   "targets": [
@@ -287,6 +311,20 @@
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/1,584 B @ 0xccc6d0 + payload 2,848 B @ 0xd9d000 (RW 0x113000). 13/13 Unicorn Thumb-2 PASS. 2 AP guards. Verify RW 0x113000..0x114000 unused on HW before arming."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/928 B @ 0xcc80d0 + payload 2,864 B @ 0xcfe000 (RW 0x118800, unlock flag 0x118ff0). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (AP hooks pending). Verify RW page 0x118000 unused on HW before arming."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/1,616 B @ 0xbc36b0 + payload 2,868 B @ 0xc75000 (RW 0x116600, unlock flag 0x116df0). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (AP hooks pending). Verify RW page 0x116000 unused on HW before arming."
     }
   ],
   "options": [
