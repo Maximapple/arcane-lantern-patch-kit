@@ -76,7 +76,7 @@
           "op": "write",
           "space": "cp",
           "addr": "0xa9f1ce",
-          "old": "b0f9a200",
+          "old": "b0f90000",
           "new": "4ff00000"
         },
         {
