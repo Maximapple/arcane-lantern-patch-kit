@@ -18,6 +18,13 @@
       "by": "Maximapple",
       "licence": "GPL-3.0-only",
       "changes": "Packaged 16 verified cave+commit cpapp-b.bin designs (100% of BIONZ XR bodies) into alext/1 Core API 4 format with exact coprocessor window requirements."
+    },
+    {
+      "what": "ddxcopy 2x2-binning / sub-4-pixel shifter routines (hotpixel/)",
+      "by": "Arcane Lantern",
+      "url": "https://github.com/ArcaneLantern",
+      "licence": "GPL-3.0-only",
+      "changes": "Integrated alongside ddxbase on ILCE-7RM5 (0xbefd00, native XN=0), ILCE-7CR (relocated to 0xc2f900, native XN=0), ZV-E10M2 (relocated to 0xbc3900, native XN=0), and ILCE-6700 (0xc12d80, native XN=0). On ILCE-6700 only, 0xc12d80..0xc12ef4 shares the tight tail cave with hdmi32_pro, lcd-display-cal, desqueeze-af, and waveform-v2; on ILCE-7RM5 only, 0xbefd00 shares with unarmed experimental waveform-v2."
     }
   ],
   "class": "code",
@@ -52,7 +59,7 @@
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "All 43 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 61b7fe5c0ce2...); source design ddxbase_a6700_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_a6700 (43w) + ddxcopy_a6700 (native .text XN=0 cave 0xc12d80..0xc12ef4, hook 0x8c3c64, 94w, 5g); all 137 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 1332/1332 PASS (0 failed, 176/176 copying-alone unchanged). Body-specific coexistence note: on ILCE-6700 only, 0xc12d80..0xc12ef4 overlaps maximapple.hdmi32 (hdmi32_pro), maximapple.lcd-display-cal, maximapple.desqueeze-af, and unarmed maximapple.waveform-v2 (no global conflicts declared so the other 15 bodies stay combinable). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7CM2",
@@ -66,7 +73,7 @@
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "All 40 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 216060324796...); ported from 61MP ILCE-7RM5 4.00 ddxbase_a7r5 (threshold 0xa84) with relocated A7CR 2.01 targets (0x8dffa2, 0x8df334, 0x8dfe42), passed offline Unicorn Thumb-2 emulation (4/4 cases). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_cr (40w, threshold 0xa84) + ddxcopy_a7cr (relocated to 0xc2f900..0xc2faf0, hook 0x8df4c0, 125w, 5g); all 165 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 524/524 PASS (0 failed, 88/88 copying-alone unchanged). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7M4",
@@ -80,7 +87,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "All 40 cpapp-b.bin cave+commit sites and guards verified byte-for-byte against stock cpapp-b.bin; requires platform.json inputs.coprocessor.windows (Core API 4). Not yet run on a camera via ALPK."
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_a7r5 (40w) + ddxcopy_a7r5 (native .text XN=0 cave 0xbefd00..0xbeff04, hook 0x89ca08, 130w, 6g); all 170 cpapp-b.bin write sites and 10 guards verified byte-for-byte against stock cpapp-b.bin. Body-specific coexistence note: on ILCE-7RM5 only, 0xbefd00..0xbeff04 overlaps unarmed experimental maximapple.waveform-v2 (0xbef3c0..0xbefef0). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7SM3",
@@ -143,7 +150,7 @@
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "All 42 cpapp-b.bin write sites and 4 guards verified byte-for-byte against stock cpapp-b.bin (sha256 99a1d5ac2f1c...); source design ddxbase_zve10m2_v1. Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_zv10m2 (42w) + ddxcopy_zve10m2 (relocated to 0xbc3900..0xbc3a74, hook 0x31a73c, 94w, 5g); all 136 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 700/700 PASS (0 failed, 164/164 copying-alone unchanged). Requires Core API 4 platform.json coprocessor windows."
     }
   ]
 }

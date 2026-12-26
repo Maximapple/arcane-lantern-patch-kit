@@ -20,8 +20,8 @@
           "op": "guard",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x50bba40",
-          "bytes": "0104a00500d00104900500a002ac02a0"
+          "addr": "0x16f8000",
+          "bytes": "0000000000000000984c850500000000"
         },
         {
           "op": "write",
@@ -1333,7 +1333,7 @@
           "file": "appFw.so",
           "addr": "0x35ee5b0",
           "old": "600641b9",
-          "new": "37356b94"
+          "new": "a1268497"
         },
         {
           "op": "write",
@@ -1349,7 +1349,7 @@
           "file": "appFw.so",
           "addr": "0x35f4a60",
           "old": "000440b9",
-          "new": "071c6b94"
+          "new": "710d8497"
         },
         {
           "op": "write",
@@ -1691,57 +1691,9 @@
           "op": "write",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x50bba58",
-          "old": "0000",
-          "new": "1f08"
-        },
-        {
-          "op": "write",
-          "space": "app",
-          "file": "appFw.so",
-          "addr": "0x50bba5b",
-          "old": "0000000000000000000000",
-          "new": "71e0279f1ac0035fd61f0c"
-        },
-        {
-          "op": "write",
-          "space": "app",
-          "file": "appFw.so",
-          "addr": "0x50bba67",
-          "old": "0000000000000000000000",
-          "new": "71e0279f1ac0035fd61f4c"
-        },
-        {
-          "op": "write",
-          "space": "app",
-          "file": "appFw.so",
-          "addr": "0x50bba73",
-          "old": "000000000000000000",
-          "new": "71e0279f1ac0035fd6"
-        },
-        {
-          "op": "write",
-          "space": "app",
-          "file": "appFw.so",
-          "addr": "0x50bba7d",
-          "old": "0000000000",
-          "new": "0440b91f2c"
-        },
-        {
-          "op": "write",
-          "space": "app",
-          "file": "appFw.so",
-          "addr": "0x50bba83",
-          "old": "000000000000000000000000000000",
-          "new": "71e083801ac0035fd6600641b91f2c"
-        },
-        {
-          "op": "write",
-          "space": "app",
-          "file": "appFw.so",
-          "addr": "0x50bba93",
-          "old": "000000000000000000",
-          "new": "71e083801ac0035fd6"
+          "addr": "0x16f8000",
+          "old": "0000000000000000984c85050000000001010000170200000000000000000000684e85050000000001010000170200000000000000000000385085050000000001010000",
+          "new": "1f080071e0279f1ac0035fd61f0c0071e0279f1ac0035fd61f4c0071e0279f1ac0035fd6000440b91f2c0071e083801ac0035fd6600641b91f2c0071e083801ac0035fd6"
         },
         {
           "op": "write",
@@ -1826,7 +1778,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba58"
+            "off": "0x16f8000"
           }
         },
         {
@@ -1840,7 +1792,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba64"
+            "off": "0x16f800c"
           }
         },
         {
@@ -1854,7 +1806,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba64"
+            "off": "0x16f800c"
           }
         },
         {
@@ -1868,7 +1820,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba70"
+            "off": "0x16f8018"
           }
         },
         {
@@ -1882,7 +1834,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba58"
+            "off": "0x16f8000"
           }
         },
         {
@@ -1896,7 +1848,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba70"
+            "off": "0x16f8018"
           }
         },
         {
@@ -1910,7 +1862,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba64"
+            "off": "0x16f800c"
           }
         },
         {
@@ -1924,7 +1876,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba70"
+            "off": "0x16f8018"
           }
         },
         {
@@ -1938,7 +1890,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba70"
+            "off": "0x16f8018"
           }
         },
         {
@@ -1952,7 +1904,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba70"
+            "off": "0x16f8018"
           }
         },
         {
@@ -1966,7 +1918,7 @@
           },
           "new": {
             "file": "appFw.so",
-            "off": "0x50bba70"
+            "off": "0x16f8018"
           }
         }
       ]
