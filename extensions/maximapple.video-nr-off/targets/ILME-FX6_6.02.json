@@ -13,7 +13,13 @@
           "op": "guard",
           "space": "cp",
           "addr": "0x6b2c62",
-          "bytes": "06e0002313604df6400290f8240088500120c1f810097047"
+          "bytes": "06e0002313604df6400290f82400"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x6b2c71",
+          "bytes": "500120c1f810097047"
         },
         {
           "op": "write",
@@ -26,7 +32,13 @@
           "op": "guard",
           "space": "cp",
           "addr": "0x32b9ac",
-          "bytes": "1bf80010032980f00781c80700f0088100205421"
+          "bytes": "1bf80010032980f00781"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x32b9b8",
+          "bytes": "00f0088100205421"
         },
         {
           "op": "write",

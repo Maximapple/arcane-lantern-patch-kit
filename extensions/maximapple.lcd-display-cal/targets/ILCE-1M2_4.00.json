@@ -16,50 +16,32 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xcc8e00",
-          "bytes": "00000000000000000000000000000000"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
           "addr": "0xcc8e7c",
-          "bytes": "0000000000000000"
+          "bytes": "0000000000"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x5a9d54",
-          "bytes": "d4f246f3"
+          "addr": "0xcc8e82",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc7873e",
-          "bytes": "05f051fe"
+          "addr": "0xc7873f",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc787ec",
-          "bytes": "05f0fafd"
+          "addr": "0xc787ed",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc78e44",
-          "bytes": "05f0cefa"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x5a9c00",
-          "bytes": "d4f219f4"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x5a9c10",
-          "bytes": "d4f291f4"
+          "addr": "0xc78e45",
+          "bytes": "f0"
         },
         {
           "op": "write",
@@ -123,50 +105,32 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xcc8e00",
-          "bytes": "00000000000000000000000000000000"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
           "addr": "0xcc8e7c",
-          "bytes": "0000000000000000"
+          "bytes": "0000000000"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x5a9d54",
-          "bytes": "d4f246f3"
+          "addr": "0xcc8e82",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc7873e",
-          "bytes": "05f051fe"
+          "addr": "0xc7873f",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc787ec",
-          "bytes": "05f0fafd"
+          "addr": "0xc787ed",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc78e44",
-          "bytes": "05f0cefa"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x5a9c00",
-          "bytes": "d4f219f4"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x5a9c10",
-          "bytes": "d4f291f4"
+          "addr": "0xc78e45",
+          "bytes": "f0"
         },
         {
           "op": "write",
@@ -230,50 +194,32 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xcc8e00",
-          "bytes": "00000000000000000000000000000000"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
           "addr": "0xcc8e7c",
-          "bytes": "0000000000000000"
+          "bytes": "0000000000"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x5a9d54",
-          "bytes": "d4f246f3"
+          "addr": "0xcc8e82",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc7873e",
-          "bytes": "05f051fe"
+          "addr": "0xc7873f",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc787ec",
-          "bytes": "05f0fafd"
+          "addr": "0xc787ed",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc78e44",
-          "bytes": "05f0cefa"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x5a9c00",
-          "bytes": "d4f219f4"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x5a9c10",
-          "bytes": "d4f291f4"
+          "addr": "0xc78e45",
+          "bytes": "f0"
         },
         {
           "op": "write",

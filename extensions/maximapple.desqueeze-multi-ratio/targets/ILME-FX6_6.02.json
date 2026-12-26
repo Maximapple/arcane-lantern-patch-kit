@@ -13,7 +13,19 @@
           "op": "guard",
           "space": "cp",
           "addr": "0x60b35c",
-          "bytes": "4ff02d0a6826"
+          "bytes": "4ff0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x60b35f",
+          "bytes": "0a"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x60b361",
+          "bytes": "26"
         },
         {
           "op": "write",

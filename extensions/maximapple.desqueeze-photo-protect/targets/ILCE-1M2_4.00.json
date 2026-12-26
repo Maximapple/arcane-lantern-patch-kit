@@ -12,14 +12,8 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x1faea6",
-          "bytes": "dfe800f0020b251e022e1dd0052e0cd140f2a32a4ff4d06519e0022e10d0052e03d14ff02d0a802511e0"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
-          "addr": "0x1faed0",
-          "bytes": "0020a8f80000a8f80200200ca8f80440a8f8060041e0"
+          "addr": "0x1faee5",
+          "bytes": "e0"
         },
         {
           "op": "write",

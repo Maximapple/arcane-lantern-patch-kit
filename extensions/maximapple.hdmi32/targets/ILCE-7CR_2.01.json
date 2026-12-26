@@ -206,14 +206,14 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc2f410",
-          "bytes": "00000000000000000000000000000000"
+          "addr": "0xc2f419",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xc2f4e8",
-          "bytes": "00000000000000000000000000000000"
+          "addr": "0xc2f4f4",
+          "bytes": "00"
         },
         {
           "op": "guard",

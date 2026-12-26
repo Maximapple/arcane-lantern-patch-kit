@@ -13,15 +13,29 @@
           "op": "guard",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x3137fe0",
-          "bytes": "fd7bbda9fd030091f35301a9f30301aa"
+          "addr": "0x3137fe2",
+          "bytes": "bda9"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "appFw.so",
-          "addr": "0x16f8000",
-          "bytes": "0000000000000000984c850500000000"
+          "addr": "0x3137fe5",
+          "bytes": "0300"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16f8002",
+          "bytes": "00"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x16f800e",
+          "bytes": "00"
         },
         {
           "op": "write",

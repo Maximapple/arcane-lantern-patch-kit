@@ -13,7 +13,14 @@
           "space": "app",
           "file": "libmpr.so",
           "addr": "0x1ec174",
-          "bytes": "0200805203018052240080520587805206f0805206000014"
+          "bytes": "02008052030180522400805205"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1ec182",
+          "bytes": "805206f0805206000014"
         },
         {
           "op": "write",
@@ -32,7 +39,18 @@
           "space": "app",
           "file": "libmpr.so",
           "addr": "0x1ec2f4",
-          "bytes": "0200805243018052240080520587805206f08052b8ffff17"
+          "bytes": "02008052430180522400805205"
+        },
+        {
+          "op": "guard",
+          "if": {
+            "option": "depth",
+            "is": "s-and-si-hd"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1ec302",
+          "bytes": "805206f08052b8ffff17"
         },
         {
           "op": "write",

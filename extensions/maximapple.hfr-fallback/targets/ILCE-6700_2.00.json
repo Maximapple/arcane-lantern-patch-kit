@@ -12,26 +12,32 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x4c8450",
-          "bytes": "4ef62c40c0f29910d0f8980036e04ef6"
+          "addr": "0x4c8454",
+          "bytes": "c0f29910d0f8980036e04ef6"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x1f5f74",
-          "bytes": "08a050f822007047062ae6d20ba050f8"
+          "addr": "0x1f5f78",
+          "bytes": "22007047062ae6d20ba050f8"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x4b4600",
-          "bytes": "b8f1020f0ed14ff422514ff42256baf0"
+          "addr": "0x4b4604",
+          "bytes": "0ed14ff422514ff42256baf0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xb0d962",
-          "bytes": "b8f1020f0cd142f6200642f620010be0"
+          "addr": "0xb0d963",
+          "bytes": "f1"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0xb0d966",
+          "bytes": "0cd142f6200642f620010be0"
         },
         {
           "op": "write",
@@ -78,50 +84,50 @@
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0x1ebdb0",
-          "bytes": "2004005400058052c0035fd6c2149e52"
+          "addr": "0x1ebdb1",
+          "bytes": "04005400058052c0035fd6c2149e52"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0xfb8bc",
-          "bytes": "c2724279a0470bb9007c4093a2630bb9"
+          "addr": "0xfb8c0",
+          "bytes": "a0470bb9007c4093a2630bb9"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0xbe98c",
-          "bytes": "600f407960d60079e003152ab57e4093"
+          "addr": "0xbe990",
+          "bytes": "60d60079e003152ab57e4093"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0xbebfc",
-          "bytes": "600f407960d60079e003152ab57e4093"
+          "addr": "0xbec00",
+          "bytes": "60d60079e003152ab57e4093"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0xbf238",
-          "bytes": "400f40796122027960260279c0e241b9"
+          "addr": "0xbf23c",
+          "bytes": "6122027960260279c0e241b9"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0x1ec214",
-          "bytes": "0580007942080051072400b95fcc0071"
+          "addr": "0x1ec218",
+          "bytes": "42080051072400b95fcc0071"
         },
         {
           "op": "guard",
           "space": "app",
           "file": "libmpr.so",
-          "addr": "0x21b5ac",
-          "bytes": "80be4079bf030239a07700b920008052"
+          "addr": "0x21b5b0",
+          "bytes": "bf030239a07700b920008052"
         },
         {
           "op": "write",

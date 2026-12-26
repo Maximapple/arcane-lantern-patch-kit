@@ -16,32 +16,44 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xbef168",
-          "bytes": "00000000000000000000000000000000"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
           "addr": "0xbef1e4",
-          "bytes": "0000000000000000"
+          "bytes": "0000000000"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xba0b9c",
-          "bytes": "05f0c4fa"
+          "addr": "0xbef1ea",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x5303fc",
-          "bytes": "75f2bdf6"
+          "addr": "0xba0b9d",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x53040c",
-          "bytes": "75f235f7"
+          "addr": "0xba0b9f",
+          "bytes": "fa"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5303fd",
+          "bytes": "f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5303ff",
+          "bytes": "f6"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x53040d",
+          "bytes": "f2"
         },
         {
           "op": "write",
@@ -84,32 +96,44 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xbef168",
-          "bytes": "00000000000000000000000000000000"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
           "addr": "0xbef1e4",
-          "bytes": "0000000000000000"
+          "bytes": "0000000000"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xba0b9c",
-          "bytes": "05f0c4fa"
+          "addr": "0xbef1ea",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x5303fc",
-          "bytes": "75f2bdf6"
+          "addr": "0xba0b9d",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x53040c",
-          "bytes": "75f235f7"
+          "addr": "0xba0b9f",
+          "bytes": "fa"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5303fd",
+          "bytes": "f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5303ff",
+          "bytes": "f6"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x53040d",
+          "bytes": "f2"
         },
         {
           "op": "write",
@@ -152,32 +176,44 @@
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xbef168",
-          "bytes": "00000000000000000000000000000000"
-        },
-        {
-          "op": "guard",
-          "space": "cp",
           "addr": "0xbef1e4",
-          "bytes": "0000000000000000"
+          "bytes": "0000000000"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0xba0b9c",
-          "bytes": "05f0c4fa"
+          "addr": "0xbef1ea",
+          "bytes": "00"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x5303fc",
-          "bytes": "75f2bdf6"
+          "addr": "0xba0b9d",
+          "bytes": "f0"
         },
         {
           "op": "guard",
           "space": "cp",
-          "addr": "0x53040c",
-          "bytes": "75f235f7"
+          "addr": "0xba0b9f",
+          "bytes": "fa"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5303fd",
+          "bytes": "f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x5303ff",
+          "bytes": "f6"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x53040d",
+          "bytes": "f2"
         },
         {
           "op": "write",
