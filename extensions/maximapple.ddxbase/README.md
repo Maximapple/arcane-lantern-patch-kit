@@ -14,7 +14,7 @@ Per ALPK's safety model, no `platform.json` was modified by this extension. Befo
 | `ILCE-7CM2` 2.01 | `ddxbase_c2` | 40 | `["0x8dfc00", "0x8dfc40"]`, `["0xc2ff00", "0xc30000"]` |
 | `ILCE-7CR` 2.01 | `ddxbase_cr` | 40 | `["0x8dfe00", "0x8dfe80"]`, `["0xc2ff00", "0xc30000"]` |
 | `ILCE-7M4` 6.02 | `ddxbase_a7iv` | 40 | `["0x7d9e80", "0x7d9ec0"]`, `["0xb10f00", "0xb11000"]` |
-| `ILCE-7RM5` 4.00 | `ddxbase_a7r5` | 40 | `["0x89d2c0", "0x89d340"]`, `["0xbeff00", "0xbf0000"]` |
+| `ILCE-7RM5` 4.00 | `ddxbase_a7r5` + `ddxcopy_a7r5` | 170 | `["0x89c9c0", "0x89ca40"]`, `["0x89d2c0", "0x89d340"]`, `["0xbefd00", "0xbf0000"]` |
 | `ILCE-7SM3` 5.01 | `ddxbase_s3` | 45 | `["0x7abe00", "0x7abe80"]`, `["0xae3f00", "0xae4000"]` |
 | `ILCE-9M3` 4.00 | `ddxbase_a9m3` | 30 | `["0x9604c0", "0x960500"]`, `["0xccb980", "0xccba00"]` |
 | `ILME-FX2` 1.01 | `ddxbase_fx2` | 30 | `["0x950b40", "0x950bc0"]`, `["0xcccf00", "0xccd000"]` |
@@ -27,6 +27,10 @@ Per ALPK's safety model, no `platform.json` was modified by this extension. Befo
 
 ## Notes
 
+- **`ILME-FX2` 1.01 (`ddxbase_fx2`):** Row threshold updated from `2,408` (`0x968`, 12 MP value) to **`3,958` (`0xf76`)** at `0xcccf46` (`movw r1, #0xf76`, word `0xcccf48: 68118842 -> 76718842`) so stock 16:9 FX2 movies (`3,958` rows) are never redirected while open gate (`4,688` rows) still redirects to `0x8000` (`7/7` Unicorn Thumb-2 PASS).
+- **`ILME-FX30` 6.01 (`ddxbase_fx30`):** Applied the 3-word `0x830`/`0x2830` bit-4 fix (`0xb79dc8..0xb79dd0`: `005c2cf0`, `100cbcf5`, `026f05d0`) so 50p open gate with four older lenses (mode `0x830`, col `304`) is covered (`13/13` Unicorn Thumb-2 PASS, `6/6` guards, `135/135` stock bytes).
+- **`ILCE-7RM5` 4.00 (`ddxbase_a7r5` + `ddxcopy_a7r5`):** Includes the GPL-3.0-only `ddxcopy` 2×2-binning + `+2 px` converter (`0xbefd00..0xbefd00+516`, hook `0x89ca08`) built from `catalogue/features/open-gate-menu/src/hotpixel/` (Copyright (C) 2026 Arcane Lantern & Maximapple; `10/10` guards, `170/170` stock bytes, `0` overlaps with other `maximapple.*` extensions).
+- **Caveat — `ILCE-6700` 2.00, `ILCE-7CR` 2.01, `ZV-E10M2` 1.02:** Do **not** run `ddxbase` alone on these three bodies at col-134 / 2×2-binned modes without their matching `ddxcopy` shifter/converter routine (in `pr_c`, those `ddxcopy` caves overlap `maximapple.desqueeze-af` on A6700 and `maximapple.lcd-display-cal` on A7CR / ZV-E10 II). On A6700, only 50p (col `304`) is 4-aligned without `ddxcopy`. Use Patch Kit `0.3.2` (`catalogue/features/open-gate-menu/src/hotpixel/`), which ships both routines together.
 - `ILCE-7CR` 2.01 (`ddxbase_cr`) uses the 61MP IMX455 height threshold (`0xa84`, ported from `ILCE-7RM5` 4.00 `ddxbase_a7r5`, not 33MP `0xf76` from `ILCE-7CM2` 2.01) with relocated targets `0x8dffa2` (lookup), `0x8df334` (apply), and `0x8dfe42` (return), verified with offline Unicorn Thumb-2 emulation (4/4 cases).
 - `ZV-E1` 2.02 (`ddxbase_zv`) includes the Issue #30 4224x2816 `+8`-row vertical origin fix (`44` cave words at `0xc0ff40..0xc0fff0` + atomic commit at `0x8c1bb8`).
 - `ILME-FX3A` 2.02 (`ddxbase_fx3a`) is byte-identical at all 45 write sites and 4 guards to `ILME-FX3` 7.02 (`ddxbase_fx3`).

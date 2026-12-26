@@ -64,21 +64,21 @@
           "space": "cp",
           "addr": "0xb79dc8",
           "old": "00000000",
-          "new": "005cbcf5"
+          "new": "005c2cf0"
         },
         {
           "op": "write",
           "space": "cp",
           "addr": "0xb79dcc",
           "old": "00000000",
-          "new": "026f07d0"
+          "new": "100cbcf5"
         },
         {
           "op": "write",
           "space": "cp",
           "addr": "0xb79dd0",
           "old": "00000000",
-          "new": "2cf0100c"
+          "new": "026f05d0"
         },
         {
           "op": "write",
