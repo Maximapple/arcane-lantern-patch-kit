@@ -86,7 +86,7 @@ Copyright (C) 2026 Maximapple. Based on Arcane Lantern's `cpapp-b.bin` patching 
 
 ### ILCE-7M4 6.02 CP hook status
 
-The `appFw.so` LUT hooks (relocated to `.rela.dyn` RX cave `0x16f8000`) are active and offline-emulated. The 9 `cpapp-b.bin` branch hooks targeting `>= 0xb11000` (`XN=1`) and flag write `0x143c9f5` are **disarmed** (converted to stock-byte guards) until an `XN=0` CP trampoline is implemented.
+The `appFw.so` LUT hooks (relocated to `.rela.dyn` RX cave `0x16f8000`) are active and offline-emulated. All 9 `cpapp-b.bin` hooks now route through a 224-byte SMP-safe one-shot MMU unlock trampoline at `cp@0x108f20..0x109000` (mapped `XN=0, AP=1 RW/NO` in Call 1; uses `DCCMVAC` on `0x01044200..0x01045000`, `TLBIALLIS`, `ICIALLU`, `BPIALL`, `DSB`, `ISB`), clearing `XN` on both payload pages `0x01044000`/`0x01045000` on first call (**OFFLINE-EMULATED ONLY — pending RAM-only hardware check of `0x108f20..0x109000`**).
 
 ## Not known / Limits
 

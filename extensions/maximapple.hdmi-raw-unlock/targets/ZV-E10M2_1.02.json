@@ -45,6 +45,14 @@
           "addr": "0x31b49b8",
           "old": "fe6f9197",
           "new": "4c559197"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "appFw.so",
+          "addr": "0x31b4a04",
+          "old": "eb6f9117",
+          "new": "39559117"
         }
       ]
     }

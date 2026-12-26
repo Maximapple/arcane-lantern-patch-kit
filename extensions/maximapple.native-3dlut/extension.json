@@ -82,6 +82,12 @@
       "file": "resources/lut3d_a7iv_cp_mlut.bin",
       "type": "bin",
       "sha256": "4ed964b49f53dc1383c46690cbaa997e430d33002c56fff6ff40291a2dbb89e2"
+    },
+    {
+      "name": "lut3d-a7iv-cp-tramp",
+      "file": "resources/lut3d_a7iv_cp_tramp.bin",
+      "type": "bin",
+      "sha256": "9b5760bab204347bebd51c2d5e1575c17863a69de7c53337672c510873701418"
     }
   ],
   "targets": [
@@ -97,7 +103,7 @@
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 appFw.so LUT hooks relocated to .rela.dyn RX cave (0x16f8000, 22/22 Unicorn PASS). All 9 cpapp-b.bin hooks targeting >= 0xb11000 (XN=1) and flag write 0x143c9f5 are DISARMED (guard-only) pending an XN=0 CP trampoline. Not yet run on a camera."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 appFw.so LUT hooks in .rela.dyn RX cave (0x16f8000, 22/22 Unicorn PASS). CP hooks now route through verified 224 B SMP-safe one-shot MMU unlock trampoline at cp@0x108f20 (Call 1 XN=0 AP=1 page, TLBIALLIS + payload DCCMVAC, Unicorn cold+9/9 warm PASS). Not yet run on a camera."
     },
     {
       "model": "ILCE-1M2",
