@@ -68,7 +68,8 @@
     "maximapple.hfr-fallback",
     "maximapple.desqueeze-af",
     "maximapple.lcd-display-cal",
-    "maximapple.hdmi-raw-unlock"
+    "maximapple.hdmi-raw-unlock",
+    "maximapple.ddxbase"
   ],
   "resources": [
     {
@@ -259,7 +260,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Relocated .text RX (XN=0) payload at 0x00bef3c0..0x00befef0 (a7rv-open-gate-test@74f6734); 0 B overlap with hdmi32, hdmi32_pro (incl. 16 B guard & DMA line), and ddxbase."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Relocated .text RX (XN=0) payload at 0x00bef3c0..0x00befef0 (a7rv-open-gate-test@74f6734); 0 B overlap with hdmi32 and hdmi32_pro (incl. 16 B guard & DMA line). Conflicts with maximapple.ddxbase: 0xbef3c0..0xbefef0 overlaps ddxcopy_a7r5 (0xbefd00..0xbeff04)."
     },
     {
       "model": "ILCE-7CM2",

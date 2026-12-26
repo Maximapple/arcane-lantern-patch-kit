@@ -10,7 +10,7 @@ Strictly **RAM-only** `alext/1` Core API 4 extension staging the verified Wavefo
 - **When:** `["session", "wake"]` (re-applied on wake because the coprocessor restarts from stock)
 - **Routes:** `["card", "ram"]` (neither route performs any flash writes)
 
-- **Conflicts:** `maximapple.hdmi32`, `maximapple.hfr-fallback`, `maximapple.desqueeze-af`, `maximapple.lcd-display-cal` (symmetric extension-level conflicts covering shared CP `.text` RX tails on `ZV-E1`, `ILCE-6700`, `ILME-FX3`, `ILME-FX3A`, and `ILME-FX30`).
+- **Conflicts:** `maximapple.hdmi32`, `maximapple.hfr-fallback`, `maximapple.desqueeze-af`, `maximapple.lcd-display-cal`, `maximapple.hdmi-raw-unlock`, `maximapple.ddxbase` (symmetric extension-level conflicts covering shared CP `.text` RX tails on `ZV-E1`, `ILCE-6700`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX30`, and `ddxcopy` overlaps on `ILCE-7RM5` `0xbefd00..0xbeff04` and `ILCE-6700` `0xc12d80..0xc12ef4`).
 
 ## Covered targets (14/16 bodies — `OFFLINE-EMULATED ONLY`)
 
@@ -74,7 +74,7 @@ Note: `ILCE-7RM5 4.00` and `ILCE-7CM2 2.01` currently have `coprocessor: null` i
 ## Zero-overlap verification
 
 - **`ILCE-7M4 6.02`:** 0 bytes overlap with `hdmi32` / `hdmi32_pro`, `ddxbase_a7iv_cave_v1`, `desqueeze_af`, `ibisroll_a7iv_v1`, `lensaf`, `lut3d_a7iv_cp_v1`, `lut3d_a7iv_v1`, `lcdcycle_v7`, `cineei`, `shutterangle3_a7iv_v1`, `camid`, `aspect-markers`, `ntsc30-hevc`, and all existing `ILCE-7M4/6.02/platform.json` windows.
-- **`ILCE-7RM5 4.00`:** **0 bytes overlap** with `maximapple.hdmi32` (`hdmi32` `0xbef200..0xbef230` and `hdmi32_pro` `0xbef240..0xbef334`, incl. trailing 16 B zero guard `0xbef334..0xbef344` and DMA line `0xbef300..0xbef340`), `ddxbase_a7r5_v1` (`0xbeff30..0xbf0000`), `hearts_ace_aux_veneers` (`0xbef1e0..0xbef220`), `desqueeze_af_a7r5`, `lcdfill_a7r5_v1`, `aspect_markers_a7rv`, `nrmenu_a7r5_v1`, `ceiiso_a7r5_v1`, `ibis-roll-lock`, `lens-af`, and `arri-red-curves`. The former `conflicts: ["maximapple.hdmi32"]` entry has been **dropped**.
+- **`ILCE-7RM5 4.00`:** **0 bytes overlap** with `maximapple.hdmi32` (`hdmi32` `0xbef200..0xbef230` and `hdmi32_pro` `0xbef240..0xbef334`, incl. trailing 16 B zero guard `0xbef334..0xbef344` and DMA line `0xbef300..0xbef340`), `hearts_ace_aux_veneers` (`0xbef1e0..0xbef220`), `desqueeze_af_a7r5`, `lcdfill_a7r5_v1`, `aspect_markers_a7rv`, `nrmenu_a7r5_v1`, `ceiiso_a7r5_v1`, `ibis-roll-lock`, `lens-af`, and `arri-red-curves`. **Overlaps `maximapple.ddxbase`'s bundled `ddxcopy_a7r5` (`0xbefd00..0xbeff04`)** — declared in `conflicts`. The former `conflicts: ["maximapple.hdmi32"]` entry has been **dropped**.
 - **`ILCE-7CM2 2.01`:** 0 bytes overlap (both default stub `0xc2fa00..0xc2fa78` and opt-in trampoline `0xc2fb00..0xc2fc98`) with `hdmi32_pro_c2_v1`, `desqueeze_af_c2`, `ddxbase_c2_v1`, `desqueeze_af_act`, `desqueeze_af_trk`, and all sibling `pr_c` `cp` writes.
 
 ## Resources

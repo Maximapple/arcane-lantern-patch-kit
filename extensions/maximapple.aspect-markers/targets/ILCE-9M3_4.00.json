@@ -35,7 +35,7 @@
           "space": "app",
           "file": "appFw.so",
           "addr": "0x33a0a54",
-          "bytes": "e103002a007c1053656f9017"
+          "bytes": "e103002a007c1053"
         },
         {
           "op": "guard",
