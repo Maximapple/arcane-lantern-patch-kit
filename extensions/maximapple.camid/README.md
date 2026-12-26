@@ -49,3 +49,12 @@ All 16 unpacked BIONZ XR `appFw.so` binaries were scanned for `FILE_NAME_CAMID_C
 - **Native Cinema Line (5):** `ILME-FX2 1.01`, `ILME-FX3 7.02`, `ILME-FX3A 2.02`, `ILME-FX30 6.01`, `ILME-FX6 6.02`.
 - **No Reel support compiled in (3):** `ILCE-1 4.00`, `ILCE-9M3 4.00`, `ZV-E10M2 1.02` (`id=27, pos=4, reel=0, upd_req_reel=0`).
 - **No CamID compiled in (1):** `ILCE-6700 2.00` (`id=0, pos=0, reel=0, upd_req_reel=0`).
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

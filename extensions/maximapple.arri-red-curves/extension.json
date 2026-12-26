@@ -5,7 +5,7 @@
   "name": "ARRI LogC4/AWG4 & RED Log3G10/RWG Curves",
   "version": "1.1.0",
   "category": "look",
-  "summary": "RAM-only S-Log3 -> ARRI LogC4 or RED Log3G10 (15 bodies, Core API 4 cp). Gamut Table A (0x02a4000d backup-block RAM) is opt-in via include-gamut (default off).",
+  "summary": "WARNING: include-gamut=true writes CP backup-block RAM (0x02a4000d, can persist to flash); RAM route only, default off. S-Log3 to ARRI LogC4/RED Log3G10 (15 bodies).",
   "authors": [
     {
       "name": "Maximapple"
@@ -26,7 +26,6 @@
     "wake"
   ],
   "routes": [
-    "card",
     "ram"
   ],
   "requires": {

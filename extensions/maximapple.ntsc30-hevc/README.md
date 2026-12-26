@@ -45,3 +45,16 @@ All 15 targets are **emulated** (offline Unicorn ARM64 verification; source kit 
 ## Source
 
 The shared reference helper C source lives at `src/ntsc30_hevc.c` (identical across the `ntsc30_hevc` per-body builds).
+
+### Relationship to Patch Kit 0.3.2 `hevc-25p`
+
+`ntsc30-hevc` switches XAVC S 4K 29.97p selectors to HEVC 10-bit 4:2:0 only (requiring `cardspeed-off` from the 0.3.2 catalogue when using slower cards). It is separate from the 0.3.2 `hevc-25p` feature.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

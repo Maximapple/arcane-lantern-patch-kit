@@ -40,3 +40,12 @@ node tools/alext/alext.mjs build extensions/maximapple.dual-base-iso-toggle --ro
 ## Source
 
 Genuine per-body `build_dualbaseiso.py` generators live under `src/` for 9/14 targets (`a6700`, `c2`, `a7iv`, `a7r5`, `fx2`, `fx30`, `a7siii`, `fx3`, `zv-e1`). Flagship (`ILCE-1`, `ILCE-1M2`) targets were built with the Wave 25A `x20`-event-pointer variant (`OFFLINE-EMULATED ONLY`); individual builders for `ZV-E10M2`, `ILME-FX3A`, and `ILCE-7CR` are not present in the local workspace.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

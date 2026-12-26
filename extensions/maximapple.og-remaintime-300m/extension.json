@@ -5,7 +5,7 @@
   "name": "Open Gate 300 Mbps Remaining-Time Fix",
   "version": "1.1.0",
   "category": "recording",
-  "summary": "Scopes CalcRecordableTime main-video lookup to 300 Mbps for the 11 bumped Open Gate / HBR profiles only; leaves GetVideoBitrate and all other modes untouched (15/16 bodies).",
+  "summary": "Fixes remaining-recording-time display for 300 Mbps open-gate modes in libmpr.so via relocated .rela.dyn RX caves (< PT_LOAD[0].p_memsz) across 15 BIONZ XR bodies.",
   "authors": [
     {
       "name": "Maximapple"
@@ -38,105 +38,105 @@
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=1a7a8007828810f9 (hook=0x12c2b8, cave=0x2e9e44..0x2e9ea8, 100 B, plt=0x7ca80); 127/127 Unicorn ARM64 checks; putback SHA-256 exact. Mutually exclusive with og35k_mpr_av_a7iv_v1."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=4fb6d886c1ac6203 (hook=0x12b150, cave=0x2e4700..0x2e4764, 100 B, plt=0x7cad0); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=c749bfaf0bf66421 (hook=0x12b2ec, cave=0x2e4800..0x2e4864, 100 B, plt=0x7cad0); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=e45dde41291cf45d (hook=0x116bd8, cave=0x2c7ee0..0x2c7f44, 100 B, plt=0x74ac0); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=59ea134f5a401663 (hook=0x12c920, cave=0x2eaf9c..0x2eb000, 100 B, plt=0x7cd30); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=9aeef3b9edb3d011 (hook=0x12a1f4, cave=0x2e1930..0x2e1994, 100 B, plt=0x7cf70); 127/127 Unicorn ARM64 checks; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=db4e1734f0f40f73 (hook=0x12a1f4, cave=0x2e1930..0x2e1994, 100 B, plt=0x7cf70); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. Matches FX3 7.02 layout and og_highbitrate_fx3a_200 tier_300M_profiles (108/108 old-byte match on fx3a_202 av-cam.bin)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILME-FX30",
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=2ba4e927c2f9eef1 (hook=0x12a1f4, cave=0x2e195c..0x2e19c0, 100 B, plt=0x7cf70); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. Covers ogfile57r300m1_fx30_v3/v4 (exact 11 300.0M profiles)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=8adab656b6ee3e2c (hook=0x112990, cave=0x2bcf54..0x2bcfb8, 100 B, plt=0x74240); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. Covers ogfile57r300m1_zve10m2_v3/v4 (exact 11 300.0M profiles) and hbr_zve10m2_v1 (11/16 300.0M subset)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=95756ae25a7ca0fb (hook=0x108028, cave=0x291484..0x2914e8, 100 B, plt=0x70a30); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for hbr_a6700_v1 (11/16 23.98p/25p 300.0M subset); DO NOT enable with ogfile57r260_a6700_v1 (260.0M) or --rate100."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7RM5",
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=ba1aa289a142c2d0 (hook=0x12ba84, cave=0x2e82a4..0x2e8308, 100 B, plt=0x7cd30); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for hbr_a7r5_v1 (11/16 23.98p/25p 300.0M subset); DO NOT enable with --rate100."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-1",
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=bf2bb4f92dbec60c (hook=0x12824c, cave=0x2e40a4..0x2e4108, 100 B, plt=0x7c2e0); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=a19209d3e40fbfac (hook=0x12d460, cave=0x2e9814..0x2e9878, 100 B, plt=0x7da20); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=f6f8682705bff072 (hook=0x12b150, cave=0x2e4534..0x2e4598, 100 B, plt=0x7cad0); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. libmpr.so sha256=b06e09a6bccb70e5 (hook=0x129800, cave=0x2e4dd4..0x2e4e38, 100 B, plt=0x7c2f0); 127/127 Unicorn ARM64 checks; 0 .rela overlaps; 0 pr_c overlaps; putback SHA-256 exact. STRICTLY for bumped 11-profile 300.0M 23.98p/25p subset; DO NOT enable with --rate100 or stock unpatched bitrate profiles."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 100 B AArch64 stub relocated to libmpr.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), tail-branch and hook bl verified with Capstone + Unicorn ARM64 (300000 kbps hit + stock passthrough). Not yet run on a camera."
     }
   ]
 }

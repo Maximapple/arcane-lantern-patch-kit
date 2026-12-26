@@ -46,3 +46,21 @@ All **734** write sites and every guard across all **16/16** packaged BIONZ XR b
 ## Source
 
 Genuine reference builders `src/a7iv/build_ddxbase_a7iv.py` and `src/a7cii/build_ddxbase_a7cii.py` are included (2/16 bodies; the remaining 14 targets follow the same `cpapp-b.bin` cave+commit pattern from per-body designs).
+
+### ILCE-6700 2.00 `ddxcopy` overlaps
+
+On `ILCE-6700` `2.00`, `ddxcopy` at `cp@0xc12d80` overlaps:
+- `maximapple.hfr-fallback` (`0xc12d68..0xc12e48`)
+- `maximapple.hdmi32` (HDMI 3:2)
+- `maximapple.desqueeze-af` (De-Squeeze AF)
+- `maximapple.lcd-display-cal` (LCD Display Cal)
+Do not enable conflicting extensions simultaneously on `ILCE-6700` `2.00`.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

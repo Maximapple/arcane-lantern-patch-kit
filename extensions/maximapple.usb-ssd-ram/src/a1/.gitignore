@@ -1,6 +1,0 @@
-build/
-out/
-__pycache__/
-.pytest_cache/
-usb_ssd_ram_payload.h
-libJit_*.so

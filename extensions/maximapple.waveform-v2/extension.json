@@ -58,7 +58,6 @@
     "wake"
   ],
   "routes": [
-    "card",
     "ram"
   ],
   "requires": {
@@ -252,7 +251,8 @@
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 96 B position-independent ARM32 MMU stub relocated from early-boot .bss (0x108f40) into pure-zero .text RX tail cp@0xb10e60..0xb10ec0 (< XN_LIMIT 0xb11000, 16 B+ margin to ddxbase@0xb10f30). Not yet run on a camera."
     },
     {
       "model": "ILCE-7RM5",

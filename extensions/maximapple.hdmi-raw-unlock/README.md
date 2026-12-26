@@ -118,3 +118,16 @@ original bytes, and verifies exact SHA-256 equality and restored forwarding.
   `ILCE-6700@2.00`, and `ILCE-9M3@4.00` before enabling their UI visibility patches.
 - Confirmation of whether any synchronous `Backup_write` caller passes
   `0x02cf0494..0x02cf0496`.
+
+### `.rela.dyn` RX cave relocation
+
+All 7 targets place their 32-byte AArch64 stub inside a verified `appFw.so` `.rela.dyn` RX cave strictly `< PT_LOAD[0].p_memsz` (Core API 1+ compatible), verified with Capstone and Unicorn ARM64 emulation.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

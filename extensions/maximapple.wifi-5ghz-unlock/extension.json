@@ -5,7 +5,7 @@
   "name": "Worldwide 5GHz Wi-Fi Unlock",
   "version": "1.0.0",
   "category": "other",
-  "summary": "RAM-only override of Backup_read(0x00A5000B/0x00A5000C) region code to 03 and isValidWifi5GHz() -> 1 across all 16 BIONZ XR bodies (6 BCM4339 + 10 QCA6174A).",
+  "summary": "volatile RAM override of Backup_read(0x00A5000B/0x00A5000C) region code to 03 and isValidWifi5GHz() -> 1 across all 16 BIONZ XR bodies (6 BCM4339 + 10 QCA6174A).",
   "authors": [
     {
       "name": "Maximapple"
@@ -37,97 +37,113 @@
       "model": "ILCE-1",
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-1 4.00 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-1M2 4.00 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-6700 2.00 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-7CM2 2.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-7CR 2.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-7M4 6.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7RM5",
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-7RM5 4.00 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-7SM3 5.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILCE-9M3 4.00 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILME-FX2 1.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILME-FX3 7.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX30",
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILME-FX30 6.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILME-FX3A 2.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX6",
       "firmware": "6.02",
       "file": "targets/ILME-FX6_6.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ILME-FX6 6.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ZV-E1 2.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 7 op(s) verified against stock ZV-E10M2 1.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     }
   ]
 }

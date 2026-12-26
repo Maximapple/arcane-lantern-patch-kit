@@ -40,3 +40,12 @@ node tools/alext/alext.mjs build extensions/maximapple.aspect-markers --route ra
 ## Source
 
 Genuine per-body `aspect_pb.c` and `build_aspect_markers_*.py` sources live under `src/` for 7/11 targets (`a6700`, `a7cii`, `a7iv`, `a7rv`, `a7siii`, `zve1`, `zve10ii`). Flagship (`ILCE-1`, `ILCE-1M2`, `ILCE-9M3`) and `ILCE-7CR` targets were generated via the same BKID-resolved clamp+unlock pattern (`OFFLINE-EMULATED ONLY`).
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

@@ -107,3 +107,11 @@ node tools/alext/alext.mjs build extensions/maximapple.waveform-v2 --route ram -
 ## Credit and licence
 
 Copyright (C) 2026 Maximapple. Based on Arcane Lantern's `cpapp-b.bin` patching framework and `alext/1` format, Erlla Method 20 (`ILCE-7M4 6.02/6.39`), and Hearts-Ace's `waveform-display-v2` (`ILCE-7RM5 4.00`). GPL-3.0-only; see `LICENSE`.
+
+### ILCE-7M4 6.02 relocation
+
+The 96-byte position-independent ARM32 MMU stub was relocated from early-boot `.bss` (`0x108f40`) into the pure-zero `.text` RX tail at `cp@0xb10e60..0xb10ec0` (`< XN_LIMIT 0xb11000`, margin before `ddxbase@0xb10f30`).
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

@@ -5,7 +5,7 @@
   "name": "6K-to-1080p Oversampled HD Video",
   "version": "1.0.0",
   "category": "recording",
-  "summary": "Routes HD 24p/25p/30p/50p/60p through native 6K (5952x3348) readout with PSF slot B and SPC distortion-coordinate clamping in cpapp-b.bin (3 APS-C bodies, RAM-only, core API 4).",
+  "summary": "Routes HD 24p/25p/30p/50p/60p through native 6K (5952x3348) readout with PSF slot B and SPC distortion-coordinate clamping in cpapp-b.bin (3 APS-C bodies, volatile RAM, core API 4).",
   "authors": [
     {
       "name": "Maximapple"

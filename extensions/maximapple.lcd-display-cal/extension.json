@@ -2,10 +2,10 @@
   "$schema": "../../schemas/alext-manifest.schema.json",
   "format": "alext/1",
   "id": "maximapple.lcd-display-cal",
-  "name": "LCD Display Color Calibration (RAM-only)",
+  "name": "LCD Display Color Calibration",
   "version": "0.3.0",
   "category": "display",
-  "summary": "Pure RAM-only, LCD-only (r4==0) VPH P1 RGB Gain, MTX2, and Gamma hooks inside cpapp-b.bin (Core API 4). EVF stays 100% stock; zero /setting/dcal.bin writes.",
+  "summary": "Pure volatile RAM, LCD-only (r4==0) VPH P1 RGB Gain, MTX2, and Gamma hooks inside cpapp-b.bin (Core API 4). EVF stays 100% stock; zero /setting/dcal.bin writes.",
   "authors": [
     {
       "name": "Maximapple"

@@ -49,3 +49,12 @@ python3 extensions/maximapple.lut-custom-keys/src/build_lut_custom_keys.py --ver
 ## Credit and Licence
 
 Copyright (C) 2026 Maximapple. Based on the RAM-only Custom Key/Dial Set subset of `xcsilent/a7iv-video-extensions@2aea302` (Apache-2.0). Packaged under GPL-3.0-only; see `LICENSE`.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

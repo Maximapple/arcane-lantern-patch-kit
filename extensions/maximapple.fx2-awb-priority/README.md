@@ -64,3 +64,12 @@ node tools/alext/alext.mjs build extensions/maximapple.fx2-awb-priority --route 
 
 - Method 10 AWB priority override: [Erlla/sony-a7m4-custom-firmware](https://github.com/Erlla/sony-a7m4-custom-firmware/tree/main/methods/10-awb-priority) (GPL-3.0-only).
 - Extension packaging and multi-body port: Copyright (C) 2026 Maximapple. GPL-3.0-only; see `LICENSE`.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

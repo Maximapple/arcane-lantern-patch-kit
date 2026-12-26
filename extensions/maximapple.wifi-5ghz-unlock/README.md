@@ -26,3 +26,12 @@ Based on `Mehanna98/Project-Wildcard-a6700` (`src/a6700_og_menu_ram.c`, verified
 ## Source
 
 Genuine per-body C sources (`*_wifi5ghz.c`) live under `src/` for 14/16 targets. Separate C source files for `ILCE-7CR` and `ILME-FX3A` are not present in the local workspace.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

@@ -50,25 +50,29 @@
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 2 module(s), 24 op(s) verified against stock ZV-E1 2.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 2 module(s), 24 op(s) verified against stock ILCE-7SM3 5.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 2 module(s), 24 op(s) verified against stock ILME-FX3 7.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 2 module(s), 24 op(s) verified against stock ILME-FX3A 2.02 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILME-FX30",

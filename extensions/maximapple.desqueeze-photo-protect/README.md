@@ -37,3 +37,12 @@ Strictly **RAM-only**, **zero-cave**, in-place `cpapp-b.bin` fix (Core API 4, **
 python3 src/verify_dsq_protect.py --fw-root <unpacked_fw_root>
 node tools/alext/alext.mjs check extensions/maximapple.desqueeze-photo-protect
 ```
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

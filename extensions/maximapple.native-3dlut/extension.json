@@ -40,7 +40,6 @@
     "wake"
   ],
   "routes": [
-    "card",
     "ram"
   ],
   "requires": {
@@ -90,13 +89,15 @@
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 1 module(s), 3 op(s) verified against stock ILCE-7SM3 5.01 firmware bytes and two-pass loader checks. Not yet run on a camera."
     },
     {
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 appFw.so LUT hooks relocated to .rela.dyn RX cave (0x16f8000, 22/22 Unicorn PASS). All 9 cpapp-b.bin hooks targeting >= 0xb11000 (XN=1) and flag write 0x143c9f5 are DISARMED (guard-only) pending an XN=0 CP trampoline. Not yet run on a camera."
     },
     {
       "model": "ILCE-1M2",

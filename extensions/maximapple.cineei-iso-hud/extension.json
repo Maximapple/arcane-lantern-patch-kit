@@ -5,7 +5,7 @@
   "name": "Cine EI Live-View Base ISO Readout",
   "version": "1.0.0",
   "category": "display",
-  "summary": "Keeps the live shooting screen Base ISO readout visible under Cine EI and Cine EI Quick on 11 non-FX BIONZ XR bodies (4 bytes, RAM-only).",
+  "summary": "Keeps the live shooting screen Base ISO readout visible under Cine EI and Cine EI Quick on 11 non-FX BIONZ XR bodies (4 bytes, volatile RAM).",
   "authors": [
     {
       "name": "Maximapple"

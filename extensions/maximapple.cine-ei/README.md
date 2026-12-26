@@ -77,3 +77,8 @@ node tools/alext/alext.mjs build extensions/maximapple.cine-ei --route ram --tar
 ```
 
 Notice: this extension is not yet tested on a physical camera through the ALPK start-up or RAM-only loader. Always cold-boot and test via RAM try-out before putting on a card.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.

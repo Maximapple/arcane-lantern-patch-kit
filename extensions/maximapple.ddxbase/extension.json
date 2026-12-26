@@ -45,21 +45,21 @@
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. a7r5-family ABI, thresh=0x12fc (4860), XN=0 cave 0xb11e80..0xb11f24 (164 B), commit 0x7d6ca0 (4g/42w; sha256 5c8528f46f5a8aa4); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. a7r5-family ABI, thresh=0x12fc (4860), XN=0 cave 0xb11e80..0xb11f24 (164 B), commit 0x7d6ca0 (4g/42w; sha256 5c8528f46f5a8aa4); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. fx2-family ABI, thresh=0x12fc (4860), XN=0 cave 0xcc8500..0xcc8574 (116 B), commit 0x950870 (4g/30w; sha256 96b41427958c1b41); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. fx2-family ABI, thresh=0x12fc (4860), XN=0 cave 0xcc8500..0xcc8574 (116 B), commit 0x950870 (4g/30w; sha256 96b41427958c1b41); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_a6700 (43w) + ddxcopy_a6700 (native .text XN=0 cave 0xc12d80..0xc12ef4, hook 0x8c3c64, 94w, 5g); all 137 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 1332/1332 PASS (0 failed, 176/176 copying-alone unchanged). Body-specific coexistence note: on ILCE-6700 only, 0xc12d80..0xc12ef4 overlaps maximapple.hdmi32 (hdmi32_pro), maximapple.lcd-display-cal, maximapple.desqueeze-af, and unarmed maximapple.waveform-v2 (no global conflicts declared so the other 15 bodies stay combinable). Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ddxbase_a6700 (43w) + ddxcopy_a6700 (native .text XN=0 cave 0xc12d80..0xc12ef4, hook 0x8c3c64, 94w, 5g); all 137 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 1332/1332 PASS (0 failed, 176/176 copying-alone unchanged). Body-specific coexistence note: on ILCE-6700 only, 0xc12d80..0xc12ef4 overlaps maximapple.hdmi32 (hdmi32_pro), maximapple.lcd-display-cal, maximapple.desqueeze-af, and unarmed maximapple.waveform-v2 (no global conflicts declared so the other 15 bodies stay combinable). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7CM2",
@@ -73,7 +73,7 @@
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_cr (40w, threshold 0xa84) + ddxcopy_a7cr (relocated to 0xc2f900..0xc2faf0, hook 0x8df4c0, 125w, 5g); all 165 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 524/524 PASS (0 failed, 88/88 copying-alone unchanged). Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ddxbase_cr (40w, threshold 0xa84) + ddxcopy_a7cr (relocated to 0xc2f900..0xc2faf0, hook 0x8df4c0, 125w, 5g); all 165 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 524/524 PASS (0 failed, 88/88 copying-alone unchanged). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7M4",
@@ -87,7 +87,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_a7r5 (40w) + ddxcopy_a7r5 (native .text XN=0 cave 0xbefd00..0xbeff04, hook 0x89ca08, 130w, 6g); all 170 cpapp-b.bin write sites and 10 guards verified byte-for-byte against stock cpapp-b.bin. Body-specific coexistence note: on ILCE-7RM5 only, 0xbefd00..0xbeff04 overlaps unarmed experimental maximapple.waveform-v2 (0xbef3c0..0xbefef0). Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ddxbase_a7r5 (40w) + ddxcopy_a7r5 (native .text XN=0 cave 0xbefd00..0xbeff04, hook 0x89ca08, 130w, 6g); all 170 cpapp-b.bin write sites and 10 guards verified byte-for-byte against stock cpapp-b.bin. Body-specific coexistence note: on ILCE-7RM5 only, 0xbefd00..0xbeff04 overlaps unarmed experimental maximapple.waveform-v2 (0xbef3c0..0xbefef0). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7SM3",
@@ -101,7 +101,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. fx2-family ABI, thresh=0x0d30 (3376), XN=0 cave 0xccb980..0xccb9f4 (116 B), commit 0x9604c4 (4g/30w; sha256 5da0e9124aa927f2); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. fx2-family ABI, thresh=0x0d30 (3376), XN=0 cave 0xccb980..0xccb9f4 (116 B), commit 0x9604c4 (4g/30w; sha256 5da0e9124aa927f2); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILME-FX2",
@@ -136,7 +136,7 @@
       "firmware": "6.02",
       "file": "targets/ILME-FX6_6.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. a7r5-family ABI, thresh=0x0968 (2408), XN=0 cave 0xad8400..0xad84a4 (164 B), commit 0x79bfa4 (4g/42w; sha256 b432af7212a4f938); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. a7r5-family ABI, thresh=0x0968 (2408), XN=0 cave 0xad8400..0xad84a4 (164 B), commit 0x79bfa4 (4g/42w; sha256 b432af7212a4f938); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ZV-E1",
@@ -150,7 +150,7 @@
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. ddxbase_zv10m2 (42w) + ddxcopy_zve10m2 (relocated to 0xbc3900..0xbc3a74, hook 0x31a73c, 94w, 5g); all 136 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 700/700 PASS (0 failed, 164/164 copying-alone unchanged). Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ddxbase_zv10m2 (42w) + ddxcopy_zve10m2 (relocated to 0xbc3900..0xbc3a74, hook 0x31a73c, 94w, 5g); all 136 cpapp-b.bin write sites and guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py 700/700 PASS (0 failed, 164/164 copying-alone unchanged). Requires Core API 4 platform.json coprocessor windows."
     }
   ]
 }

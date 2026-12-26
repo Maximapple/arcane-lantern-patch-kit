@@ -5,7 +5,7 @@
   "name": "De-Squeeze Photo-Mode Aspect Protection",
   "version": "1.1.0",
   "category": "display",
-  "summary": "Guards VDF DSQ_CALC dispatch against squeezing Still Photo aspects and tail-calls RATIO_FN in cpapp-b.bin (14/16 bodies, RAM-only, 0 caves, core API 4).",
+  "summary": "Guards VDF DSQ_CALC dispatch against squeezing Still Photo aspects and tail-calls RATIO_FN in cpapp-b.bin (14/16 bodies, volatile RAM, 0 caves, core API 4).",
   "authors": [
     {
       "name": "Maximapple"
@@ -46,98 +46,98 @@
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=61b7fe5c0ce227ea: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=61b7fe5c0ce227ea: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
     },
     {
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=8e1ee4c48ee1c94c: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=8e1ee4c48ee1c94c: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=f5a477588698ef96: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=f5a477588698ef96: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=2160603247968bb1: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=2160603247968bb1: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=5da0e9124aa927f2: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family A (existing pr_c, 36 B), cpapp-b.bin sha256=5da0e9124aa927f2: fresh Unicorn passed M1/M2 x aspects 0/1/2/3/5; 0 B write overlap; putback SHA-256 exact. Note: M1 DCI 17:9 routes to M1_FULL."
     },
     {
       "model": "ILCE-1",
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=5c8528f46f5a8aa4: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e5a3c execution; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=5c8528f46f5a8aa4: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e5a3c execution; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (64 B, 0 caves), cpapp-b.bin sha256=96b41427958c1b41: fresh Unicorn passed M1-M4 (guards both M3 5/12 and M4 3/8) x aspects 0/1/2/3/5 with exact DCI 17:9 and real RATIO_FN 0x1faf70; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (64 B, 0 caves), cpapp-b.bin sha256=96b41427958c1b41: fresh Unicorn passed M1-M4 (guards both M3 5/12 and M4 3/8) x aspects 0/1/2/3/5 with exact DCI 17:9 and real RATIO_FN 0x1faf70; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=63122fceaeed8934: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e4f64; 0 B overlap w/ hdmi32, pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=63122fceaeed8934: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e4f64; 0 B overlap w/ hdmi32, pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B2 in-place (100 B, 0 caves), cpapp-b.bin sha256=eba723db657117a3: fresh Unicorn passed M1-M5 x aspects 0/1/2/3/5 (preserves native 4:3 aspect=0 on M1/M2; guards 3:2/1:1 on all 5 modes & 4:3 on M3-M5); exact DCI 17:9; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B2 in-place (100 B, 0 caves), cpapp-b.bin sha256=eba723db657117a3: fresh Unicorn passed M1-M5 x aspects 0/1/2/3/5 (preserves native 4:3 aspect=0 on M1/M2; guards 3:2/1:1 on all 5 modes & 4:3 on M3-M5); exact DCI 17:9; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=c90d00d807874a53: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1df794; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=c90d00d807874a53: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1df794; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=7dd27e9d1b2e2a9f: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1df794; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=7dd27e9d1b2e2a9f: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1df794; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILME-FX30",
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=2877ba56332e9157: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e3024; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=2877ba56332e9157: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e3024; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=99a1d5ac2f1c873c: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e0738; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family B in-place (76 B, 0 caves), cpapp-b.bin sha256=99a1d5ac2f1c873c: fresh Unicorn passed M1-M4 x aspects 0/1/2/3/5 with exact DCI 17:9 preserved and real RATIO_FN 0x1e0738; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     },
     {
       "model": "ILME-FX6",
       "firmware": "6.02",
       "file": "targets/ILME-FX6_6.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. Family C in-place (64 B, 0 caves), cpapp-b.bin sha256=b432af7212a4f938: fresh Unicorn passed M1/M2/M4 x aspects 0/1/2/3/5 matching direct stock RATIO_FN 0x1db32c on all (asp, fit) pairs; exact DCI 17:9; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Family C in-place (64 B, 0 caves), cpapp-b.bin sha256=b432af7212a4f938: fresh Unicorn passed M1/M2/M4 x aspects 0/1/2/3/5 matching direct stock RATIO_FN 0x1db32c on all (asp, fit) pairs; exact DCI 17:9; 0 B overlap w/ pr_c & multi-ratio; putback SHA-256 exact."
     }
   ]
 }

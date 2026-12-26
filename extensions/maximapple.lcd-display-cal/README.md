@@ -31,3 +31,12 @@ Per-body `phys_map`, VPH P1 writers (`GAIN`, `MTX2`, `GAMMA`), and callers (`r4 
 ## Caveats
 
 Hardware confirmation of `phys_ch` for LCD vs EVF (`r4 == 0`) is still recommended using the `neutral` preset before relying on non-identity presets on camera.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

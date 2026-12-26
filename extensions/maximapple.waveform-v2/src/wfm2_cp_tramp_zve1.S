@@ -1,23 +1,21 @@
 /*
  * Opt-in Thumb-2 .text-tail one-shot MMU unlock trampoline + 4 RX gate stubs
- * for RAM-only Waveform V2 (`waveform2_a7cii_v1`) on Sony ILCE-7CM2 (2.01).
+ * for RAM-only Waveform V2 (`waveform2_zve1_v1`) on Sony ZV-E1 (2.02).
  *
  * Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
  *
- * Linked into the pure-zero .text RX (XN=0) tail at 0x00C2FB00..0x00C2FF00
- * (64-byte aligned, disjoint from hdmi32_pro 0x00C2F400..0x00C2F508,
- * desqueeze_af 0x00C2F610..0x00C2F920, legacy mmu_stub 0x00C2FA00..0x00C2FA78,
- * and ddxbase 0x00C2FF30..0x00C2FFEC).
+ * Linked into the pure-zero .text RX (XN=0) tail for ZV-E1 (2.02) (see
+ * targets/ZV-E1_2.02.json for the pinned trampoline and cave addresses).
  *
- * All 5 CP hooks branch here (already XN=0 RX), NEVER directly to 0x00D02000:
+ * All 5 CP hooks branch here (already XN=0 RX), NEVER directly to the XN=1 payload page:
  *   - `notify` (0x001B8106, task context) runs the atomic ldrex/strex one-shot
- *     claim (0 -> 1) and calls stock ARM mmu_map(ctx=0x01A93D44, va=0x00D02000,
- *     size=0x1000, pa=0x00D02000, attr=0x0F, tlbi=1, ttb=-1) at 0x0061A81C,
+ *     claim (0 -> 1) and calls stock ARM mmu_map(ctx=WFM2_MMU_CTX_VA=0x19d70dc, va=payload_page,
+ *     size=0x1000, pa=payload_page, attr=0x0F, tlbi=1, ttb=-1) at WFM2_MMU_MAP_VA=0x60e878,
  *     then ICIALLU + BPIALL + DSB SY + ISB SY, then publishes flag=2 (unlocked).
  *     If mmu_map returns non-zero, publishes flag=3 (fail-closed) and runs the
  *     exact displaced stock notify loop forever.
  *   - The other 4 hooks (opd_publish, vsync_arm, vdf_div, orient_rx) NEVER call
- *     mmu_map: they check flag==2 and either tail-jump into 0x00D02000 or execute
+ *     mmu_map: they check flag==2 and either tail-jump into the unlocked payload page or execute
  *     their exact displaced stock instruction and return.
  *
  * Flag word: WFM2_CP_UNLOCK_FLAG_VA = 0x00118FF0 (offset 0x7F0 inside the zeroed

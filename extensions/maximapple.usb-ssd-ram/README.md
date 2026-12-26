@@ -59,3 +59,12 @@ Synced to Stage-45+ hardening (**`OFFLINE-EMULATED ONLY — not yet tested on ph
 - **Separated exit summary & recovery status:** logs `STARTING_STATE`, `END_REASON`, `RECOVERY_RAM`, `RECOVERY_USB`, `RECOVERY_STATUS` (`Verified` / `Failed` / `Unknown` / `Nothing to restore`), and `EXIT_CODE` (`5` = recovery failed, `6` = recovery unknown due to external modification).
 - **Separated loader vs daemon outcomes:** `usb_ssd_ram_loader.c` emits `OUTCOME: USB_SSD_DAEMON_STARTED` (while preserving `EINTR`-safe raw syscall `read`/`write`); only the daemon emits `OUTCOME: USB_SSD_RAM_ARMED`.
 - **Host recovery test:** run `pytest extensions/maximapple.usb-ssd-ram/src/a1/test_usb_ssd_ram_a1.py -v` (7 mock-`/proc/<pid>/mem` recovery scenarios + Stage-45 classification + loader checks).
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

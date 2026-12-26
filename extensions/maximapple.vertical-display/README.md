@@ -43,7 +43,7 @@ node tools/alext/alext.mjs build extensions/maximapple.vertical-display --route 
 | `ILCE-7CM2` | `2.01` | `0x02cf1906` | **Covered** (RAM BSS `1->0`) |
 | `ILCE-7CR` | `2.01` | `0x02cf1906` | **Covered** (RAM BSS `1->0`) |
 | `ILCE-1` | `4.00` | `0x02cf18a6` | Native (N/A) |
-| `ILCE-1M2` | `4.00` | `0x02cf18a6` (`0x02cf1906` is `LIGHT_ON_TIME`) | Native (N/A) |
+| `ILCE-1M2` | `4.00` | `0x02cf0481` (`0x02cf1906` is `LIGHT_ON_TIME`; earlier table typo `0x02cf18a6` corrected) | Native (N/A) |
 | `ILCE-7M4` | `6.02` | `0x02cf1bb1` | Native (N/A) |
 | `ILCE-7RM5` | `4.00` | `0x02cf1863` | Native (N/A) |
 | `ILCE-7SM3` | `5.01` | `0x02cf18a6` | Native (N/A) |
@@ -56,3 +56,12 @@ node tools/alext/alext.mjs build extensions/maximapple.vertical-display --route 
 | `ILME-FX30` | `6.01` | Absent | N/A |
 | `ILME-FX3A` | `2.02` | Absent | N/A |
 | `ILME-FX6` | `6.02` | Absent | N/A |
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

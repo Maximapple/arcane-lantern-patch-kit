@@ -137,7 +137,7 @@
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "works",
-      "evidence": "Hardware-verified on physical ZV-E1 2.02: paired LmbCollo patch (cpapp-b.bin IsColloProducerEnabled 0xb1d460 + libmpr.so IsColloEnabled 0xf6304 & GetLargeMetaInfoForCollo 0xf5a38/0xf5a64) enables Catalyst Browse / Gyroflow KLV groups 20520000..20520004 at 4K 100p/120p while keeping interlaced, 200p/240p, and IBIS flag [0x19aff4d] untouched. Unicorn: 96/96 PASS."
+      "evidence": "Tested 2026-12-26 by Maximapple on ZV-E1 2.02. Hardware-verified on physical ZV-E1 2.02: paired LmbCollo patch (cpapp-b.bin IsColloProducerEnabled 0xb1d460 + libmpr.so IsColloEnabled 0xf6304 & GetLargeMetaInfoForCollo 0xf5a38/0xf5a64) enables Catalyst Browse / Gyroflow KLV groups 20520000..20520004 at 4K 100p/120p while keeping interlaced, 200p/240p, and IBIS flag [0x19aff4d] untouched. Unicorn: 96/96 PASS."
     },
     {
       "model": "ZV-E10M2",

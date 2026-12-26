@@ -5,7 +5,7 @@
   "name": "HDMI RAW Unlock",
   "version": "1.2.0",
   "category": "recording",
-  "summary": "Volatile RAM-only Backup_write clamp for HDMI RAW BKIDs (0x02cf0494..0x02cf0496) on 7 BIONZ XR bodies, plus ZV-E1 2.02 col[13] menu unlock (offline-emulated only).",
+  "summary": "Removes the HDMI RAW menu/control block in appFw.so via relocated .rela.dyn RX caves (< PT_LOAD[0].p_memsz, Core API 1+ compatible) across 7 BIONZ XR bodies.",
   "authors": [
     {
       "name": "Maximapple"
@@ -44,49 +44,49 @@
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4afa8c0 (32 B, guard 0x4afa8e0..0x4afa8f0; disjoint from wfm2 relay cave 0x4afa880..0x4afa8c0) + async Backup_write hook 0x347926c (PLT 0x17deab0) + 14x u16 col[13] UI unlocks (DCI 24.00p left stock). Sync wrapper 0x34792b8 UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR (movie_4k.bin fallback). Unicorn PASS (45 checks)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x51a6d00 (32 B) + async Backup_write hook 0x35aa850 (PLT 0x165eb40). UI col[M] pending live model_id RO check (opt_vis @ opt+0x20). Sync wrapper 0x35aa89c UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR. Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x51a7250 (32 B) + async Backup_write hook 0x35aad38 (PLT 0x165ec20). Unique among the 5 targets: ships sabin/dcv_psf_table_movie_hdmiraw.bin (33,408 B); CP PSF bit 5 still kept CLEAR pending live RO check. UI col[M] pending live model_id RO check (opt_vis @ opt+0x20). Sync wrapper 0x35aad84 UNCLAMPED (5 callers). Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4f5a430 (32 B) + async Backup_write hook 0x3949a98 (PLT 0x19915c0). Conflicts with maximapple.dual-base-iso-toggle on 0x3949a98. UI col[M] pending live model_id RO check (opt_vis @ opt+0x20). Sync wrapper 0x3949ae4 UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR. Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x46374c8 (32 B) + async Backup_write hook 0x31b49b8 (PLT 0x16109b0). UI col[M] pending live model_id RO check (18-col schema, stride 0xb0, opt_vis @ opt+0x1c). Sync wrapper 0x31b4a04 UNCLAMPED (4 callers). CP PSF bit 5 kept CLEAR. Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4488ef0 (32 B) + async Backup_write hook 0x356ee90 (PLT 0x176b6d0). Compact 0x2944 10-col UI schema RE'd (item_vis=0x22e41f0 reads desc+0x2c, opt_vis=0x22e45f8 reads opt+0x1c, stride 0xa0); UI col[M] pending live model_id RO check. Sync wrapper 0x356eedc UNCLAMPED (3 callers). CP PSF bit 5 @ 0x017df3b1 kept CLEAR. Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4978d80 (32 B) + async Backup_write hook 0x33a0a10 (PLT 0x17bc7f0). Conflicts symmetrically with maximapple.aspect-markers on 0x33a0a10. UI col[M] pending live model_id RO check. Sync wrapper 0x33a0a5c UNCLAMPED. CP PSF bit 5 @ 0x01937c01 kept CLEAR (sabin/dcv_psf_table_movie_hdmiraw.bin absent -> movie_4k.bin fallback). Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 32 B AArch64 stub relocated to appFw.so .rela.dyn RX cave (< PT_LOAD[0].p_memsz), Core API 1+ compatible; verified with Capstone + Unicorn ARM64 (PID unlocked + stock passthrough). Not yet run on a camera."
     }
   ]
 }

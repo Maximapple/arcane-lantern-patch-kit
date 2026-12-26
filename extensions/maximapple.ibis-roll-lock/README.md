@@ -34,3 +34,12 @@ All write sites and every guard across all **14/14 IBIS bodies** were verified b
 ## Source
 
 Genuine generator scripts live under `src/` for 4/14 targets: `src/a7iv/gen_ibisroll_a7iv.py`, `src/a7cii/gen_a7cii_ibisroll.py`, `src/a7siii/gen_s3_ibisroll.py`, and `src/fx30/gen_fx30_ibisroll.py` (remaining 10 follow the same `cpapp-b.bin` roll-filter/getter pattern).
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

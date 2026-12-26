@@ -68,7 +68,7 @@
           "space": "cp",
           "addr": "0x1e3090",
           "old": "0020acf8",
-          "new": "080c1de0"
+          "new": "022af9d1"
         },
         {
           "op": "write",
@@ -108,16 +108,9 @@
         {
           "op": "write",
           "space": "cp",
-          "addr": "0x1e3090",
-          "old": "080c1de0",
-          "new": "022af9d1"
-        },
-        {
-          "op": "write",
-          "space": "cp",
           "addr": "0x1e33fc",
           "old": "26d80325",
-          "new": "26e00728"
+          "new": "09240728"
         },
         {
           "op": "write",
@@ -132,13 +125,6 @@
           "addr": "0x1e33f8",
           "old": "88470728",
           "new": "88470425"
-        },
-        {
-          "op": "write",
-          "space": "cp",
-          "addr": "0x1e33fc",
-          "old": "26e00728",
-          "new": "09240728"
         },
         {
           "op": "write",

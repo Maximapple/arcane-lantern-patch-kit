@@ -40,3 +40,12 @@ instead of dynamic `Sprite::setRectColor` rectangles.)
 ## Build reference
 
 See [`src/rec_frame_colour.S`](src/rec_frame_colour.S) for the AArch64 `MOVZ W1` encodings.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

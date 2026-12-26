@@ -83,3 +83,16 @@ node tools/alext/alext.mjs build extensions/maximapple.native-3dlut --route ram 
 ## Credit and licence
 
 Copyright (C) 2026 Maximapple. Based on Arcane Lantern's `cpapp-b.bin` patching framework and `alext/1` format, and `xcsilent/a7iv-video-extensions` (Apache-2.0). GPL-3.0-only; see `LICENSE`.
+
+### ILCE-7M4 6.02 CP hook status
+
+The `appFw.so` LUT hooks (relocated to `.rela.dyn` RX cave `0x16f8000`) are active and offline-emulated. The 9 `cpapp-b.bin` branch hooks targeting `>= 0xb11000` (`XN=1`) and flag write `0x143c9f5` are **disarmed** (converted to stock-byte guards) until an `XN=0` CP trampoline is implemented.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

@@ -5,7 +5,7 @@
   "name": "Dual Base ISO Toggle",
   "version": "1.0.0",
   "category": "recording",
-  "summary": "One-button Dual Base ISO toggle in Movie mode (Trash/Delete button) with volatile RAM-only Backup_write clamp.",
+  "summary": "One-button Dual Base ISO toggle in Movie mode (Trash/Delete button) with volatile volatile RAM Backup_write clamp.",
   "authors": [
     {
       "name": "Maximapple"
@@ -53,98 +53,98 @@
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->12800 toggle (Trash/Delete), Backup_write clamp."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle (Trash/Delete), Backup_write clamp."
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 640<->12800 toggle (Trash/Delete), Backup_write clamp."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 640<->12800 toggle (Trash/Delete), Backup_write clamp."
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->12800 toggle (Trash/Delete C4), Backup_write clamp."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle (Trash/Delete C4), Backup_write clamp."
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->12800 toggle ported from FX3 7.02 (+0x44 cave BLs, +0x3c Backup hooks)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->12800 toggle ported from FX3 7.02 (+0x44 cave BLs, +0x3c Backup hooks)."
     },
     {
       "model": "ILME-FX30",
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->2500 toggle (q36/q37/q38, 0f06d54), Backup_write clamp."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (q36/q37/q38, 0f06d54), Backup_write clamp."
     },
     {
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->4000 toggle (q36/q37/q38, 5c2982a), Backup_write clamp."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->4000 toggle (q36/q37/q38, 5c2982a), Backup_write clamp."
     },
     {
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->3200 toggle (Trash/Delete), Backup_write clamp at PLT+8."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->3200 toggle (Trash/Delete), Backup_write clamp at PLT+8."
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->3200 toggle (Trash/Delete), Backup_write clamp at PLT+8."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->3200 toggle (Trash/Delete), Backup_write clamp at PLT+8."
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+4."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+4."
     },
     {
       "model": "ILCE-7RM5",
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+8."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+8."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+4."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 toggle (Trash/Delete), Backup_write clamp at PLT+4."
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->2500 (0x0E<->0x13) toggle matching 61MP IMX455 ILCE-7RM5 dualbaseiso_a7r5_v1 (verify 800<->2500 vs 3200 on physical ILCE-7CR); Backup_write clamp; Unicorn PASS (8/8)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->2500 (0x0E<->0x13) toggle matching 61MP IMX455 ILCE-7RM5 dualbaseiso_a7r5_v1 (verify 800<->2500 vs 3200 on physical ILCE-7CR); Backup_write clamp; Unicorn PASS (8/8)."
     },
     {
       "model": "ILCE-1",
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->4000 (0x0e<->0x15) toggle (x20 post-remap event ptr), Backup_write clamp at PLT+8 (0x1362a18); A1-A8 10/10 Unicorn ARM64 PASS, putback SHA-256 exact. Verify noise-floor switch point on HW."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->4000 (0x0e<->0x15) toggle (x20 post-remap event ptr), Backup_write clamp at PLT+8 (0x1362a18); A1-A8 10/10 Unicorn ARM64 PASS, putback SHA-256 exact. Verify noise-floor switch point on HW."
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not yet tested on physical hardware. 800<->5000 (0x0e<->0x16) toggle (x20 post-remap event ptr), Backup_write clamp at PLT+8 (0x1560198, avoids camid PLT+4); A1-A8 10/10 Unicorn ARM64 PASS, putback SHA-256 exact. Verify switch point on HW."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. 800<->5000 (0x0e<->0x16) toggle (x20 post-remap event ptr), Backup_write clamp at PLT+8 (0x1560198, avoids camid PLT+4); A1-A8 10/10 Unicorn ARM64 PASS, putback SHA-256 exact. Verify switch point on HW."
     }
   ]
 }

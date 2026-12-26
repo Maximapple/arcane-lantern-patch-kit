@@ -83,3 +83,12 @@ presets with `A=255` preserved, restores the original bytes, and checks exact
   Diag+Square grids has not yet been checked on physical hardware.
 - Only primary colour channels (`0` or `255`) are used so each channel edit is a
   single in-place `strb wzr` with no code cave or extra register needed.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

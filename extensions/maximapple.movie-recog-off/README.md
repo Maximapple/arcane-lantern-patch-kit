@@ -46,3 +46,12 @@ strictly above `code_hi` from `platform.json`):
 4. Guarded the `appFw.so` ELF header (`0x0..0x10`) and every remaining byte of each
    slot around column offsets `+6`, `+7`, and `+11`, flipping `00` -> `01` to match
    Sony's `[1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0]` capability mask.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

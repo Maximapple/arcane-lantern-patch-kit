@@ -42,3 +42,16 @@ The 9 added targets (`ILCE-1`, `ILCE-1M2`, `ILCE-7CR`, `ILCE-9M3`, `ILME-FX2`, `
 python3 extensions/maximapple.xml3x2/src/verify_and_build.py --verify
 python3 extensions/maximapple.xml3x2/src/verify_and_build.py --fw-root <path-to-unpacked-firmwares> --verify
 ```
+
+### Sidecar field note
+
+Stock `libmpr.so` contains no `"3:2"` string; the stub overrides width/height and sets the `[x29, #0x78]` flag to `0`. Verify Recover Image Database behavior on physical hardware before relying on long-term sidecar edits.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

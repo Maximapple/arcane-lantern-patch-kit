@@ -1,5 +1,8 @@
 # ARRI LogC4/AWG4 & RED Log3G10/RWG (`maximapple.arri-red-curves`)
 
+**SAFETY NOTE:** `include-gamut=true` writes CP backup-block RAM (`0x02a4000d`) which can persist to flash. This extension is therefore restricted to the `ram` route only (`routes: ["ram"]`), and `include-gamut` defaults to off.
+
+
 > **Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
 
 Replaces **S-Log3** (7 gamma curve records, 903 words in `cpapp-b.bin`) and, **only when opt-in `include-gamut` is enabled**, **S-Gamut3.Cine** (Table A, 39 words / 13 WB matrices in coprocessor backup block `0x02a4000d` RAM) with either:
@@ -67,3 +70,12 @@ node tools/alext/alext.mjs build extensions/maximapple.arri-red-curves --route r
 ## Credit and licence
 
 Copyright (C) 2026 Maximapple. Based on `@zayday2255`'s camera-verified ARRI/RED curve steps (`fx2-open-gate-test#34`). GPL-3.0-only; see `LICENSE`.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

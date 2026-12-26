@@ -60,3 +60,12 @@ Per-body `gen_lensaf_*.py` generators also live under `src/` for 8/11 targets (`
 - 4-byte bypass: [xcsilent/a7iv-video-extensions](https://github.com/xcsilent/a7iv-video-extensions/commit/ad4f4d6) (`Apache-2.0`).
 - Mechanism analysis (Method 05): [Erlla/sony-a7m4-custom-firmware](https://github.com/Erlla/sony-a7m4-custom-firmware/tree/main/methods/05-third-party-lens-af) (`GPL-3.0-only`).
 - Extension packaging and multi-body port: Copyright (C) 2026 Maximapple. `GPL-3.0-only`; see `LICENSE`.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

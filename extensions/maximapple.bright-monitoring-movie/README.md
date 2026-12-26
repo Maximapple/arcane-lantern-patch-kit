@@ -1,5 +1,8 @@
 # Bright Monitoring in Movie Keys (`maximapple.bright-monitoring-movie`)
 
+**LIMIT:** Custom Key assignment only. Hardware testing on ZV-E1 confirmed Sony's Movie-mode state machine blocks runtime Bright Monitoring activation. For focus magnification, use Arcane Lantern Patch Kit 0.3.2 `bright-monitoring-focus-mag`.
+
+
 > **Hardware test finding (2026-12-20, ZV-E1 `2.02`):** Unlocking the `.rodata` custom-key matrix successfully exposes **Bright Monitoring** in **Custom Key (Movie)** so it can be assigned, **but pressing the assigned key in Movie mode triggers Sony's runtime caution ("not available due to Movie mode selected")**.
 >
 > Exact binary evidence (`ZV-E1 2.02` `appFw.so`): `EVENT_FUNC_CUSTOM_BRIGHT_MONITORING_ON` (`0x21a0036`) dispatches `MODEL_REPROCESS_FUNC_CUSTOM_BRIGHT_MONITORING_ON` (`0x1000164`), which is only accepted in Stills state-machine tables (`0x4a39e34`..`0x4af3534`), and `0x3093148`/`0x3093270` gate `bright_monitoring_state` (`0x28ba09c`) behind `0x28b3c88`. Full Movie-mode activation requires runtime state-machine work beyond `.rodata`. All 14 other bodies remain `OFFLINE-EMULATED ONLY` and likely share the same runtime gate.
@@ -56,3 +59,7 @@ above `code_hi` from `platform.json`):
    `Bright Monitoring` custom-key slot around offsets `+6`, `+7`, and `+11`.
 4. Flips offsets `+6`, `+7` (when `keys=all-movie`), and `+11` from `00` to `01`,
    matching Sony's `[1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0]` capability mask.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

@@ -34,3 +34,12 @@ The exact gen-1 disabled-movie CP gate (`01210125026c20469047` preceded by `08b1
 - `ILCE-1 4.00` (`cpapp-b.bin` file offset `0x6bc04c`) uses a distinct branch shape (`0026 0025 78b9` `cbnz r0, #0x7c40a2`) and ships Animal Eye AF in movie natively in stock firmware (added in v1.30; Bird in v2.00).
 - `ILME-FX6 6.02` (`cpapp-b.bin` file offset `0x685ef8`) shares the `0026 0025 78b9` shape but has no `animal_eye_af_in_movie` string in `appFw.so`.
 - All remaining 11 bodies (`ILCE-1M2`, `ILCE-6700`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX30`, `ZV-E1`, `ZV-E10M2`) have neither CP gate signature and ship Animal Eye AF in movie natively.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

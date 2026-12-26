@@ -2,7 +2,7 @@
   "$schema": "../../schemas/alext-manifest.schema.json",
   "format": "alext/1",
   "id": "maximapple.lut-custom-keys",
-  "name": "LUT Custom Keys Unlock (RAM-Only)",
+  "name": "LUT Custom Keys Unlock",
   "version": "1.0.0",
   "category": "look",
   "summary": "Unlocks Display LUT Switch (Movie + Playback) and Select LUT (Movie) in Custom Key/Dial Set across 15/16 BIONZ XR bodies (zero code slots, Still=0).",
@@ -41,105 +41,105 @@
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x188c2c4 (mtype 8..21) for DisplayLUTSwitch (0x516 @ 0x3754aa4) and SelectLUT (0x1c6 @ 0x3719acc), col=16/17. Still flags stay 0. Non-LUT body (untested on HW; verify runtime menu_col)"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x188c2c4 (mtype 8..21) for DisplayLUTSwitch (0x516 @ 0x3754aa4) and SelectLUT (0x1c6 @ 0x3719acc), col=16/17. Still flags stay 0. Non-LUT body (untested on HW; verify runtime menu_col)"
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1a30d40 (mtype 8..21) for DisplayLUTSwitch (0x555 @ 0x3acd8f4) and SelectLUT (0x1dd @ 0x3a88f5c), col=18/19. Still flags stay 0. Non-LUT body (untested on HW; verify runtime menu_col)"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1a30d40 (mtype 8..21) for DisplayLUTSwitch (0x555 @ 0x3acd8f4) and SelectLUT (0x1dd @ 0x3a88f5c), col=18/19. Still flags stay 0. Non-LUT body (untested on HW; verify runtime menu_col)"
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x22d71d4 (mtype 8..21) for DisplayLUTSwitch (0x4bf @ 0x3796bf2) and SelectLUT (0x19a @ 0x37771fa), col=9/10. Still flags stay 0. Stock User LUT body; dcol=9 has 0x4bf/0x19a disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x22d71d4 (mtype 8..21) for DisplayLUTSwitch (0x4bf @ 0x3796bf2) and SelectLUT (0x19a @ 0x37771fa), col=9/10. Still flags stay 0. Stock User LUT body; dcol=9 has 0x4bf/0x19a disabled in table"
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1b6e1c4 (mtype 8..21) for DisplayLUTSwitch (0x575 @ 0x3eadc9c) and SelectLUT (0x1e4 @ 0x3e5dc44), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x575/0x1e4 disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1b6e1c4 (mtype 8..21) for DisplayLUTSwitch (0x575 @ 0x3eadc9c) and SelectLUT (0x1e4 @ 0x3e5dc44), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x575/0x1e4 disabled in table"
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1b6e2a4 (mtype 8..21) for DisplayLUTSwitch (0x575 @ 0x3eae18c) and SelectLUT (0x1e4 @ 0x3e5e134), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x575/0x1e4 disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1b6e2a4 (mtype 8..21) for DisplayLUTSwitch (0x575 @ 0x3eae18c) and SelectLUT (0x1e4 @ 0x3e5e134), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x575/0x1e4 disabled in table"
     },
     {
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1c17b78 (mtype 8..21) for DisplayLUTSwitch (0x59c @ 0x3f9e6ca) and SelectLUT (0x1f5 @ 0x3f44f9e), col=19/20. Still flags stay 0. Upstream reports HW test on A7 IV 6.02 (xcsilent 2aea302); overlaps 4 identical 00->01 write spans (8 B: 0x3f44fa4..0x3f44fa6, 0x3f44fa9..0x3f44faa, 0x3f9e6d0..0x3f9e6d2, 0x3f9e6d5..0x3f9e6d8) in maximapple.native-3dlut (mutual conflict declared)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1c17b78 (mtype 8..21) for DisplayLUTSwitch (0x59c @ 0x3f9e6ca) and SelectLUT (0x1f5 @ 0x3f44f9e), col=19/20. Still flags stay 0. Upstream reports HW test on A7 IV 6.02 (xcsilent 2aea302); overlaps 4 identical 00->01 write spans (8 B: 0x3f44fa4..0x3f44fa6, 0x3f44fa9..0x3f44faa, 0x3f9e6d0..0x3f9e6d2, 0x3f9e6d5..0x3f9e6d8) in maximapple.native-3dlut (mutual conflict declared)."
     },
     {
       "model": "ILCE-7RM5",
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1bd8a2c (mtype 8..21) for DisplayLUTSwitch (0x59c @ 0x3f0a6da) and SelectLUT (0x1f5 @ 0x3eb0fae), col=19/20. Still flags stay 0. Non-LUT body (pairs with native LUT unlock)"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1bd8a2c (mtype 8..21) for DisplayLUTSwitch (0x59c @ 0x3f0a6da) and SelectLUT (0x1f5 @ 0x3eb0fae), col=19/20. Still flags stay 0. Non-LUT body (pairs with native LUT unlock)"
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1bd6958 (mtype 8..21) for DisplayLUTSwitch (0x59c @ 0x3f1a692) and SelectLUT (0x1f5 @ 0x3ec0f66), col=19/20. Still flags stay 0. Non-LUT body (pairs with native LUT unlock)"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1bd6958 (mtype 8..21) for DisplayLUTSwitch (0x59c @ 0x3f1a692) and SelectLUT (0x1f5 @ 0x3ec0f66), col=19/20. Still flags stay 0. Non-LUT body (pairs with native LUT unlock)"
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1c932f4 (mtype 8..21) for DisplayLUTSwitch (0x517 @ 0x3a18274) and SelectLUT (0x1c6 @ 0x39da9a0), col=16/17. Still flags stay 0. Non-LUT body"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1c932f4 (mtype 8..21) for DisplayLUTSwitch (0x517 @ 0x3a18274) and SelectLUT (0x1c6 @ 0x39da9a0), col=16/17. Still flags stay 0. Non-LUT body"
     },
     {
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1eac91c (mtype 8..21) for DisplayLUTSwitch (0x576 @ 0x40c3b5c) and SelectLUT (0x1e7 @ 0x406e090), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x576/0x1e7 disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1eac91c (mtype 8..21) for DisplayLUTSwitch (0x576 @ 0x40c3b5c) and SelectLUT (0x1e7 @ 0x406e090), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x576/0x1e7 disabled in table"
     },
     {
       "model": "ILME-FX30",
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1dc6c24 (mtype 8..21) for DisplayLUTSwitch (0x45a @ 0x30c7404) and SelectLUT (0x16f @ 0x30a8f6c), col=8/9. Still flags stay 0. Stock User LUT body; dcol=8 has 0x45a/0x16f disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1dc6c24 (mtype 8..21) for DisplayLUTSwitch (0x45a @ 0x30c7404) and SelectLUT (0x16f @ 0x30a8f6c), col=8/9. Still flags stay 0. Stock User LUT body; dcol=8 has 0x45a/0x16f disabled in table"
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1dc7030 (mtype 8..21) for DisplayLUTSwitch (0x45a @ 0x30c4424) and SelectLUT (0x16f @ 0x30a5f8c), col=8/9. Still flags stay 0. Stock User LUT body; dcol=8 has 0x45a/0x16f disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1dc7030 (mtype 8..21) for DisplayLUTSwitch (0x45a @ 0x30c4424) and SelectLUT (0x16f @ 0x30a5f8c), col=8/9. Still flags stay 0. Stock User LUT body; dcol=8 has 0x45a/0x16f disabled in table"
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1dc7030 (mtype 8..21) for DisplayLUTSwitch (0x45a @ 0x30c4454) and SelectLUT (0x16f @ 0x30a5fbc), col=8/9. Still flags stay 0. Stock User LUT body; dcol=8 has 0x45a/0x16f disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1dc7030 (mtype 8..21) for DisplayLUTSwitch (0x45a @ 0x30c4454) and SelectLUT (0x16f @ 0x30a5fbc), col=8/9. Still flags stay 0. Stock User LUT body; dcol=8 has 0x45a/0x16f disabled in table"
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1acb420 (mtype 8..21) for DisplayLUTSwitch (0x511 @ 0x37ee2e6) and SelectLUT (0x1c4 @ 0x37b04be), col=17/18. Still flags stay 0. Stock User LUT body; dcol=17 has 0x511/0x1c4 disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1acb420 (mtype 8..21) for DisplayLUTSwitch (0x511 @ 0x37ee2e6) and SelectLUT (0x1c4 @ 0x37b04be), col=17/18. Still flags stay 0. Stock User LUT body; dcol=17 has 0x511/0x1c4 disabled in table"
     },
     {
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1cad404 (mtype 8..21) for DisplayLUTSwitch (0x537 @ 0x3b1a9b4) and SelectLUT (0x1d6 @ 0x3ad601c), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x537/0x1d6 disabled in table"
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 Unicorn-verified is_valid_custom_key_setting_select_function_item @ 0x1cad404 (mtype 8..21) for DisplayLUTSwitch (0x537 @ 0x3b1a9b4) and SelectLUT (0x1d6 @ 0x3ad601c), col=18/19. Still flags stay 0. Stock User LUT body; dcol=18 has 0x537/0x1d6 disabled in table"
     }
   ]
 }

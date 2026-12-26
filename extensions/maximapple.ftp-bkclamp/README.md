@@ -36,3 +36,12 @@ All 3/3 genuine generator scripts live under `src/`: `src/zve1/gen_ftpbkclamp_zv
 ## 16-body audit summary
 
 All 16 unpacked BIONZ XR `appFw.so` binaries contain numeric references to `0x02cf03e0` and `0x02cf03e8`, but only the 3 covered non-native bodies (`ZV-E1 2.02`, `ILCE-6700 2.00`, `ZV-E10M2 1.02`) require the Backup safety clamp. The remaining 13 bodies ship FTP Transfer natively in stock Sony firmware; clamping them would disable native FTP settings.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

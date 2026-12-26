@@ -35,3 +35,12 @@ This `1920x1080 -> 1920x1280` container height fix applies strictly to the 3 **2
 |---|---|---|
 | 26MP IMX571 APS-C | `ILCE-6700 2.00`, `ILME-FX30 6.01`, `ZV-E10M2 1.02` | **Covered (3/3)** |
 | Full-frame / Cinema Line (13 bodies) | `ILCE-1`, `ILCE-1M2`, `ILCE-7CM2`, `ILCE-7CR`, `ILCE-7M4`, `ILCE-7RM5`, `ILCE-7SM3`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX3`, `ILME-FX3A`, `ILME-FX6`, `ZV-E1` | N/A — no APS-C 2K OpenGate mode (generic `mov w4,#1; mov w5,#1080` writer patterns on `ILCE-9M3`/`ILME-FX6` are standard 16:9 HD and must not be patched) |
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

@@ -5,7 +5,7 @@
   "name": "Bright Monitoring in Movie Keys",
   "version": "1.0.0",
   "category": "menu",
-  "summary": "Allow assigning Bright Monitoring to Movie custom keys on bodies where Sony restricted it to Stills.",
+  "summary": "Custom Key only: does NOT activate Bright Monitoring in Movie mode (blocked by Sony Movie state machine on ZV-E1). Use 0.3.2 bright-monitoring-focus-mag for focus mag.",
   "authors": [
     {
       "name": "Maximapple"
@@ -58,91 +58,106 @@
       "model": "ILME-FX2",
       "firmware": "1.01",
       "file": "targets/ILME-FX2_1.01.json",
-      "status": "test"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-7CM2",
       "firmware": "2.01",
       "file": "targets/ILCE-7CM2_2.01.json",
-      "status": "test"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-7RM5",
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
-      "status": "test"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-6700",
       "firmware": "2.00",
       "file": "targets/ILCE-6700_2.00.json",
-      "status": "test"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-7M4",
       "firmware": "6.02",
       "file": "targets/ILCE-7M4_6.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-7SM3",
       "firmware": "5.01",
       "file": "targets/ILCE-7SM3_5.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-7CR",
       "firmware": "2.01",
       "file": "targets/ILCE-7CR_2.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-1",
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-1M2",
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ZV-E1",
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILME-FX3",
       "firmware": "7.02",
       "file": "targets/ILME-FX3_7.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILME-FX3A",
       "firmware": "2.02",
       "file": "targets/ILME-FX3A_2.02.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     },
     {
       "model": "ILME-FX30",
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
-      "status": "emulated"
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED / STATIC ONLY \u2014 Movie-mode activation is blocked by Sony's state machine (hardware-confirmed on ZV-E1: key assigns only, no runtime activation)."
     }
   ]
 }

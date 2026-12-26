@@ -5,7 +5,7 @@
   "name": "De-Squeeze Multi-Ratio Selector (16:9 & 3:2)",
   "version": "1.0.0",
   "category": "display",
-  "summary": "Overrides VDF De-Squeeze Mode 1 height/width ratio (1.33x-2.0x full-width, 16:9 or 3:2 OpenGate) in cpapp-b.bin (14 bodies, RAM-only, core API 4; conflicts w/ hdmi32).",
+  "summary": "Overrides VDF De-Squeeze Mode 1 height/width ratio (1.33x-2.0x full-width, 16:9 or 3:2 OpenGate) in cpapp-b.bin (14 bodies, volatile RAM, core API 4; conflicts w/ hdmi32).",
   "authors": [
     {
       "name": "Maximapple"

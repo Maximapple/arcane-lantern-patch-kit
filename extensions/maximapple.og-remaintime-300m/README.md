@@ -12,3 +12,16 @@ Scopes the main-video `GetVideoBitrate` call inside `MovieRemain::CalcRecordable
   - On `ILCE-6700 2.00`, enable **only** with `hbr_a6700_v1` (300 Mbps subset); **never** enable with `ogfile57r260_a6700_v1` (260 Mbps).
   - On `ILCE-7RM5 4.00`, enable **only** with `hbr_a7r5_v1` (300 Mbps 23.98p/25p subset).
   - On `ZV-E1`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILCE-6700`, `ILCE-7RM5`, and `ZV-E10M2` HBR configs, the separate 200 Mbps tier and extra 29.97p 300 Mbps profiles are intentionally out of scope for this 11-profile stub.
+
+### `.rela.dyn` RX cave relocation
+
+All 15 targets place their 100-byte AArch64 stub inside a verified `libmpr.so` `.rela.dyn` RX cave strictly `< PT_LOAD[0].p_memsz` (never past `p_memsz`), verified with Capstone and Unicorn ARM64 emulation.
+
+## Not known / Limits
+
+- Status labels reflect actual testing: targets marked `emulated` are **offline-emulated / statically checked only** and have not been run on physical camera hardware.
+- Behavior across firmware versions other than the pinned target versions is unknown.
+
+## Credits
+
+Built for the [Arcane Lantern Patch Kit](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) and the [Arcane Lantern](https://github.com/ArcaneLantern) camera research community.

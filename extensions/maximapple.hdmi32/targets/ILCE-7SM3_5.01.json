@@ -86,7 +86,7 @@
           "space": "cp",
           "addr": "0x1e4fe4",
           "old": "acf80000",
-          "new": "080c1ce0"
+          "new": "f9d1002b"
         },
         {
           "op": "write",
@@ -122,13 +122,6 @@
           "addr": "0x1e4fe0",
           "old": "2de00020",
           "new": "ece7022a"
-        },
-        {
-          "op": "write",
-          "space": "cp",
-          "addr": "0x1e4fe4",
-          "old": "080c1ce0",
-          "new": "f9d1002b"
         },
         {
           "op": "write",
