@@ -86,7 +86,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b11dc0..0x00b11f80 (132/448 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x14dfd30, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b11f40..0x00b11fc4 (132/192 B pure-zero .text tail; +12 B clear of ddxbase guard, +60 B spare; 0 aligned refs; disjoint from pr_c incl. hdmi32); 3 BL hooks verified (phys_map 0x14dfd30, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD + EVF (EVF r4!=0 untouched)."
     },
     {
       "model": "ILCE-1M2",
@@ -128,7 +128,7 @@
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b79c00..0x00b79db0 (132/432 B pure-zero .text tail; 0 aligned refs; disjoint from pr_c); 3 BL hooks verified (phys_map 0x15862d0, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor (r4==0); non-zero passthrough."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Compact 132 B stub (was 164 B). Cave 0x00b79c20..0x00b79ca4 (132/136 B pure-zero .text tail; 0 aligned refs; disjoint from all 5 sibling FX30 CP targets incl. hdmi32_pro, waveform-v2, desqueeze-af, hfr-fallback, ddxbase); 3 BL hooks verified (phys_map 0x15862d0, r4==logical_disp); 21/21 Unicorn ARM Thumb-2 tests passed; putback SHA-256 exact. LCD monitor (r4==0); non-zero passthrough."
     },
     {
       "model": "ILME-FX3A",

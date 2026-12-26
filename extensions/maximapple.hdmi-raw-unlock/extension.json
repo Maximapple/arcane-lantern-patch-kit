@@ -44,7 +44,7 @@
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4afa880 (32 B) + async Backup_write hook 0x347926c (PLT 0x17deab0) + 14x u16 col[13] UI unlocks (DCI 24.00p left stock). Sync wrapper 0x34792b8 UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR (movie_4k.bin fallback). Unicorn PASS."
+      "evidence": "OFFLINE-EMULATED ONLY — not tested on physical hardware. RX tail clamp 0x4afa8c0 (32 B, guard 0x4afa8e0..0x4afa8f0; disjoint from wfm2 relay cave 0x4afa880..0x4afa8c0) + async Backup_write hook 0x347926c (PLT 0x17deab0) + 14x u16 col[13] UI unlocks (DCI 24.00p left stock). Sync wrapper 0x34792b8 UNCLAMPED (5 callers). CP PSF bit 5 kept CLEAR (movie_4k.bin fallback). Unicorn PASS (45 checks)."
     },
     {
       "model": "ILCE-7CM2",

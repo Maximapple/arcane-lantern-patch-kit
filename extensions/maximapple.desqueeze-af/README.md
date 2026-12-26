@@ -25,7 +25,7 @@ Fixes `cpActAfWindow` and `cpActTrackingFrame` rectangle bounds checks in `cpapp
 | `ILCE-7SM3` | `5.01` | `39183_16.2026041504` | `63122fceaeed8934` | .text cave 0xae39a0..0xae3b14 (XN=0) | 6 | 95 | a7siii#26 | `emulated` |
 | `ILME-FX3` | `7.02` | `39180_21.2025122503` | `c90d00d807874a53` | .text cave 0xacaab0..0xacac28 (XN=0) | 6 | 96 | fx3#35 | `emulated` |
 | `ILME-FX3A` | `2.02` | `39181_05.2025122504` | `7dd27e9d1b2e2a9f` | .text cave 0xacaab0..0xacac28 (XN=0) | 6 | 96 | fx3#35 (0 diffs in all 3 ±0x200 clusters) | `emulated` |
-| `ILME-FX30` | `6.01` | `31182_15.2025122501` | `2877ba56332e9157` | .text cave 0xb79960..0xb79ad8 (XN=0) | 6 | 96 | fx30 feat/desqueeze-osd-fx30 | `emulated` |
+| `ILME-FX30` | `6.01` | `31182_15.2025122501` | `2877ba56332e9157` | .text cave 0xb79a98..0xb79c10 (XN=0) | 6 | 96 | fx30 feat/desqueeze-osd-fx30 (reloc +0x138) | `emulated` |
 | `ILCE-6700` | `2.00` | `32001_06.2025052401` | `61b7fe5c0ce227ea` | .text cave 0xc12e6c..0xc12f10 (XN=0) | 6 | 90 | a6700 feat/wave3-video-a6700 | `emulated` |
 | `ILCE-1` | `4.00` | `39185_14.2025110501` | `5c8528f46f5a8aa4` | inplace (0 tail B) | 4 | 88 | Wave 25B Unicorn ARM32+VFP 10/10 | `emulated` |
 | `ILCE-1M2` | `4.00` | `34023_06.2025100701` | `96b41427958c1b41` | inplace (0 tail B) | 4 | 88 | Wave 25B Unicorn ARM32+VFP 10/10 | `emulated` |
@@ -47,7 +47,7 @@ Add these windows to each body's `platform.json` (not modified by this extension
 | `ILCE-7SM3` | `5.01` | `0x128500..0x128540` (64 B), `0x129900..0x129940` (64 B), `0xae3980..0xae3b40` (448 B) |
 | `ILME-FX3` | `7.02` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xacaa80..0xacac40` (448 B) |
 | `ILME-FX3A` | `2.02` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xacaa80..0xacac40` (448 B) |
-| `ILME-FX30` | `6.01` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xb79940..0xb79b00` (448 B) |
+| `ILME-FX30` | `6.01` | `0x128500..0x128540` (64 B), `0x129480..0x1294c0` (64 B), `0xb79a80..0xb79c40` (448 B) |
 | `ILCE-6700` | `2.00` | `0x128540..0x1285c0` (128 B), `0x129380..0x129440` (192 B), `0xc12e40..0xc12f40` (256 B) |
 
 ## Skipped bodies (1 of 16)

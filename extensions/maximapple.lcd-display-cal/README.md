@@ -10,11 +10,13 @@ Pure RAM-only, LCD-only (`r4 == 0`) VPH P1 post-blend RGB Gain, MTX2, and Gamma 
 
 ## Conflicts
 
-`maximapple.lcd-display-cal` declares `conflicts: ["maximapple.hdmi32"]` because `ILCE-7M4 6.02` (`0x00b10e60..0x00b10ee4`, `132/192 B`) and `ILCE-6700 2.00` (`0x00c12d78..0x00c12dfc`, `132/184 B`) share the `.text` RX tail region used by `hdmi32_pro` (`osd=true`).
+`maximapple.lcd-display-cal` declares `conflicts: ["maximapple.hdmi32", "maximapple.hfr-fallback", "maximapple.waveform-v2"]` because two bodies have genuinely saturated CP `.text` RX tails:
 
-- **Zero overlap** with `maximapple.ddxbase` on any body (`76 B` clear on `ILCE-7M4`, `280 B` clear on `ILCE-6700`).
-- **Zero overlap** with `maximapple.desqueeze-af` on `ILCE-6700` (`96 B` clear).
-- All 14 other bodies (`ILCE-7CM2`, `ILME-FX3`, `ZV-E1`, `ILCE-1`, `ILCE-1M2`, `ILCE-7CR`, `ILCE-7SM3`, `ILCE-9M3`, `ILME-FX2`, `ILME-FX30`, `ILME-FX3A`, `ILME-FX6`, `ZV-E10M2`, `ILCE-7RM5`) have zero overlap with any `pr_c` extension. Because `alext/1` `conflicts` is extension-level, declaring it blocks `hdmi32` + `lcd-display-cal` across all 16 bodies until per-target conflicts exist (recommended symmetric entry in `maximapple.hdmi32`).
+- **`ILCE-7M4 6.02`** (`0x00b10e5c..0x00b11000`, `420 B` total): `hdmi32_pro` (`192 B` / `212 B` in-tail w/ guards) + `hfr_cp_a7iv` (`210 B`) + `lcd-display-cal` (`132 B`) + `ddxbase_a7iv` (`156 B` / `188 B` w/ guards) = `690 B` W / `742 B` W+G (`+270 B` W / `+322 B` W+G deficit). Disjoint from `ddxbase` (`76 B` clear).
+- **`ILCE-6700 2.00`** (`0x00c12d68..0x00c13000`, `664 B` total): `hdmi32_pro` (`184 B` / `216 B`) + `hfr_cp_a6700` (`224 B`) + `lcd-display-cal` (`132 B`) + `desqueeze-af` (`164 B` / `196 B`) + `ddxbase_a6700` (`168 B` / `200 B`) = `872 B` W / `968 B` W+G without `waveform-v2` (`1,280 B` W / `1,392 B` W+G with `waveform-v2`). Disjoint from `ddxbase` (`280 B` clear) and `desqueeze-af` (`96 B` clear).
+- **`ZV-E1 2.02`** (`0x00c0fc98..0x00c10000`, `872 B` total): `lcd-display-cal` (`0x00c0fe88..0x00c0ff0c`) is disjoint from `hdmi32_pro`, `hfr_cp_zv`, `ddxbase_zv`, and `waveform-v2`, though the tail is saturated when `waveform-v2` (`408 B` / `424 B`) is combined with `hdmi32_pro` or `hfr_cp_zv` (`1,164 B` W / `1,244 B` W+G vs `872 B`).
+- **`ILCE-1 4.00`** (`0x00b11f40..0x00b11fc4`, `132 B`) and **`ILME-FX30 6.01`** (`0x00b79c20..0x00b79ca4`, `132 B`) were relocated to be strictly disjoint from every sibling CP target (including `hdmi32`, `ddxbase`, `waveform-v2`, `desqueeze-af`, and `hfr-fallback`).
+- All 14 other bodies have zero CP cave overlap with any sibling `pr_c` extension. Because `alext/1` `conflicts` is extension-level, declaring it blocks co-installation across all 16 bodies until per-target conflicts exist.
 
 ## Presets
 

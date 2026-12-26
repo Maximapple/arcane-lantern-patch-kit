@@ -261,7 +261,7 @@
       "firmware": "2.02",
       "file": "targets/ZV-E1_2.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Opt-in CP trampoline 408/496 B @ 0x00c0fc98..0x00c0fe30 (HW XN=0 tail, +88 B spare) + 2,850 B payload @ 0x00cda000 (10/10 Unicorn Thumb-2 PASS); paired LCD-only PIC AP overlay wfm2_ap_ram_zve1.bin (12,424 B, 4x16 B relays @ 0x04afa880..0x04afa8c0, 26/26 dual-ASLR Unicorn AArch64 PASS). Static alext/1 keeps AP/CP hooks guarded (7 AP guards incl. 0x3bb7d1c & relay cave). Conflicts with maximapple.hdmi32 & maximapple.hfr-fallback."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Opt-in CP trampoline 408/496 B @ 0x00c0fc98..0x00c0fe30 (HW XN=0 tail, +88 B spare) + 2,850 B payload @ 0x00cda000 (10/10 Unicorn Thumb-2 PASS); paired LCD-only PIC AP overlay wfm2_ap_ram_zve1.bin (12,424 B, 4x16 B relays @ 0x04afa880..0x04afa8c0, 26/26 dual-ASLR Unicorn AArch64 PASS). Static alext/1 keeps AP/CP hooks guarded (6 AP guards incl. 0x3bb7d1c & exact 64 B relay cave 0x4afa880..0x4afa8c0). CP tail 0xc0fc98..0xc10000 (872 B) saturated with maximapple.hdmi32/hfr-fallback."
     },
     {
       "model": "ILCE-7CR",
@@ -303,7 +303,7 @@
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/688 B @ 0xb79950 + payload 2,844 B @ 0xc26000 (RW 0x116600). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (pending AP audit). Conflicts with desqueeze-af."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/424 B @ 0xb798e0 (+16 B spare; disjoint from all 5 sibling FX30 CP targets) + payload 2,844 B @ 0xc26000 (RW 0x116600). 10/10 Unicorn Thumb-2 PASS (exact ziglang 0.17.1 rebuild). 0 AP guards (pending AP audit)."
     },
     {
       "model": "ILME-FX2",

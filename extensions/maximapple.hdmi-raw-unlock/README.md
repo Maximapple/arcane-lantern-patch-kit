@@ -28,7 +28,7 @@ flag is kept **CLEAR** so firmware falls back safely to
 
 | Target | `version_txt` | RX Cave (32 B) | Async Hook | `Backup_write@PLT` | `BKID 0x494..496 -> PRM` | UI Descriptor Patch | CP PSF Bit-5 Byte (kept CLEAR) |
 |---|---|---|---|---|---|---|---|
-| `ZV-E1@2.02` | `32000_08.2025101101` | `0x4afa880` | `0x347926c` | `0x17deab0` | `0x7e3 / 0x7e4 / 0x7e5` | 14× `u16` `col[13]` (`hdmiraw_ui_zv_v1`) | `0x017d680d` (`sel 0x009041d0`) |
+| `ZV-E1@2.02` | `32000_08.2025101101` | `0x4afa8c0` | `0x347926c` | `0x17deab0` | `0x7e3 / 0x7e4 / 0x7e5` | 14× `u16` `col[13]` (`hdmiraw_ui_zv_v1`) | `0x017d680d` (`sel 0x009041d0`) |
 | `ILCE-7CM2@2.01` | `32014_05.2025101101` | `0x51a6d00` | `0x35aa850` | `0x165eb40` | `0x808 / 0x809 / 0x80a` | Pending live `model_id` (`opt+0x20`) | `0x01893435` (`sel 0x00922250`) |
 | `ILCE-7CR@2.01` | `32013_05.2025101101` | `0x51a7250` | `0x35aad38` | `0x165ec20` | `0x808 / 0x809 / 0x80a` | Pending live `model_id` (`opt+0x20`) | `0x018921e5` (`sel 0x00922410`) |
 | `ILME-FX2@1.01` | `45002_02.2025101101` | `0x4f5a430` | `0x3949a98` | `0x19915c0` | `0x811 / 0x812 / 0x813` | Pending live `model_id` (`opt+0x20`) | `0x0172fad5` (`sel 0x0099590e`) |
@@ -75,9 +75,12 @@ ruled out statically):
   `Backup_write` call site on `ZV-E1@2.02` (`0x347926c`) and `ILME-FX2@1.01`
   (`0x3949a98`). Co-installation requires chaining the clamp trampoline tail
   branch rather than overwriting the hook directly.
-- **`maximapple.waveform-v2`**: On `ZV-E1@2.02`, `wfm2_zve1_ap_guard_v1`
-  guards `0x4afa880..0x4afa8f0` (reserved for its AP relay cave), overlapping
-  this extension's 32 B trampoline at `0x4afa880..0x4afa89f`.
+- **`maximapple.waveform-v2`**: On `ZV-E1@2.02`, `hdmiraw_clamp_zv_v1` was relocated to
+  `0x4afa8c0..0x4afa8e0` (guard `0x4afa8e0..0x4afa8f0`), strictly disjoint from
+  `wfm2_zve1_ap`'s 4×16 B relay cave (`0x4afa880..0x4afa8c0`). The extra unused
+  48 B margin guard (`0x4afa8c0..0x4afa8f0`) was dropped from `wfm2_zve1_ap_guard_v1`;
+  the symmetric extension-level conflict remains conservative because both share
+  the 123 B `PT_LOAD[0]` exec tail (`0x4afa87d..0x4afa8f8`).
 
 ## Blocked / excluded bodies
 

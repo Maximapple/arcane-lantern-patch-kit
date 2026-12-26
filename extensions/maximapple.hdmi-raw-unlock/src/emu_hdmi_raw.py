@@ -71,7 +71,7 @@ BODY_META = {
         "dir": "zve1_202",
         "plt": 0x17DEAB0,
         "hook": 0x347926C,
-        "cave": 0x4AFA880,
+        "cave": 0x4AFA8C0,
         "psf_sel": 0x009041D0,
         "psf_end": 0x00904206,
         "psf_b5": 0x017D680D,

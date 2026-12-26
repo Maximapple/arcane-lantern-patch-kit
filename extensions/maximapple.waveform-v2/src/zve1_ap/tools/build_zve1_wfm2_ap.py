@@ -533,7 +533,6 @@ def make_alext_target() -> dict:
                     {"op": "guard", "space": "app", "file": "appFw.so", "addr": "0x21d652c", "bytes": "0108018b"},
                     {"op": "guard", "space": "app", "file": "appFw.so", "addr": "0x3bb7d1c", "bytes": "000001"},
                     {"op": "guard", "space": "app", "file": "appFw.so", "addr": "0x4afa880", "bytes": "00" * 64},
-                    {"op": "guard", "space": "app", "file": "appFw.so", "addr": "0x4afa8c0", "bytes": "00" * 48},
                 ],
             },
         ],

@@ -75,7 +75,7 @@
       "firmware": "6.01",
       "file": "targets/ILME-FX30_6.01.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP cave 0x00b79c90..0x00b79d96 (262/272 B, +10 B spare) + libmpr.so cave 0x0006eb10..0x0006eca0 (400/400 B, 0 .rela.dyn overlaps), 11/11 hooks verified, 24/24 Unicorn PASS (13/13 Thumb-2 + 11/11 AArch64), putback SHA-256 exact. Confirm Imager+0x530 (0x013bd894) with a read-only probe before camera use."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP cave 0x00b79ca4..0x00b79daa (262 B, reloc +0x14, disjoint from all 5 sibling FX30 CP targets) + libmpr.so cave 0x0006eb10..0x0006eca0 (400/400 B, 0 .rela.dyn overlaps), 11/11 hooks verified, 24/24 Unicorn PASS (13/13 Thumb-2 + 11/11 AArch64), putback SHA-256 exact. Confirm Imager+0x530 (0x013bd894) with a read-only probe before camera use."
     },
     {
       "model": "ILCE-6700",

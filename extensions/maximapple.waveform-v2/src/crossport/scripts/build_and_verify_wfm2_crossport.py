@@ -251,10 +251,10 @@ TARGETS = [
         "version_txt": "31182_15.2025122501",
         "gen": "gen2",
         "cp_cave_va": 0xc26000,
-        "cp_tramp_va": 0xb79950,
-        "cp_tramp_max": 0x2b0,  # 0xb79950..0xb79c00 (688 B; conflicts w/ desqueeze-af)
+        "cp_tramp_va": 0xb798e0,
+        "cp_tramp_max": 0x1a8,  # 0xb798e0..0xb79a88 (424 B; disjoint from all 5 sibling FX30 CP targets)
         "cp_rw_va": 0x116600,
-        "conflicts": ["maximapple.desqueeze-af"],
+        "conflicts": [],
         "opd_pub_reg": "r5",
         "opd_pub_src_reg": "r4",
         "opd_pub_strb_off": 0x7e0,
