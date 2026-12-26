@@ -12,7 +12,7 @@ Strictly **RAM-only** `alext/1` Core API 4 extension staging the verified Wavefo
 
 - **Conflicts:** `maximapple.hdmi32`, `maximapple.hfr-fallback`, `maximapple.desqueeze-af`, `maximapple.lcd-display-cal` (symmetric extension-level conflicts covering shared CP `.text` RX tails on `ZV-E1`, `ILCE-6700`, `ILME-FX3`, `ILME-FX3A`, and `ILME-FX30`).
 
-## Covered targets (13/16 bodies — `OFFLINE-EMULATED ONLY`)
+## Covered targets (14/16 bodies — `OFFLINE-EMULATED ONLY`)
 
 | Model | Firmware | `/version.txt` | Binary SHA-256 (16) | Staged CP Writes & Guards | Source | Status |
 |---|---|---|---|---|---|---|
@@ -29,8 +29,9 @@ Strictly **RAM-only** `alext/1` Core API 4 extension staging the verified Wavefo
 | `ILME-FX2` | `1.01` | `45002_02.2025101101` | *(CP-only opt-in)* | `wfm2_fx2_cp_tramp_v1`: tramp `408/1,584 B` @ `0xccc6d0`, payload `2,848 B` @ `0xd9d000` (RW `0x113000`); 2 AP guards | Wave 28D (`13/13` Unicorn Thumb-2 PASS) | `emulated` |
 | `ILCE-1M2` | `4.00` | `34023_06.2025100701` | `cpapp-b.bin` `96b41427958c1b41`, `appFw.so` `d04cc70b41382a14` | `wfm2_a1m2_cp_tramp_v1`: tramp `408/928 B` @ `0xcc80d0`, payload `2,864 B` @ `0xcfe000` (RW `0x118800`, flag `0x118ff0`); 0 AP guards (AP hooks pending) | CP-only opt-in (`13/13` Unicorn Thumb-2 PASS) | `emulated` |
 | `ZV-E10M2` | `1.02` | `33002_03.2025101101` | `cpapp-b.bin` `99a1d5ac2f1c873c`, `appFw.so` `bf000e13f33109cf` | `wfm2_e10m2_cp_tramp_v1`: tramp `408/1,616 B` @ `0xbc36b0`, payload `2,868 B` @ `0xc75000` (RW `0x116600`, flag `0x116df0`); 0 AP guards (AP hooks pending) | CP-only opt-in (`13/13` Unicorn Thumb-2 PASS) | `emulated` |
+| `ILCE-9M3` | `4.00` | `32005_07.2025101101` | `cpapp-b.bin` `5da0e9124aa927f2` | `wfm2_a9m3_cp_tramp_v1`: tramp `408/992 B` @ `0xccba20`, payload `2,864 B` @ `0xd01000` (RW `0x118800`, flag `0x118ff0`); 0 AP guards (AP hooks pending) | CP-only opt-in (`13/13` Unicorn Thumb-2 PASS) | `emulated` |
 
-> **Wave 28D / CP-only cross-port note:** The 9 cross-port bodies above (`ILCE-7CR`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILCE-6700`, `ILME-FX30`, `ILME-FX2`, `ILCE-1M2`, `ZV-E10M2`) are **CP-only opt-in (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`)** with guarded hooks; AP hooks/overlays are pending for those bodies. On `ILME-FX2 1.01`, confirm RW `0x113000..0x114000` stays unused on hardware before arming. On `ILCE-1M2 4.00` and `ZV-E10M2 1.02`, confirm RW pages `0x118000` (`0x118800`, flag `0x118ff0`) and `0x116000` (`0x116600`, flag `0x116df0`) respectively stay unused on hardware before arming. On `ZV-E1 2.02`, `wfm2_zve1_ap_guard_v1` guards `0x3bb7d1c` (4 B) which overlaps `maximapple.histogram-level-overlay`'s write at `0x3bb7d1f` (read-only guard vs write, not a write collision). Sources live under `src/zve1_ap/` (Wave 28A) and `src/crossport/` (Wave 28D).
+> **Wave 28D / CP-only cross-port note:** The 10 cross-port bodies above (`ILCE-7CR`, `ILCE-7SM3`, `ILME-FX3`, `ILME-FX3A`, `ILCE-6700`, `ILME-FX30`, `ILME-FX2`, `ILCE-1M2`, `ZV-E10M2`, `ILCE-9M3`) are **CP-only opt-in (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`)** with guarded hooks; AP hooks/overlays are pending for those bodies. On `ILME-FX2 1.01`, confirm RW `0x113000..0x114000` stays unused on hardware before arming. On `ILCE-1M2 4.00`, `ZV-E10M2 1.02`, and `ILCE-9M3 4.00`, confirm RW pages `0x118000` (`0x118800`, flag `0x118ff0`), `0x116000` (`0x116600`, flag `0x116df0`), and `0x118000` (`0x118800`, flag `0x118ff0`) respectively stay unused on hardware before arming. On `ZV-E1 2.02`, `wfm2_zve1_ap_guard_v1` guards `0x3bb7d1c` (4 B) which overlaps `maximapple.histogram-level-overlay`'s write at `0x3bb7d1f` (read-only guard vs write, not a write collision). Sources live under `src/zve1_ap/` (Wave 28A) and `src/crossport/` (Wave 28D).
 
 ### Why hooks are guarded (not armed) in static `alext/1`
 
@@ -90,6 +91,8 @@ Note: `ILCE-7RM5 4.00` and `ILCE-7CM2 2.01` currently have `coprocessor: null` i
 - `resources/wfm2_cp_ram_a1m2.bin` — 2,864 B, SHA-256 `6a125d8a2fecd0704cfd9ca29bba6bc3716519e805be48474596a9fd47a580ae` (`ILCE-1M2 4.00` CP payload @ `0xcfe000..0xcfeb30`)
 - `resources/wfm2_cp_tramp_zve10m2.bin` — 408 B, SHA-256 `655515456b18105da73d3f6f91cf5d039c25ef38e64594f96ccd31fc2de389b6` (opt-in `ZV-E10M2 1.02` CP trampoline @ `0xbc36b0..0xbc3848`)
 - `resources/wfm2_cp_ram_zve10m2.bin` — 2,868 B, SHA-256 `aa0452e8053e139d9672ff902bb4516f60efd2135a6e1589e93edccf7e68d56a` (`ZV-E10M2 1.02` CP payload @ `0xc75000..0xc75b34`)
+- `resources/wfm2_cp_tramp_a9m3.bin` — 408 B, SHA-256 `5466baa8aad31247ce220a31d251b3608d2200aca47069490b5b2dede4557656` (opt-in `ILCE-9M3 4.00` CP trampoline @ `0xccba20..0xccbbb8`)
+- `resources/wfm2_cp_ram_a9m3.bin` — 2,864 B, SHA-256 `5b38182d60ff0f9753cf704e2db20949a487ddd0300344de85d888e66b97f9c4` (`ILCE-9M3 4.00` CP payload @ `0xd01000..0xd01b30`)
 
 ## How to rebuild / re-check
 

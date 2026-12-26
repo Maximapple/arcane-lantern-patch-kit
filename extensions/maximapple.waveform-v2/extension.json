@@ -5,7 +5,7 @@
   "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
   "version": "1.1.0",
   "category": "display",
-  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 13/16 BIONZ XR bodies (ILCE-7M4, ILCE-7RM5, ILCE-7CM2, ZV-E1 with LCD-only AP payload source, plus 9 opt-in CP-only cross-ports).",
+  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 14/16 BIONZ XR bodies (ILCE-7M4, ILCE-7RM5, ILCE-7CM2, ZV-E1 with LCD-only AP payload source, plus 10 opt-in CP-only cross-ports).",
   "authors": [
     {
       "name": "Maximapple"
@@ -233,6 +233,18 @@
       "file": "resources/wfm2_cp_ram_zve10m2.bin",
       "type": "bin",
       "sha256": "aa0452e8053e139d9672ff902bb4516f60efd2135a6e1589e93edccf7e68d56a"
+    },
+    {
+      "name": "wfm2-cp-tramp-a9m3",
+      "file": "resources/wfm2_cp_tramp_a9m3.bin",
+      "type": "bin",
+      "sha256": "5466baa8aad31247ce220a31d251b3608d2200aca47069490b5b2dede4557656"
+    },
+    {
+      "name": "wfm2-cp-ram-a9m3",
+      "file": "resources/wfm2_cp_ram_a9m3.bin",
+      "type": "bin",
+      "sha256": "5b38182d60ff0f9753cf704e2db20949a487ddd0300344de85d888e66b97f9c4"
     }
   ],
   "targets": [
@@ -325,6 +337,13 @@
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
       "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/1,616 B @ 0xbc36b0 + payload 2,868 B @ 0xc75000 (RW 0x116600, unlock flag 0x116df0). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (AP hooks pending). Verify RW page 0x116000 unused on HW before arming."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/992 B @ 0xccba20..0xccbbb8 + payload 2,864 B @ 0xd01000..0xd01b30 (RW 0x118800, unlock flag 0x118ff0). 13/13 Unicorn Thumb-2 PASS (incl. warm end-to-end). 0 overlaps across 281 pr_c CP ops. 0 AP guards (AP hooks pending). Verify RW page 0x118000 unused on HW before arming."
     }
   ],
   "options": [
