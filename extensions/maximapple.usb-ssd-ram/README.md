@@ -48,6 +48,14 @@ node tools/alext/alext.mjs build extensions/maximapple.usb-ssd-ram --route ram -
 
 Copyright (C) 2026 Maximapple. Based on Erlla Method 19. GPL-3.0-only; see `LICENSE`.
 
-## Source
+## Source (`v1.1.0` — Stage-45+ Sync, Host Unit-Tested Only)
 
-Genuine reference `ILCE-1 4.00` sources live under `src/a1/`: `usb_ssd_ram_daemon.c`, `usb_ssd_ram_loader.c`, `usb_ssd_target.h`, and `build_usb_ssd_ram.py` (matching the 5-instruction `mcmn_drv_scsi_open` patch pattern shipped across all 16 targets).
+Genuine reference `ILCE-1 4.00` sources live under `src/a1/`: `usb_ssd_ram_daemon.c`, `usb_ssd_ram_loader.c`, `usb_ssd_target.h`, `build_usb_ssd_ram.py`, and `test_usb_ssd_ram_a1.py` (matching the 5-instruction `mcmn_drv_scsi_open` patch pattern shipped across all 16 targets).
+
+Synced to Stage-45+ hardening (**`OFFLINE-EMULATED ONLY — not yet tested on physical hardware` / `Host Unit-Tested Only`**):
+- **`STARTING_STATE` zero-write refusal:** classifies live RAM as `VERIFIED_STOCK`, `PRE_MODIFIED_FULL`, `PRE_MODIFIED_PARTIAL`, or `UNEXPECTED` and refuses any non-stock state with `OUTCOME: REFUSED_NON_STOCK_START` and zero writes.
+- **`SSD_IDENTITY` continuity:** captures disk `size_bytes`, exFAT `vbr_lba`, `vol_serial` (VBR `+0x64`), `vendor`, `model`, and `/sys/block/sda` devpath at arming; the 2 s hold loop performs zero block I/O during normal ticks (sysfs metadata only), and restores/tears down on change (`END_REASON: SSD_IDENTITY_CHANGED`).
+- **Sync `CHECKPOINT:` markers:** flushed via `fsync(fileno(stderr))` at `PRE_USB_HOST`, `PRE_RAM_PATCH`, `POST_RAM_PATCH`, `PRE_RECOVERY`, and `POST_RECOVERY`.
+- **Separated exit summary & recovery status:** logs `STARTING_STATE`, `END_REASON`, `RECOVERY_RAM`, `RECOVERY_USB`, `RECOVERY_STATUS` (`Verified` / `Failed` / `Unknown` / `Nothing to restore`), and `EXIT_CODE` (`5` = recovery failed, `6` = recovery unknown due to external modification).
+- **Separated loader vs daemon outcomes:** `usb_ssd_ram_loader.c` emits `OUTCOME: USB_SSD_DAEMON_STARTED` (while preserving `EINTR`-safe raw syscall `read`/`write`); only the daemon emits `OUTCOME: USB_SSD_RAM_ARMED`.
+- **Host recovery test:** run `pytest extensions/maximapple.usb-ssd-ram/src/a1/test_usb_ssd_ram_a1.py -v` (7 mock-`/proc/<pid>/mem` recovery scenarios + Stage-45 classification + loader checks).

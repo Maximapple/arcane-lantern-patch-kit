@@ -3,7 +3,7 @@
   "format": "alext/1",
   "id": "maximapple.usb-ssd-ram",
   "name": "USB-C SSD Recording (SCSI Open Patch, RAM-Only)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "category": "recording",
   "summary": "RAM-only 5-instruction libInfraMediaCommon.so mcmn_drv_scsi_open patch (/dev/sda, 1 MB DMA, V90 720 Mbps, SDXC) across all 16 BIONZ XR bodies (zero flash/mount/block writes).",
   "authors": [
