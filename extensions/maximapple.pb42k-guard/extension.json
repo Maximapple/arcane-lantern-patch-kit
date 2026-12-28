@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.pb42k-guard",
+  "name": "Stateless 4.2K Playback Guard",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Blocks in-camera playback of >4096x2560 clips in libmpr.so via a stateless 32-byte leaf cave across all 16 BIONZ XR bodies to avoid playback hangs.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Stateless leaf guard on ConvertLibSizeAndFrameRateToMprStreamProperty in libmpr.so",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Generalized cave placement disjoint from maximapple.xml3x2 across all 16 BIONZ XR bodies (ILCE-6700 placed at 0x64560..0x64580)."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e0c0..0x6e0e0 (disjoint from xml3x2 0x6e030..0x6e084) and hook 0x10a3e4 verified against stock libmpr.so (sha256 bf2bb4f92dbe...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6f4c0..0x6f4e0 (disjoint from xml3x2 0x6f430..0x6f484) and hook 0x10e810 verified against stock libmpr.so (sha256 a19209d3e40f...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x64560..0x64580 (disjoint from xml3x2 0x645b8..0x6460c) and hook 0xeae20 verified against stock libmpr.so (sha256 95756ae25a7c...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e2e0..0x6e300 (disjoint from xml3x2 0x6e260..0x6e2b4) and hook 0x10c958 verified against stock libmpr.so (sha256 4fb6d886c1ac...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e740..0x6e760 (disjoint from xml3x2 0x6e6c0..0x6e714) and hook 0x10c958 verified against stock libmpr.so (sha256 f6f8682705bf...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e240..0x6e260 (disjoint from xml3x2 0x6e1c0..0x6e214) and hook 0x10ccec verified against stock libmpr.so (sha256 1a7a80078288...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6a040..0x6a060 (disjoint from xml3x2 0x69fb8..0x6a00c) and hook 0x10cfdc verified against stock libmpr.so (sha256 ba1aa289a142...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e4c0..0x6e4e0 (disjoint from xml3x2 0x6e440..0x6e494) and hook 0x10d110 verified against stock libmpr.so (sha256 59ea134f5a40...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e0e0..0x6e100 (disjoint from xml3x2 0x6e060..0x6e0b4) and hook 0x10bd74 verified against stock libmpr.so (sha256 b06e09a6bccb...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6e740..0x6e760 (disjoint from xml3x2 0x6e6c0..0x6e714) and hook 0x10c94c verified against stock libmpr.so (sha256 c749bfaf0bf6...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6f200..0x6f220 (disjoint from xml3x2 0x6f180..0x6f1d4) and hook 0x10aea8 verified against stock libmpr.so (sha256 2ba4e927c2f9...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6ed40..0x6ed60 (disjoint from xml3x2 0x6ecc0..0x6ed14) and hook 0x10aea8 verified against stock libmpr.so (sha256 9aeef3b9edb3...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x6f200..0x6f220 (disjoint from xml3x2 0x6f180..0x6f1d4) and hook 0x10aea8 verified against stock libmpr.so (sha256 db4e1734f0f4...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0xdd500..0xdd520 (disjoint from xml3x2 0xdd470..0xdd4c4) and hook 0x1a2b84 verified against stock libmpr.so (sha256 f3c0e3c8c124...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x66f20..0x66f40 (disjoint from xml3x2 0x66ea0..0x66ef4) and hook 0xf4ecc verified against stock libmpr.so (sha256 8adab656b6ee...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "libmpr.so cave 0x67280..0x672a0 (disjoint from xml3x2 0x67208..0x6725c) and hook 0xf9270 verified against stock libmpr.so (sha256 e45dde41291c...) and Unicorn ARM64 emulated on 6 resolutions (3840x2160/2560, 4096x2160 pass; 4224x2816, 4097x2160, 3840x2561 return 0). Not yet run on a camera."
+    }
+  ]
+}
