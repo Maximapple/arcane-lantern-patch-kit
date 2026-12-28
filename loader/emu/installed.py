@@ -169,7 +169,7 @@ def staged():
 
 
 # ---------------------------------------------------------------------------------------------------------------- the trace rules (section 1)
-HOOK_PATHS = {"/tmp_wbshd/al.claim", "/tmp_wbshd/al.gate", "/tmp_wbshd/al.log", "/dev/null"}
+HOOK_PATHS = {"/tmp_wbshd/al.claim", "/tmp_wbshd/al.gate", "/tmp_wbshd/al.gate.tmp", "/tmp_wbshd/al.log", "/dev/null"}
 GATE_WRITES = {"/tmp_wbshd/al.lock", "/tmp_wbshd/al_report.tmp", "/tmp_wbshd/al.pass", "/proc/514/mem", "/proc/731/mem"}
 GATE_UNLINKS = {"/tmp_wbshd/al_report.tmp", "/tmp_wbshd/al.pass"}
 REMOVAL = {"/etc/ld.so.preload", "/etc/alboot/ctr", "/etc/alboot/algate", "/etc/alboot/owner.pub", "/etc/alboot/facts", "/etc/alboot/alhook.so", "/etc/alboot"}
@@ -216,7 +216,9 @@ def trace_problems(tr):
                 bad.append("%s writes %s" % (prog, path))
             elif ev == "unlink" and path not in HOOK_PATHS:
                 bad.append("%s deletes %s" % (prog, path))
-            elif ev in ("mount", "rename", "mkdir", "rmdir"):
+            elif ev in ("mount", "mkdir", "rmdir"):
+                bad.append("%s %s %s" % (prog, ev, f))
+            elif ev == "rename" and not (f.get("from") == "/tmp_wbshd/al.gate.tmp" and f.get("to") == "/tmp_wbshd/al.gate"):
                 bad.append("%s %s %s" % (prog, ev, f))
             elif ev == "exec" and f["path"].startswith("/tmp_wbshd/") and f["path"] != "/tmp_wbshd/al.gate":
                 bad.append("%s starts %s" % (prog, f["path"]))                # (the body's own programs: its fserr.sh's; the hook names none)

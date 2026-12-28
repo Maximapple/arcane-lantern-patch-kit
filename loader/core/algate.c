@@ -591,7 +591,9 @@ static int make_counter(const char *name)
 {
     i64 fd = sc(NR_openat, ctr, (i64)name, O_WRONLY | O_CREAT | O_EXCL, 0600, 0, 0);
     if (fd < 0) return 0;
+    if (sc(NR_fsync, fd, 0, 0, 0, 0, 0) < 0) { sys_close(fd); return 0; }
     sys_close(fd);
+    if (sc(NR_fsync, ctr, 0, 0, 0, 0, 0) < 0) return 0;
     return 1;
 }
 
@@ -1384,7 +1386,7 @@ static int cp_runs_undo(u32 n_runs, u32 m)
         slot += 2 * ll;
     }
     if (slot > cp_buflen) return 1;
-    for (u32 k = 0; k < n_runs; k++) {
+    for (u32 k = n_runs; k-- > 0;) {
         u32 ll = runs[k].ll;
         if (runs[k].module < m || !runs[k].wrote) continue;
         for (u32 j = 0; j < ll; j++) { cpbuf[runs[k].slot + j] = want[k][j]; cpbuf[runs[k].slot + ll + j] = 0xee; }

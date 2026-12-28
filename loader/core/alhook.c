@@ -30,17 +30,37 @@
 #endif
 #define CLAIM RUN_DIR "/al.claim"
 #define COPY RUN_DIR "/al.gate"
+#define COPY_TMP RUN_DIR "/al.gate.tmp"
 #define LOG RUN_DIR "/al.log"
 #define GATE FLASH_DIR "/algate"
 #define GATE_MAX (1024 * 1024)
+
+static i64 read_some(i64 fd, void *buf, u64 n)
+{
+    i64 r;
+    do { r = sys_read(fd, buf, n); } while (r == -EINTR);
+    return r;
+}
+
+static i64 write_all(i64 fd, const void *buf, u64 n)
+{
+    u64 done = 0;
+    while (done < n) {
+        i64 w = sys_write(fd, (const u8 *)buf + done, n - done);
+        if (w == -EINTR) continue;
+        if (w <= 0) return w < 0 ? w : -1;
+        done += (u64)w;
+    }
+    return (i64)done;
+}
 
 static void say(const char *a)
 {
     i64 fd = sys_open(LOG, O_WRONLY | O_CREAT | O_APPEND, 0600);
     if (fd < 0) return;
-    sys_write(fd, "hook: ", 6);
-    sys_write(fd, a, slen(a));
-    sys_write(fd, "\n", 1);
+    write_all(fd, "hook: ", 6);
+    write_all(fd, a, slen(a));
+    write_all(fd, "\n", 1);
     sys_close(fd);
 }
 
@@ -51,7 +71,7 @@ static void end(void)
     for (;;) { }
 }
 
-/* Copy the gate to the RAM disk, hashing what is written. 1 when the copy is complete and is this build's gate. */
+/* Copy the gate to the RAM disk, hashing what is written, then rename into place. 1 when the copy is complete and is this build's gate. */
 static int copy_gate(void)
 {
     static u8 blk[4096];
@@ -60,31 +80,40 @@ static int copy_gate(void)
     u64 total = 0;
     i64 in = sys_open(GATE, O_RDONLY, 0);
     if (in < 0) { say("the gate is not on flash; nothing started"); return 0; }
-    i64 out = sys_open(COPY, O_WRONLY | O_CREAT | O_EXCL, 0700);
+    i64 out = sys_open(COPY_TMP, O_WRONLY | O_CREAT | O_EXCL, 0700);
     if (out < 0) {
-        /* A copy is there already: this is a second start in one battery session, which the claim should have made impossible. The
-         * gate is started all the same, if the copy is this build's: it finds its lock taken and removes the loader (Rule D). */
         sys_close(in);
-        if (sha_file(COPY, GATE_MAX, got) == (i64)AL_GATE_SIZE && same(got, al_gate_sha256, 32)) return 1;
-        say("a copy of the gate is on the RAM disk and is not this build's (or is still being written); nothing started");
+        if (out == -EEXIST) {
+            /* A copy or staging file is there already: this is a second start in one battery session, which the claim should have
+             * made impossible. Start the gate if the final copy is this build's: it finds its lock taken and removes the loader (Rule D). */
+            if (sha_file(COPY, GATE_MAX, got) == (i64)AL_GATE_SIZE && same(got, al_gate_sha256, 32)) return 1;
+            say("a copy of the gate is on the RAM disk and is not this build's (or is still being written); nothing started");
+            return 0;
+        }
+        say("the gate could not be staged on the RAM disk; nothing started");
         return 0;
     }
     sha_init(&s);
     for (;;) {
-        i64 r = sys_read(in, blk, sizeof blk);
+        i64 r = read_some(in, blk, sizeof blk);
         if (r < 0) { total = GATE_MAX + 1; break; }
         if (r == 0) break;
         total += (u64)r;
         if (total > GATE_MAX) break;
         sha_add(&s, blk, (u64)r);
-        if (sys_write(out, blk, (u64)r) != r) { total = GATE_MAX + 1; break; }
+        if (write_all(out, blk, (u64)r) != r) { total = GATE_MAX + 1; break; }
     }
     sys_close(in);
     sys_close(out);
     sha_end(&s, got);
     if (total != AL_GATE_SIZE || !same(got, al_gate_sha256, 32)) {
-        sys_unlink(COPY);
+        sys_unlink(COPY_TMP);
         say("the gate on flash is not this build's; nothing started");
+        return 0;
+    }
+    if (sc(NR_renameat, AT_FDCWD, (i64)COPY_TMP, AT_FDCWD, (i64)COPY, 0, 0) < 0) {
+        sys_unlink(COPY_TMP);
+        say("the staged gate could not be moved into place; nothing started");
         return 0;
     }
     return 1;
@@ -119,5 +148,8 @@ __attribute__((constructor)) static void alhook(void)
         if (sc(NR_clone, SIGCHLD, 0, 0, 0, 0, 0) == 0) starter();
         end();
     }
-    if (pid > 0) sc(NR_wait4, pid, 0, 0, 0, 0, 0);
+    if (pid > 0) {
+        i64 w;
+        do { w = sc(NR_wait4, pid, 0, 0, 0, 0, 0); } while (w == -EINTR);
+    }
 }

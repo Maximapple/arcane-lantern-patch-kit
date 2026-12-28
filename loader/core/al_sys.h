@@ -42,6 +42,7 @@
 #define O_APPEND 02000
 #define O_DIRECTORY 040000          /* AArch64 */
 #define SIGCHLD 17
+#define EINTR 4
 #define EEXIST 17
 
 /* Always inline: every call site then holds its own constant system-call number, which build.py reads back from the built file. */
@@ -101,7 +102,8 @@ __attribute__((unused)) static i64 sha_file(const char *path, u64 cap, u8 out[32
     i64 fd = sys_open(path, O_RDONLY, 0), r;
     if (fd < 0) return -1;
     sha_init(&s);
-    while ((r = sys_read(fd, blk, sizeof blk)) > 0) {
+    while ((r = sys_read(fd, blk, sizeof blk)) > 0 || r == -EINTR) {
+        if (r < 0) continue;
         if (s.total + (u64)r > cap) { sys_close(fd); return -1; }
         sha_add(&s, blk, (u64)r);
     }

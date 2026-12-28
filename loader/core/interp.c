@@ -276,6 +276,7 @@ int al_apply_module(const struct alb_view *v, const u8 *file, u32 k, const struc
     if (!res->to_do) return guards_hold ? AL_ALREADY : AL_GUARD;          /* every place done: checks not asked; a pointer still asked (PTR CHECK) */
     if (!guards_hold) return AL_GUARD;
     if (!checks_hold) return AL_CHECK;
+    if (res->to_do > JOURNAL) return AL_UNSUPPORTED;
     if (h->before_write && h->before_write(h->ctx)) return AL_HOST;
 
     /* 2. write */
