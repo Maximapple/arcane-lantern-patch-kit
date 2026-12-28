@@ -176,7 +176,7 @@ class Tables:
     def mp19(self, step):
         """Level 19: {area: [(offset, kind, stock, new)]} for av-cam.bin and libmpr.so; the av-cam window (first, bytes)."""
         t = self.text("expected_mp_%s.h" % step)
-        need('#define MP_DESIGN "%s"' % step in t, "%s: the table names another step" % step)
+        need(re.search(r'^#define MP_DESIGN "%s(?: \(build [0-9a-f]+\))?"$' % re.escape(step), t, re.M), "%s: the table names another step" % step)
         first = int(re.search(r"#define MP_AV_FIRST (0x[0-9a-f]+)UL", t).group(1), 16)
         nbytes = int(re.search(r"#define MP_AV_BYTES (0x[0-9a-f]+)UL", t).group(1), 16)
         av_t, lm_t = t.split("mp_lm[]")
@@ -630,6 +630,15 @@ LAYOUTS = {"a7iv": {"row_bytes": 0x80, "columns": 20, "row_ptrs": (), "text_at":
                    "fn_zero": (0x38, 0x70, 0x78), "value_at": 0x40, "leaf_columns": 9, "leaf_cols_at": 0x2B, "leaf_count_at": 0x34,
                    "dmmap": False, "shift": -0x20, "takeover": True,
                    "leaf_relocated": (0x38, 0x50, 0x58, 0x60, 0x68, 0x88), "page_guards": ((0x00, 16), (0x10, 16), (0x38, 12), (0x48, 8))},
+           "a1": {"row_bytes": 0xB0, "columns": 17, "row_ptrs": (0x50, 0x90), "cond_at": 0x50, "inhibit_at": 0x90,
+                  "text_at": 0x04, "help_at": 0x0C, "cols_at": 0x1C, "alias": False,
+                  "fn_zero": (0x50, 0x68, 0x90, 0x98), "value_at": 0x58, "leaf_columns": 17, "leaf_count_at": 0x50,
+                  "dmmap": False, "shift": 0, "page_count_offs": (0x5C,), "page_kids_at": 0x68,
+                  "page_guards": ((0x00, 16), (0x10, 16), (0x3A, 16), (0x4A, 18))},
+           "a1m2": {"row_bytes": 0xB8, "columns": 19, "row_ptrs": (0x58, 0x98), "cond_at": 0x58, "inhibit_at": 0x98,
+                    "text_at": 0x04, "help_at": 0x0C, "cols_at": 0x1C, "alias": False,
+                    "fn_zero": (0x58, 0x70, 0x98, 0xA0), "value_at": 0x60, "leaf_columns": 19, "leaf_count_at": 0x54,
+                    "dmmap": False, "shift": 0},
            # "fx6": the FX6's branch (a menu framework of its own): rows of 0x88 (option +0, text +4, help +0xc, one byte per product
            # column from +0x24, predicate +0x30, value +0x38, property +0x3c, guide +0x40, availability +0x70), leaves of 0xe0 (title +0,
            # help +4, columns +0x34, row count +0x3c, rows +0x40, functions from +0x68: predicate, value, set, two value reads, an action
@@ -1036,7 +1045,7 @@ def pool(body, F, files, tables, title="Open Gate"):
             "#define ROWS_OFF 0x%xUL" % it["rows_off"], "#define DESCLEN %dU" % it["desc_len"]]
     if not sub:
         out += ["#define LEAF_ROWS_AT 0x%xUL" % (0x58 + lay["shift"]), "#define LEAF_FN_AT 0x%xUL" % (0x70 + lay["shift"]),
-                "#define PAGE_KIDS_AT 0x%xUL" % (0x70 + lay["shift"])]
+                "#define PAGE_KIDS_AT 0x%xUL" % lay.get("page_kids_at", 0x70 + lay["shift"])]
         need(it["desc_len"] == 0xC0 + lay["shift"], "the descriptor's length is not that of the %s layout" % a["layout"])
     else:
         # the FX6's branch: the sub-page record {id, title, count, 0, children}, its full child list copied into the data page with the
@@ -1233,8 +1242,9 @@ def module_header(body, files, image, sym):
     pva = page + 0x20
     need(e.relative(pva) == a["page_vis_old"], "the page's visibility function is not the one the body file names")
     need(files.u32(page + a["page_count_off"]) == a["page_count0"], "the page's child count is not the body file's")
-    need(a["page_count_off"] in (0x60 + sh, 0x64 + sh), "the page's child count is at +0x60 or +0x64 (with the layout's shift)")
-    need(not any(files.at(page + 0x70 + sh + 16 * a["page_count0"], 16)), "the page's next child slot is not free")
+    need(a["page_count_off"] in lay.get("page_count_offs", (0x60 + sh, 0x64 + sh)),
+         "the page's child count is not at the layout's offset")
+    need(not any(files.at(page + lay.get("page_kids_at", 0x70 + sh) + 16 * a["page_count0"], 16)), "the page's next child slot is not free")
     for x in s0 + ds:
         need(not rel & set(range(x["off"], x["off"] + len(x["stock"]))), "a guard or site is relocated: %#x" % x["off"])
     return {"lib": "appFw.so", "s0": s0, "ds": ds, "trees": [], "block": image,

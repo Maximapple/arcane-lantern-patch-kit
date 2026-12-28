@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+#
+# The Open Gate menu's places in the A1 4.00 (ILCE-1). Every address is checked against the camera's own files when the block is
+# built (src/ogmenu.py): the code at a function, the record at a table, the symbol in libmpr.so.
+# Layout "a1": rows of 0xb0 with no alias word and 17 u16 product columns (+0x1c); leaves of 0xc0 with 17 columns and row count at
+# +0x50; page record with 17 columns, child count at +0x5c, children pointer at +0x68; no {D, M} / {M, D} maps (menu id = data index).
+# appFw.so: first segment address = file offset; second segment address = file offset + data_delta.
+
+model = "ILCE-1"
+firmware = "4.00"
+magic = 0x3141474f                      # the block's first word ("OGA1")
+design = { ntsc = "ogmenu_a1_v1", pal = "ogmenu_pal_a1_v1" }
+
+[appfw]
+data_delta = 0x10000
+dlsym = 0x1362720
+system_mode = 0x2438c0c
+file_format = 0x724ee58
+page = 0x4f2a6b8
+page_menu_id = 35
+page_count0 = 36
+page_count_off = 0x5c
+page_vis_old = 0x19142c0
+row_template = 0x4f6da78
+off_text = 0x200a00f
+column = 3
+layout = "a1"
+
+[appfw.dialog]
+site = 0x17cc0b0
+target_old = 0x17cbf7c
+target_new = 0x17cc028
+
+[appfw.containers]
+leaf = 0x6a41758
+opt = 0x6a41668
+om = 0x6a41728
+dg = 0x6a416f8
+
+[appfw.inserters]
+leaf = 0x19429d8
+opt = 0x1942c2c
+om = 0x194357c
+dg = 0x19437d0
+
+[appfw.custom_key]
+base = 0x36ff488
+hdr = 0x37546d8
+count = 0x37546e0
+g0 = 0x36ff498
+g0_name = 0x200606e
+ev_on = 0x21600d1
+ev_off = 0x21600d2
+ev_old = 228
+event_map = 0x6a417e8
+tabs = 6
+item_bytes = 0xf4
+ref_slot = 2
+ref_index = 0x3da
+ref_columns = [1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0]
+g0_slots = 22
+hdr_id = 0x38
+count_min = 4
+count_max = 8
+
+[appfw.item]
+data_index = 0x700
+menu_id = 0x700
+option0 = 5600
+group = 0
+screen = 0x2d2
+key_screen = 0xc1
+modal = 0x0101
+no_setting = 0x308a
+guide = 0x405d
+desc_b8 = [0x405d, 0x968]
+desc_off = 0x400
+rows_off = 0x500
+desc_len = 0xc0
+
+[appfw.rec_frame_rate]
+# Sony's own Rec Frame Rate items, one for each File Format (5..11): in Movie the item takes no choice while the one shown is greyed
+formats = [5, 6, 7, 8, 9, 10, 11]
+items = [[0x18add48, 0x19042ec], [0x18ade28, 0x1904164], [0x18adf08, 0x1903f6c], [0x18adfe8, 0x1903d74],
+         [0x18ae0c8, 0x1903bec], [0x18ae1a8, 0x1903a64], [0x18ae288, 0x19038a4]]
+
+[appfw.ntsc_pal]
+place = 0x7219288
+ntsc = [107, 4401, 4401]
+pal = [107, 4402, 4402]
+
+[appfw.settings]                        # Sony's settings by name (src/steps.py): frame rate, S&Q, Super 35, camera mode
+names = 0x4d2c3c0
+types = 0x3a5bf80
+ranges = 0x3a8e640
+records = 0x4c65f08
+record_bytes = 48
+kept = 8                                # the person's own choice is this many bytes after the value in use
+
+[appfw.steps]                           # the steps of Sony's the block stands in for (menu.c og_run_*): function tables
+mode = 0x5021600
+format = 0x502b068
+rec = 0x502b108
+crop = 0x50262e8                        # Super 35: this body can crop its sensor in the modes the states are made for
+mode_to = 0xf5c0                        # the field of a mode step that holds the mode it enters (steps.py)
+mode_new = 0x2c4a0d0                    # makes a mode step: steps.py holds mode_to to it, and the emulator runs it
+raw_out = 0x15de668                     # where Sony asks whether RAW goes out to a recorder (steps.py _raw): then the item is Off
+rec_new = 0x2c20ee8                     # makes a rec step, an object of rec_bytes; rec_made: one place where Sony makes one
+rec_bytes = 0x330
+rec_made = 0x2c21148
+
+[libobj]
+inst = 0x170b18
+mktext = 0x120148
+impl = 0x2d2168
+
+[coprocessor]
+imager = 0x13399e0                      # the sensor control object: +0x684 the drive-parameter object, +0x15c its records
+ctrl_drvparam = 0x684
+rec = 0x15c
+lo = 0x108000
+hi = 0x10000000
+buffer_phys = [0x400000000, 0x500000000]
+
+[avcam]
+phys = 0x401000000
+
+[libmpr]
+symbol = "_ZN3mpr4EditEPv"              # defined in libmpr.so only: finds its load base
+
+[tables]                                # the A1 open gate test kit's step tables (helper folder)
+screen = "lcdratio32_a1_v1"             # S16: the 4:3 panels show the 3:2 picture at its true shape (the kit's default apply)
+
+# Ported from the A1 open gate test kit (kit 0.14): L5 (ogsq_a1_v5), L16 (outsz2560_a1_v1), M19 (ogfile2560_hs_s_a1_v3, strict
+# superset of L19 v2 adding 29.97p), J19 (ogfilesi2560_a1_v2, strict superset of I19 v1 adding 29.97p), and S16 (lcdratio32_a1_v1).
+# Over USB, kit 0.13 (L5, L16, L19 v2, I19 v1, S16, C19) recorded a clean 3840 x 2560 clip at 23.98p on an A1 (issue 2 of that kit).
+# 29.97p (M19 v3 / J19 v2) and 25p (PAL) have not run on a camera yet.
+# H19 (ogfile2560r60_a1_v1, 60p/50p) is omitted: it leaves XAVC HS 4K 4:2:2 10-bit unpatched (does not record properly with open gate
+# applied), and menu.c gates File Format and frame rate rather than Record Setting (4:2:0 vs 4:2:2).
+# No ddxbase, clipinfo, or zafrec step exists in the A1 USB kit yet.
+# Status of this menu module: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+[families.ntsc]
+mode = 0x8c0
+more = [0x820, 0x2820, 0x28c0]          # all four modes in ogsq_a1_v5's rec_modes
+states = [
+  { name = "Off" },
+  { name = "4K 3:2", label = "4K 3:2 (24/30p)", l5 = "ogsq_a1_v5", l16 = "outsz2560_a1_v1", l19 = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P", "30P"], "XAVC S-I 4K" = ["24P", "30P"] } },
+]
+
+[families.pal]
+mode = 0x820
+more = [0x8c0, 0x2820, 0x28c0]
+states = [
+  { name = "Off" },
+  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_a1_v5", l16 = "outsz2560_a1_v1", l19 = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2"], takes = { "XAVC S 4K" = ["25P"], "XAVC S-I 4K" = ["25P"] } },
+]
