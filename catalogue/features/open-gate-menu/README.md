@@ -33,6 +33,7 @@ An Open Gate item in the camera's own movie menu: choose Off, or a size that rec
 | A6700 2.00 | Movie Settings | 4K 3:2 (24/30p), 5.7K 3:2 (24p), HD from 6K (60p) | 4K 3:2 (25/50p), 5.7K 3:2 (25p), HD from 6K (50p) |
 | ZV-E10 II 1.02 | Movie Settings | 4K 3:2 (24p), 5.7K 3:2 (24p) | 4K 3:2 (25p), 5.7K 3:2 (25p) |
 | FX6 6.02 | Project › Rec Format, listed last | 4K 3:2 (24p), 4K 3:2 Dist.Off (24p) | no such setting: Frequency 23.98 only |
+| A1 4.00, A1 II 4.00 | Movie Settings | 4K 3:2 (24/30p) | 4K 3:2 (25p) |
 
 **The rates in a size's name are the only ones it takes.** 24p, 30p and 60p are Sony's 23.98, 29.97 and 59.94. **XAVC S 4K takes every size,
 at every rate in its name**, except the A7R V's 60p and 50p and the two Full HD ones. The other formats take less:
@@ -40,7 +41,7 @@ at every rate in its name**, except the A7R V's 60p and 50p and the two Full HD 
 | File Format | Sizes |
 |---|---|
 | XAVC HS 4K | the sizes with 24p in the name, at 24p only: Sony's menu has no 25p or 30p in this format. Also 50p on the FX30 and A6700. And the A7R V's 60p and 50p, which take this format only. FX30: change to this format in stills mode only (below) |
-| XAVC S-I 4K (needs a V90 card) | 4K 3:2 on the A7 IV, A7C II, FX2, A7R V, A7CR, ZV-E1, FX3, FX3A, FX30 and A6700; also 5.7K 3:2 on the A7 IV, A7C II, FX2 and A6700; and 4.2K 3:2 on the ZV-E1. At 24p, 25p and 30p, not faster. The 300M sizes do not take it. Not on the A7S III and ZV-E10 II |
+| XAVC S-I 4K (needs a V90 card) | 4K 3:2 on the A7 IV, A7C II, FX2, A7R V, A7CR, ZV-E1, FX3, FX3A, FX30, A6700, A1 and A1 II; also 5.7K 3:2 on the A7 IV, A7C II, FX2 and A6700; and 4.2K 3:2 on the ZV-E1. At 24p, 25p and 30p, not faster. The 300M sizes do not take it. Not on the A7S III and ZV-E10 II |
 | XAVC S HD | HD 10-bit at 100p, with Record Setting on 100M; HD from 6K at 60p, on PAL at 50p, with any Record Setting |
 | the FX6's Codec | XAVC-I or XAVC-L, 3840x2160, scan mode FF, S&Q Motion and Proxy Rec off |
 
@@ -405,6 +406,7 @@ a second try froze the player until the battery was out.
 | ZV-E1 | 4K 3:2 300M, 4K 16:9 300M | as 4K 3:2: `avdec32`; for the 16:9 one none | one ZV-E1 from this menu: short clips of both play, with sound, from a V90 card (djnfix, issue 56) |
 | all others | 4.2K, 5K, 6.9K | none | **do not play them in the camera**: a tester's ZV-E1 could not show its 4.2K clips, and a repeat hung it. Another's froze at the first try until the battery was out (djnfix, issue 56) |
 | FX6 | 4K 3:2 | none | nobody has tried: play them on a computer |
+| A1, A1 II | 4K 3:2 | none | OFFLINE-EMULATED ONLY — not yet tested on physical hardware: play them on a computer |
 
 - `play57` changes one word of `libmpr.so`, so that a 5760-pixel-wide clip gets the decoder's 8K type. `play57end` changes three
   instructions of the camera's running kernel image (av-cam), so that one late picture at the end of a clip is not an error.
@@ -669,6 +671,8 @@ word of the data page, compiled only for a body that asks. On
 grlessa's FX30 it cured the pages (issue 40): the delay is gone, the item is as quick as Sony's own menu, and a choice takes at
 the first press. On turbojosh22's it "responds right away, like Sony's own items" (issue 44). So the reads were what made it slow there. No A6700 has tried the half minute yet. `loader/DESIGN.md` sections
 33.2 and 47.1 have the details.
+
+A1 4.00 and A1 II 4.00 menu modules are **OFFLINE-EMULATED ONLY — not yet tested on physical hardware** (4K 3:2 at 24/30p NTSC and 25p PAL; H19 50p/60p omitted pending 4:2:2 10-bit coverage; `zafrec`, `clipinfo` and `ddxbase` are not yet ported to these menu modules).
 
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
