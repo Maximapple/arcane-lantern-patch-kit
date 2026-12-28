@@ -23,6 +23,33 @@ Places a stateless 8-instruction (32-byte) leaf cave in `libmpr.so`'s `.rela.dyn
 | ZV-E10M2 1.02 | `0x66f20..0x66f40` | `0x66ea0..0x66ef4` | `0xf4ecc` |
 | ZV-E1 2.02 | `0x67280..0x672a0` | `0x67208..0x6725c` | `0xf9270` |
 
+## Loader-Slot / `.got.plt` Feasibility Proof
+
+The `.rela.dyn` cave version is kept untouched because of two Core API 4 loader blockers, even though a clean indirect pointer slot exists on every body:
+
+- **Indirect slot exists (16/16 bodies):** `_ZN16XavcsMovieReader45ConvertLibSizeAndFrameRateToMprStreamPropertyEjjN10libXavcMp414VideoFrameRateEN3mpr8ScanModeE` has `direct = 0` and exactly 1 `.plt` caller across all 16 bodies. Its `R_AARCH64_JUMP_SLOT` `.got.plt` entry lies strictly past `PT_GNU_RELRO` (writable RW memory) on every body (for example: ZV-E1 2.02 `got = 0x2e1328`, `relro_end = 0x2e1000`, `init = 0x732b0`, `plt = 0x73920`, caller `0xff5b8`, `fn = 0xf9270`).
+- **Blocker 1 (`policy_app_files`):** `loader/core/policy.h` compiles `policy_app_files[] = { "appFw.so", ".code", ".data" }`, so `libmpr.so` is not permitted in `space: "app"` by `algate` (neither `.rela.dyn` nor `.got.plt` `op: "ptr"`).
+- **Blocker 2 (lazy binding):** `DT_BIND_NOW`, `DF_BIND_NOW`, and `DF_1_NOW` are all `0` across all 16 `libmpr.so` binaries. Under lazy binding, `.got.plt` holds `libmpr_base + plt[0]` before first playback and `libmpr_base + fn` afterwards; a single static `op: "ptr"` cannot match both states without knowing bind timing.
+
+| Body | `fn` | `.got.plt` | `PT_GNU_RELRO` end | `plt[0]` init | PLT caller |
+|---|---|---|---|---|---|
+| ILCE-1 4.00 | `0x10a3e4` | `0x2fd340` | `0x2fd000` | `0x7a930` | `0x110718` |
+| ILCE-1M2 4.00 | `0x10e810` | `0x303350` | `0x303000` | `0x7c020` | `0x115294` |
+| ILCE-6700 2.00 | `0xeae20` | `0x2aa2e0` | `0x2aa000` | `0x6f3f0` | `0xf1304` |
+| ILCE-7CM2 2.01 | `0x10c958` | `0x2fe358` | `0x2fe000` | `0x7b0a0` | `0x1133d4` |
+| ILCE-7CR 2.01 | `0x10c958` | `0x2fe358` | `0x2fe000` | `0x7b0a0` | `0x1133d4` |
+| ILCE-7M4 6.02 | `0x10ccec` | `0x303350` | `0x303000` | `0x7b060` | `0x1142e0` |
+| ILCE-7RM5 4.00 | `0x10cfdc` | `0x301358` | `0x301000` | `0x7b300` | `0x113a50` |
+| ILCE-7SM3 5.01 | `0x10d110` | `0x304358` | `0x304000` | `0x7b300` | `0x114704` |
+| ILCE-9M3 4.00 | `0x10bd74` | `0x2fe340` | `0x2fe000` | `0x7a940` | `0x112150` |
+| ILME-FX2 1.01 | `0x10c94c` | `0x2fe358` | `0x2fe000` | `0x7b0a0` | `0x1133d0` |
+| ILME-FX30 6.01 | `0x10aea8` | `0x2fb320` | `0x2fb000` | `0x7b700` | `0x112590` |
+| ILME-FX3 7.02 | `0x10aea8` | `0x2fb320` | `0x2fb000` | `0x7b700` | `0x112590` |
+| ILME-FX3A 2.02 | `0x10aea8` | `0x2fb320` | `0x2fb000` | `0x7b700` | `0x112590` |
+| ILME-FX6 6.02 | `0x1a2b84` | `0x1093c88` | `0x1092000` | `0xec5b0` | `0x1a8644` |
+| ZV-E10M2 1.02 | `0xf4ecc` | `0x2d6320` | `0x2d6000` | `0x72a40` | `0xfb388` |
+| ZV-E1 2.02 | `0xf9270` | `0x2e1328` | `0x2e1000` | `0x732b0` | `0xff5b8` |
+
 ## Regenerate & Emulate
 
 ```bash
