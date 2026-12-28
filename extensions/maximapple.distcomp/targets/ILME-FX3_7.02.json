@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX3",
+  "firmware": "7.02",
+  "version_txt": "39180_21.2025122503",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "distcomp",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3f8d34",
+          "bytes": "18bf012001e0caf1e8f545f63641c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3f8d4c",
+          "bytes": "01f00f01022908d0012904d006e004a0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3f91e8",
+          "bytes": "49f8010045f6364009eb0108c0f24310"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3f91fc",
+          "bytes": "28b30121b1eb101f1ed0000902281ed1"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3fa058",
+          "bytes": "026533a801a9e7f135f545f63641c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x3fa070",
+          "bytes": "0122b2eb111f08d00909022901d00128"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3f8d44",
+          "old": "431191f8",
+          "new": "43114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3f8d48",
+          "old": "b71069b1",
+          "new": "110169b1"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3f91f8",
+          "old": "90f8b700",
+          "new": "4ff01100"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3fa068",
+          "old": "431191f8",
+          "new": "43114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x3fa06c",
+          "old": "b71031b1",
+          "new": "110131b1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "distcomp",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4a16ec",
+          "bytes": "18bf012001e05af2c4f046f23871c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4a1704",
+          "bytes": "01f00f01022908d0012904d006e004a0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4a1bfc",
+          "bytes": "4af8010046f238700aeb0108c0f29910"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4a1c10",
+          "bytes": "98b10121b1eb101f0cd0000902280cd1"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4a2a94",
+          "bytes": "03562aa802a978f25af646f23871c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4a2aac",
+          "bytes": "0122b2eb111f09d00909022901d00128"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4a16fc",
+          "old": "991191f8",
+          "new": "99114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4a1700",
+          "old": "b71069b1",
+          "new": "110169b1"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4a1c0c",
+          "old": "90f8b700",
+          "new": "4ff01100"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4a2aa4",
+          "old": "991191f8",
+          "new": "99114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4a2aa8",
+          "old": "b71031b1",
+          "new": "110131b1"
+        }
+      ]
+    }
+  ]
+}
