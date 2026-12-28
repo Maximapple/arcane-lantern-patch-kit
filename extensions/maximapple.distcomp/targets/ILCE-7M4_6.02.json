@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7M4",
+  "firmware": "6.02",
+  "version_txt": "30181_18.2026041801",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "distcomp",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x421e7c",
+          "bytes": "18bf012001e0ecf1a9f64cf6a811c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x421e94",
+          "bytes": "01f00f01022908d0012904d006e004a0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x422330",
+          "bytes": "542149f801004cf6a81009eb0108c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x422348",
+          "bytes": "0121b1eb101f1ed0000902281ed10120"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x423204",
+          "bytes": "035628a801a909f20cf54cf6a811c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x42321c",
+          "bytes": "0122b2eb111f09d00909022901d00128"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x421e8c",
+          "old": "431191f8",
+          "new": "43114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x421e90",
+          "old": "b71069b1",
+          "new": "110169b1"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x422340",
+          "old": "431090f8",
+          "new": "43104ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x422344",
+          "old": "b70028b3",
+          "new": "110028b3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x423214",
+          "old": "431191f8",
+          "new": "43114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x423218",
+          "old": "b71031b1",
+          "new": "110131b1"
+        }
+      ]
+    }
+  ]
+}

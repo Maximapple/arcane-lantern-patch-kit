@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX2",
+  "firmware": "1.01",
+  "version_txt": "45002_02.2025101101",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "distcomp",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4f5290",
+          "bytes": "18bf012001e0bcf29ef646f2d821c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4f52a8",
+          "bytes": "01f00f01022908d0012904d006e004a0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4f57a0",
+          "bytes": "4af8010046f2d8200aeb0108c0f28f10"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4f57b4",
+          "bytes": "98b10121b1eb101f0cd0000902280cd1"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4f653c",
+          "bytes": "14302044ddf270f246f2d821c0f28f11"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4f6550",
+          "bytes": "31b10122b2eb111f09d00909022901d0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4f52a0",
+          "old": "8f1191f8",
+          "new": "8f114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4f52a4",
+          "old": "b71069b1",
+          "new": "110169b1"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4f57b0",
+          "old": "90f8b700",
+          "new": "4ff01100"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4f654c",
+          "old": "91f8b710",
+          "new": "4ff01101"
+        }
+      ]
+    }
+  ]
+}

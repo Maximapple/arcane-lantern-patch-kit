@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILCE-7RM5",
+  "firmware": "4.00",
+  "version_txt": "31180_08.2025103103",
+  "core_api_min": 4,
+  "modules": [
+    {
+      "name": "distcomp",
+      "kind": "patchset",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x490e3c",
+          "bytes": "18bf012001e058f207f445f69451c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x490e54",
+          "bytes": "01f00f01022908d0012904d006e004a0"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4912f0",
+          "bytes": "440149f8010045f6945009eb0108c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x491308",
+          "bytes": "0121b1eb101f1ed0000902281ed10120"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4921c4",
+          "bytes": "035628a801a975f2e1f445f69451c0f2"
+        },
+        {
+          "op": "guard",
+          "space": "cp",
+          "addr": "0x4921dc",
+          "bytes": "0122b2eb111f09d00909022901d00128"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x490e4c",
+          "old": "911191f8",
+          "new": "91114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x490e50",
+          "old": "b71069b1",
+          "new": "110169b1"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x491300",
+          "old": "911090f8",
+          "new": "91104ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x491304",
+          "old": "b70028b3",
+          "new": "110028b3"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4921d4",
+          "old": "911191f8",
+          "new": "91114ff0"
+        },
+        {
+          "op": "write",
+          "space": "cp",
+          "addr": "0x4921d8",
+          "old": "b71031b1",
+          "new": "110131b1"
+        }
+      ]
+    }
+  ]
+}
