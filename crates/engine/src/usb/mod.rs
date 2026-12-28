@@ -24,6 +24,8 @@ pub mod libusb0;
 pub mod modelinfo;
 pub mod msc;
 pub mod native;
+#[cfg(any(windows, test))]
+pub(crate) mod pnputil;
 pub mod ptp;
 #[cfg(windows)]
 pub mod winsetup;

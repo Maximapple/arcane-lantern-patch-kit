@@ -859,23 +859,7 @@ pub fn install_with(dir: &Path, ids: &[DriverId], replace: bool) -> Result<Strin
 /// The driver store's names (oemNN.inf) of every package of ours.
 pub fn installed_packages() -> Result<Vec<String>, Error> {
     let (_, text) = pnputil(&["/enum-drivers"])?;
-    let mut found = Vec::new();
-    let mut published: Option<String> = None;
-    for line in text.lines() {
-        let (key, value) = match line.split_once(':') {
-            Some((k, v)) => (k.trim(), v.trim()),
-            None => continue,
-        };
-        if key.eq_ignore_ascii_case("Published Name") {
-            published = Some(value.to_string());
-        } else if key.eq_ignore_ascii_case("Original Name") && value.eq_ignore_ascii_case(INF_NAME)
-        {
-            if let Some(p) = published.take() {
-                found.push(p);
-            }
-        }
-    }
-    Ok(found)
+    Ok(super::pnputil::parse_enum_drivers(&text, INF_NAME))
 }
 
 /// Undo [`install`]: remove our driver packages (Windows puts its own drivers back on the next connect) and our
