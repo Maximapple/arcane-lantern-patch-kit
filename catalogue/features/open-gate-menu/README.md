@@ -40,7 +40,7 @@ at every rate in its name**, except the A7R V's 60p and 50p and the two Full HD 
 | File Format | Sizes |
 |---|---|
 | XAVC HS 4K | the sizes with 24p in the name, at 24p only: Sony's menu has no 25p or 30p in this format. Also 50p on the FX30 and A6700. And the A7R V's 60p and 50p, which take this format only. FX30: change to this format in stills mode only (below) |
-| XAVC S-I 4K (needs a V90 card) | 4K 3:2 on the A7 IV, A7C II, FX2, A7R V, A7CR, ZV-E1, FX3, FX3A, FX30 and A6700; also 5.7K 3:2 on the A7 IV, A7C II, FX2 and A6700; and 4.2K 3:2 on the ZV-E1. At 24p, 25p and 30p, not faster. The 300M sizes do not take it. Not on the A7S III and ZV-E10 II |
+| XAVC S-I 4K (needs a V90 card) | 4K 3:2 on the A7 IV, A7C II, FX2, A7R V, A7CR, ZV-E1, A7S III, FX3, FX3A, FX30, A6700 and ZV-E10 II; also 5.7K 3:2 on the A7 IV, A7C II, FX2 and A6700; and 4.2K 3:2 on the ZV-E1, A7S III, FX3 and FX3A. At 24p, 25p and 30p, not faster. The 300M sizes do not take it. Not on the FX6 |
 | XAVC S HD | HD 10-bit at 100p, with Record Setting on 100M; HD from 6K at 60p, on PAL at 50p, with any Record Setting |
 | the FX6's Codec | XAVC-I or XAVC-L, 3840x2160, scan mode FF, S&Q Motion and Proxy Rec off |
 

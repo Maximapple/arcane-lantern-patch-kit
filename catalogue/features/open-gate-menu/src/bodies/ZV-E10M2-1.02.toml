@@ -15,7 +15,7 @@
 model = "ZV-E10M2"
 firmware = "1.02"
 magic = 0x3245474f                      # the block's first word ("OGE2")
-design = { ntsc = "ogmenu_e10_v6", pal = "ogmenu_pal_e10_v6" }   # the module of each family; v3: the settings and steps below; v4: more sizes and rates, below; v5: the mode a step enters read at its right place; v6: a choice in movie where Sony's frame rate item is greyed for good, a second go after a sleep, and why a size is Off
+design = { ntsc = "ogmenu_e10_v7si", pal = "ogmenu_pal_e10_v7si" }   # v7si: adds OFFLINE-EMULATED ONLY AVC XAVC S-I 4K at 4K 3:2 (keeps playback-entry; VPRF untouched)
 
 [appfw]
 data_delta = 0x10000
@@ -186,22 +186,22 @@ screen = "lcdfill_zve10m2_v1"           # S16: the whole 3:2 picture on the 3:2 
 [families.ntsc]
 mode = 0x8c0
 more = [0x830, 0x880, 0x890, 0x8d0]
-order = ["ogfile2560_hs_s_zve10m2_v2", "ogfile57r300m1_zve10m2_v4", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1", "play57_zve10m2_v1", "play57end_zve10m2_v1", "outsz2560_zve10m2_v1", "og57cp_zve10m2_v2", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1", "ogsq_zve10m2_v1"]
+order = ["ogfile2560_hs_s_zve10m2_v2", "ogfilesi2560_zve10m2_v1", "ogfile57r300m1_zve10m2_v4", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1", "play57_zve10m2_v1", "play57end_zve10m2_v1", "outsz2560_zve10m2_v1", "og57cp_zve10m2_v2", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1", "ogsq_zve10m2_v1"]
 hooks = [["clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1"], ["ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1"], ["ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1"]]
 states = [
   { name = "Off" },
-  { name = "4K 3:2", label = "4K 3:2 (24p)", l5 = "ogsq_zve10m2_v1", l16 = ["outsz2560_zve10m2_v1", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1"], l19 = ["ogfile2560_hs_s_zve10m2_v2", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P"] } },
+  { name = "4K 3:2", label = "4K 3:2 (24p)", l5 = "ogsq_zve10m2_v1", l16 = ["outsz2560_zve10m2_v1", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1"], l19 = ["ogfile2560_hs_s_zve10m2_v2", "ogfilesi2560_zve10m2_v1", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P"], "XAVC S-I 4K" = ["24P"] } },
   { name = "5.7K 3:2", label = "5.7K 3:2 (24p)", l5 = "ogsq_zve10m2_v1", l16 = ["og57cp_zve10m2_v2", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1"], l19 = ["ogfile57r300m1_zve10m2_v4", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1", "play57_zve10m2_v1", "play57end_zve10m2_v1"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P"] } },
 ]
 
 [families.pal]                         # 25p: XAVC S 4K only (XAVC HS 4K offers 50p and 100p)
 mode = 0x8c0
 more = [0x830, 0x880, 0x890, 0x8d0]
-order = ["ogfile2560_hs_s_zve10m2_v2", "ogfile57r300m1_zve10m2_v4", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1", "play57_zve10m2_v1", "play57end_zve10m2_v1", "outsz2560_zve10m2_v1", "og57cp_zve10m2_v2", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1", "ogsq_zve10m2_v1"]
+order = ["ogfile2560_hs_s_zve10m2_v2", "ogfilesi2560_zve10m2_v1", "ogfile57r300m1_zve10m2_v4", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1", "play57_zve10m2_v1", "play57end_zve10m2_v1", "outsz2560_zve10m2_v1", "og57cp_zve10m2_v2", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1", "ogsq_zve10m2_v1"]
 hooks = [["clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1"], ["ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1"], ["ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1"]]
 states = [
   { name = "Off" },
-  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_zve10m2_v1", l16 = ["outsz2560_zve10m2_v1", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1"], l19 = ["ogfile2560_hs_s_zve10m2_v2", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1"], takes = { "XAVC S 4K" = ["25P"] } },
+  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_zve10m2_v1", l16 = ["outsz2560_zve10m2_v1", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1"], l19 = ["ogfile2560_hs_s_zve10m2_v2", "ogfilesi2560_zve10m2_v1", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1"], takes = { "XAVC S 4K" = ["25P"], "XAVC S-I 4K" = ["25P"] } },
   { name = "5.7K 3:2", label = "5.7K 3:2 (25p)", l5 = "ogsq_zve10m2_v1", l16 = ["og57cp_zve10m2_v2", "ddxcopy_zve10m2_cave_v1", "ddxcopy_zve10m2_commit_v1", "ddxbase_zve10m2_cave_v1", "ddxbase_zve10m2_commit_v1", "zafrec_zve10m2_v1"], l19 = ["ogfile57r300m1_zve10m2_v4", "clipinfo_zve10m2_cave_v1", "clipinfo_zve10m2_commit_v1", "play57_zve10m2_v1", "play57end_zve10m2_v1"], takes = { "XAVC S 4K" = ["25P"] } },
 ]
 
