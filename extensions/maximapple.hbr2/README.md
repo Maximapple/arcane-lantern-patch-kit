@@ -28,6 +28,15 @@ Data-only extension (`space: "avcam"`, Core API 4) raising 33 high-tier 4K Long-
 | ZV-E10M2 1.02 | `0x88` | 33 (6/11/6/10) | `e5c82df3a5f4...` |
 | ZV-E1 2.02 | `0x88` | 33 (6/11/6/10) | `36b49addab28...` |
 
+## Why `ILME-FX6 6.02` Is Excluded
+
+Inspection of `ILME-FX6 6.02` `av-cam.bin` (`0xc570f8` bytes) shows it does not match the 33-profile consumer layout targeted by `maximapple.hbr2`:
+
+- **Zero high-tier HEVC 4K Long-GOP profiles:** `c90 = 0x5010102` contains only 15 `3840x2160` profiles at 38 Mbps (`codec = 0x13`, `k = 810000..810309`, `lvl = 0x99`), which are proxy/streaming tiers (no `hevc_380` or `hevc_240`).
+- **Cinema AVC Long-GOP descriptor/count mismatch:** `ILME-FX6 6.02` uses `codec = 0x05` (with `d4 = 0x78` on half of the descriptors, not `codec = 0x04` / `d4 = 0`) and has 19 main `3840x2160` AVC Long-GOP profiles (plus `k = 102`, `199999`, `205242..205243`): 4 × 199 Mbps (`k = 109500..109503`, vs 6 on consumer bodies), 3 × 150 Mbps (`k = 110200..110202`), 6 × 139 Mbps (`k = 109700..109703, 110000..110001`), and 5 × 97 Mbps (`k = 110400..110403, 110600`). Its 25 `4096x2160` profiles are 20 XAVC-I Intra entries (`a_mbps = 0` at `+0xb0`) and 5 proxy 50 Mbps entries (`codec = 0x11`).
+- **No stock Level 6.1 (`0x3d`) AVC profiles:** `ILME-FX6 6.02` 4K AVC level bytes (`+0xa7`) are only `0x33` (46 entries) and `0x34` (37 entries).
+- **Loader note:** `loader/core/policy.h` currently marks `avcam` read-only on Core API 4; all 15 consumer targets remain `status: "test"` (byte-verified offline only, not yet run on a camera).
+
 ## Regenerate
 
 ```bash
