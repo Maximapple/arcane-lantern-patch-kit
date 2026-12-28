@@ -5,7 +5,7 @@
   "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
   "version": "1.1.0",
   "category": "display",
-  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 14/16 BIONZ XR bodies (ILCE-7M4, ILCE-7RM5, ILCE-7CM2, ZV-E1 with LCD-only AP payload source, plus 10 opt-in CP-only cross-ports).",
+  "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 14/16 BIONZ XR bodies (7 with PIC AP overlay sources, plus 7 opt-in CP-only cross-ports).",
   "authors": [
     {
       "name": "Maximapple"
@@ -50,6 +50,12 @@
       "by": "Maximapple",
       "licence": "GPL-3.0-only",
       "changes": "Added ZV-E1 2.02 LCD-only PIC AP payload (wfm2_ap_ram_zve1.bin, 12,424 B, 26/26 dual-ASLR Unicorn PASS; AP hooks guarded in static alext/1) and 7 opt-in CP-only cross-ports (ILCE-7CR, ILCE-7SM3, ILME-FX3, ILME-FX3A, ILCE-6700, ILME-FX30, ILME-FX2; 91/91 Unicorn Thumb-2 PASS)."
+    },
+    {
+      "what": "Waveform V2 AP hook guards & PIC AP overlays (ILCE-1M2, ILCE-9M3, ZV-E10M2)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Added position-independent AArch64 AP overlays (wfm2_ap_ram_{a1m2,a9m3,zve10m2}.bin, 12,424 B + 2,752 B bss, 86/86 dual-ASLR Unicorn PASS, 11/11 PLTs verified each), pure-zero PH[0] relay caves, and read-only AP hook/row guards under src/ap_hooks/ for ILCE-1M2 4.00, ILCE-9M3 4.00 (dual LCD+EVF), and ZV-E10M2 1.02 (LCD-only). Hooks remain guarded in static alext/1."
     }
   ],
   "class": "code",
@@ -245,6 +251,24 @@
       "file": "resources/wfm2_cp_ram_a9m3.bin",
       "type": "bin",
       "sha256": "5b38182d60ff0f9753cf704e2db20949a487ddd0300344de85d888e66b97f9c4"
+    },
+    {
+      "name": "wfm2-ap-ram-a1m2",
+      "file": "resources/wfm2_ap_ram_a1m2.bin",
+      "type": "bin",
+      "sha256": "562aa5c62472fd7cc3130fe473d8dea0d41fd139a36c2e25b69acd860049006f"
+    },
+    {
+      "name": "wfm2-ap-ram-a9m3",
+      "file": "resources/wfm2_ap_ram_a9m3.bin",
+      "type": "bin",
+      "sha256": "562aa5c62472fd7cc3130fe473d8dea0d41fd139a36c2e25b69acd860049006f"
+    },
+    {
+      "name": "wfm2-ap-ram-zve10m2",
+      "file": "resources/wfm2_ap_ram_zve10m2.bin",
+      "type": "bin",
+      "sha256": "85a6c379af2e2f7c7931957d77c8f5c27f707a9e053e7cfc5b7223a12b0e8b1b"
     }
   ],
   "targets": [
@@ -330,21 +354,21 @@
       "firmware": "4.00",
       "file": "targets/ILCE-1M2_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/928 B @ 0xcc80d0 + payload 2,864 B @ 0xcfe000 (RW 0x118800, unlock flag 0x118ff0). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (AP hooks pending). Verify RW page 0x118000 unused on HW before arming."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Opt-in CP tramp 408/928 B @ 0xcc80d0 + payload 2,864 B @ 0xcfe000 (RW 0x118800, unlock flag 0x118ff0; 13/13 Unicorn Thumb-2 PASS). Paired dual LCD+EVF PIC AP overlay wfm2_ap_ram_a1m2.bin (12,424 B + 2,752 B bss, 5x16 B relays @ 0x04d0d8b0..0x04d0d900 in PH[0] tail, 30/30 dual-ASLR Unicorn AArch64 PASS, 11/11 PLTs verified). Static alext/1 keeps AP/CP hooks guarded (wfm2_a1m2_ap_guard_v1: 8 AP guards incl. 0x3d4eb2c, 0x3d48978, and 80 B relay cave; 0 write overlaps). Verify RW page 0x118000 unused on HW before arming."
     },
     {
       "model": "ZV-E10M2",
       "firmware": "1.02",
       "file": "targets/ZV-E10M2_1.02.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/1,616 B @ 0xbc36b0 + payload 2,868 B @ 0xc75000 (RW 0x116600, unlock flag 0x116df0). 13/13 Unicorn Thumb-2 PASS. 0 AP guards (AP hooks pending). Verify RW page 0x116000 unused on HW before arming."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Opt-in CP tramp 408/1,616 B @ 0xbc36b0 + payload 2,868 B @ 0xc75000 (RW 0x116600, unlock flag 0x116df0; 13/13 Unicorn Thumb-2 PASS). Paired LCD-only PIC AP overlay wfm2_ap_ram_zve10m2.bin (12,424 B + 2,752 B bss, 4x16 B relays @ 0x046374d0..0x04637510 in PH[0] tail, 26/26 dual-ASLR Unicorn AArch64 PASS, 11/11 PLTs verified). Static alext/1 keeps AP/CP hooks guarded (wfm2_e10m2_ap_guard_v1: 6 AP guards incl. 0x3884ab4 and 64 B relay cave; 0 write overlaps). Verify RW page 0x116000 unused on HW before arming."
     },
     {
       "model": "ILCE-9M3",
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. CP-only opt-in. Tramp 408/992 B @ 0xccba20..0xccbbb8 + payload 2,864 B @ 0xd01000..0xd01b30 (RW 0x118800, unlock flag 0x118ff0). 13/13 Unicorn Thumb-2 PASS (incl. warm end-to-end). 0 overlaps across 281 pr_c CP ops. 0 AP guards (AP hooks pending). Verify RW page 0x118000 unused on HW before arming."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Opt-in CP tramp 408/992 B @ 0xccba20..0xccbbb8 + payload 2,864 B @ 0xd01000..0xd01b30 (RW 0x118800, unlock flag 0x118ff0; 13/13 Unicorn Thumb-2 PASS incl. warm end-to-end; 0 overlaps across 281 pr_c CP ops). Paired dual LCD+EVF PIC AP overlay wfm2_ap_ram_a9m3.bin (12,424 B + 2,752 B bss, 5x16 B relays @ 0x04978d80..0x04978dd0 in PH[0] tail, 30/30 dual-ASLR Unicorn AArch64 PASS, 11/11 PLTs verified). Static alext/1 keeps AP/CP hooks guarded (wfm2_a9m3_ap_guard_v1: 8 AP guards incl. 0x3ab10cc, 0x3aab2f8, and 80 B relay cave; 0 write overlaps). Verify RW page 0x118000 unused on HW before arming."
     }
   ],
   "options": [
