@@ -1305,7 +1305,10 @@ static void seen_put(u32 s)
 #define CAME ((volatile u32 *)(H.data + 0x3e8))
 #define WHY ((volatile u32 *)(H.data + 0x3e0))
 #ifdef DETOUR
-_Static_assert(FROM_PLAYBACK, "the detour is for the way in from playback");
+#ifndef STILLS_DETOUR
+#define STILLS_DETOUR 0
+#endif
+_Static_assert(FROM_PLAYBACK || STILLS_DETOUR, "the detour is for the way in from playback, or an opt-in stills-entry body");
 #define STAGE ((volatile u32 *)(H.data + 0x3e4))
 enum { NO_DETOUR, OUT_ASKED, BACK_ASKED, ONCE_MORE };
 typedef void (*ask_t)(void);
@@ -1718,11 +1721,36 @@ u64 og_run_mode(void *step)
 u64 og_run_mode(void *step)
 {
     const u32 to = *(const volatile u32 *)((u64)step + MODE_TO), in = mode_in();
+#ifdef DETOUR
+    const u32 opt = *(const volatile u32 *)((u64)step + OPT_TO), was = word(OPT_IN), same_mode = to == 3u && in == 3u;
+    const u32 out = same_mode && *STAGE == OUT_ASKED && opt == OPT_NEUTRAL && !was;
+    const u32 back = same_mode && *STAGE >= BACK_ASKED && !opt && was == OPT_NEUTRAL;
+    if (!out && !back) *STAGE = NO_DETOUR;
+#endif
     if (to == 3u && active()) {
+#ifdef DETOUR
+        if (!out) {
+            const u32 put_it = in == 2u || back || (!HAVE_STILLS && in > 3u);       /* from stills; after NEUTRAL; on the FX6 from playback */
+            ready(put_it ? PUT : in > 1u ? KEEP : SIDE, BY_ENTER);          /* 0 and 1: starting up with the dial on MOVIE, after a wake */
+        }
+#else
         const u32 put_it = in == 2u || (!HAVE_STILLS && in > 3u);       /* from stills; on the FX6 from playback */
         ready(put_it ? PUT : in > 1u ? KEEP : SIDE, BY_ENTER);          /* 0 and 1: starting up with the dial on MOVIE, after a wake */
+#endif
     }
     const u64 r = FN(run_t, RUN_MODE)(step);
+#ifdef DETOUR
+    if (out && active()) ready(PUT, BY_LEAVE);
+    if (out) {
+        *STAGE = sysmode() == 3u ? BACK_ASKED : NO_DETOUR;
+        if (sysmode() == 3u && word(OPT_ASKED) == OPT_NEUTRAL && word(OPT_IN) == OPT_NEUTRAL) FN(ask_t, ASK_NONE)();
+    }
+    if (back) {
+        const u32 more = *STAGE == ONCE_MORE && (DATA()->want & PEND);
+        *STAGE = NO_DETOUR;
+        if (more) detour();
+    }
+#endif
     if (HAVE_STILLS && to == 2u && in == 3u && active() && wanted() != DATA()->last) ready(PUT, BY_LEAVE);
     SEEN_DROP();
     title();

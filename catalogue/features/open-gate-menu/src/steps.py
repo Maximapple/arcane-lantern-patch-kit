@@ -340,6 +340,9 @@ class Steps:
         option_to as the option the camera is in, as it does with mode_to."""
         keys = [k for k in ("ask_neutral", "ask_none", "option_to") if k in self.t]
         self.detour = bool(keys)
+        self.stills_detour = bool(self.t.get("stills_detour", False))
+        need(not self.stills_detour or (self.detour and isinstance(self.t["stills_detour"], bool)),
+             "steps.stills_detour requires ask_neutral, ask_none and option_to")
         if not keys:
             return
         need(len(keys) == 3 and not self.words, "steps.ask_neutral, ask_none and option_to belong together")
@@ -502,6 +505,7 @@ class Steps:
                "#define MODE_IN 0x%xUL" % self.mode_in, "#define MODE_TO 0x%xU" % self.mode_to]
         if self.detour:
             out += ["#define DETOUR 1                      /* the item takes the camera out of Movie and back by itself (menu.c, THE DETOUR) */",
+                    *(["#define STILLS_DETOUR 1               /* opt-in experimental stills-entry detour (offline-emulated only) */"] if self.stills_detour else []),
                     "#define OPT_ASKED 0x%xUL" % self.opt_asked, "#define OPT_IN 0x%xUL" % self.opt_in, "#define OPT_TO 0x%xU" % self.opt_to,
                     "#define OPT_NEUTRAL %du" % self.neutral, "#define ASK_NEUTRAL 0x%xUL" % self.t["ask_neutral"], "#define ASK_NONE 0x%xUL" % self.t["ask_none"]]
         out += ["#define RUN_%s 0x%xUL" % (k.upper(), v) for k, v in self.run.items()]

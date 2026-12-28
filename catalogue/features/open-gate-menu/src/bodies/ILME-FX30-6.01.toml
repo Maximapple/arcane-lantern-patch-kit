@@ -15,7 +15,7 @@
 model = "ILME-FX30"
 firmware = "6.01"
 magic = 0x3033474f                      # the block's first word ("OG30")
-design = { ntsc = "ogmenu_fx30_v7", pal = "ogmenu_pal_fx30_v7" }   # the module of each family (v2: the kit's hot-pixel step; v3: playback, below; v4: the settings and steps below; v5: more sizes and rates, below; v6: the mode a step enters read at its right place, and the getter's short memory; v7: a choice in movie where Sony's frame rate item is greyed for good, a second go after a sleep, and why a size is Off)
+design = { ntsc = "ogmenu_fx30_v8sd", pal = "ogmenu_pal_fx30_v8sd" }   # experimental opt-in STILLS_DETOUR prototype (OFFLINE-EMULATED ONLY)
 
 [appfw]
 data_delta = 0x10000
@@ -89,6 +89,11 @@ format = 0x46f4798
 rec = 0x46f47e8
 mode_to = 0xf6d8                        # the field of a mode step that says which mode it enters, counted from the object's start (steps.py)
 mode_new = 0x2c241e4                    # makes a mode step: steps.py holds mode_to to it, and the emulator runs it
+# Experimental opt-in STILLS_DETOUR prototype (OFFLINE-EMULATED ONLY — not yet tested on physical hardware):
+stills_detour = true
+ask_neutral = 0x27bec2c
+ask_none = 0x2823e4c
+option_to = 0xf6e0
 raw_out = 0x179a3cc                     # where Sony asks whether RAW goes out to a recorder (steps.py _raw): then the item is Off
 
 [libobj]

@@ -1332,6 +1332,7 @@ def groups_of(X):
         return ["live", "live_fit", "live_wake", *(["live_left"] if X.left else []), "texts", "title", "why", "again", "tables", "steps", "no_crop", "lock", *["walk%d" % k for k in range(WALKS)], "faults"]
     return ["base", "fit", "texts", "title", "why", "again", "tables", "screen", "dialog", "wake", "dmm" if X.has_dmm else "no_dmm", *(["order"] if X.F.step_order else []),
             *(["code"] if X.F.code_file else []), "keep" if X.keep_ms else "no_keep", "steps", "crop" if X.crop else "no_crop", "lock",
+            *(["stills_detour", *["stills_detour_walk%d" % k for k in range(3)]] if X.sony.stills_detour else []),
             *["walk%d" % k for k in range(WALKS)], "faults"]
 
 
@@ -1390,6 +1391,8 @@ def cases(X, groups=None):
             "back_fail": lambda: back_fail_cases(X, mk, case, names, n),
             "back_detour": lambda: detour_cases(X, mk, case, names, n, A0),
             **{"back_detour_walk%d" % k: lambda k=k: detour_walk(X, mk, case, names, n, k) for k in range(3)},
+            "stills_detour": lambda: stills_detour_cases(X, mk, case, names, n, A0),
+            **{"stills_detour_walk%d" % k: lambda k=k: stills_detour_walk(X, mk, case, names, n, k) for k in range(3)},
             "back_player": lambda: player_cases(X, case),
             **{w + "walk%d" % k: lambda k=k: walk_cases(X, case, names, k) for k in range(WALKS) for w in ("", "back_")},
             **{w + "faults": lambda: fault_cases(X, case, names) for w in ("", "back_")}}
@@ -4674,6 +4677,184 @@ def detour_walk(X, mk, case, names, n, part, runs=16, events=36):
         if not all(o[2] for o in e.opened) or e.options() != (0, 0) or not e.only_sites_changed() or not e.released():
             bad.append((seed, "the recorder, or the end", done[-6:]))
     case("detour: %d people at random, %d things each: the recorder opened %d times, %d of them on a size, always whole and fitting; never left in NEUTRAL%s"
+         % (runs, events, opened, sizes, "".join(" [NOT: %s]" % (b,) for b in bad[:4])), not bad and sizes > runs // 2)
+
+
+def stills_detour_cases(X, mk, case, names, n, A0):
+    """Experimental opt-in STILLS_DETOUR on stills-entry bodies (offline-emulated only): a choice in Movie transitions out and back via NEUTRAL/NONE;
+    a choice on Stills writes directly without asking for NEUTRAL."""
+    NEU, big = X.sony.neutral, X.big
+    asks = lambda e: [c[1] for c in e.calls if c[0] == "ask"]
+    stage = lambda e: struct.unpack("<I", e.mu.mem_read(STAGE, 4))[0]
+    stock, fill = ({a: x[i] for a, *x in X.F.screen} for i in (0, 1))
+
+    def chosen(s, t, **kw):
+        dmm_val = kw.pop("dmm", X.has_dmm and (X.tall[s] or X.tall[t]))
+        e = mk(state=s, sysmode=MOVIE, fmt=X.fmt_ok(t or s), screen="fill" if X.tall[s] else "stock", dmm=dmm_val, **kw)
+        r = e.call("og_commit", X.opts[t])
+        return e, r
+
+    for s, t in ((s, t) for s in range(n) for t in range(n) if s or t):
+        e, r = chosen(s, t)
+        a = r == 1 and asks(e) == [NEU] and not wrote(e.calls) and e.levels() == ALL(s) and stage(e) == 1 and e.call("og_get") == t
+        k = len(e.calls)
+        e.run_one()
+        new = e.calls[k:]
+        i = next(j for j, c in enumerate(new) if c[0] == "step")
+        j = next(j for j, c in enumerate(new) if c[0] == "ask")
+        b = not [c for c in new[:i] if c[0] in ("openat", "xfer", "pwrite")] and bool(wrote(new[i:j])) == (s != t) and not wrote(new[j:]) and e.levels() == ALL(t) \
+            and not e.opened and asks(e) == [NEU, 0] and stage(e) == 2 and e.screen_words() == (fill if X.tall[t] else stock)
+        k = len(e.calls)
+        e.run_one()
+        c = not wrote(e.calls[k:]) and e.opened == [("mode step", t, True)] and not e.queue and stage(e) == 0 and e.options() == (0, 0) and e.call("og_get") == t \
+            and e.data()["want"] == t + 1 and e.data()["why"] == 0
+        case("stills-detour: %s in place in movie, %s chosen: NEUTRAL asked for, state written after Sony's step, then NONE asked for; recorder opens on it once"
+             % (names[s], names[t]), a and b and c and e.fresh() and e.only_sites_changed() and e.released())
+    # Stills mode writes directly with zero NEUTRAL requests
+    for t in (0, big):
+        e = mk(state=0, sysmode=STILLS, fmt=X.fmt_ok(big), dmm=X.has_dmm and X.tall[t])
+        r = e.call("og_commit", X.opts[t])
+        case("stills-detour: %s chosen on stills: written directly, no detour" % names[t],
+             r == 1 and not asks(e) and stage(e) == 0 and e.levels() == ALL(t) and e.data()["want"] == t + 1)
+    for t, mode, mode_in, asked, now, what in ((0, MOVIE, MOVIE, 0, 0, "Off chosen with Off in place"),
+                                               (big, MOVIE, STILLS, 0, 0, "on the way from stills into movie"),
+                                               (big, STILLS, MOVIE, 0, 0, "on the way from movie to stills"),
+                                               (big, MOVIE, MOVIE, NEU, 0, "while a screen of Sony's asks for NEUTRAL"),
+                                               (big, MOVIE, MOVIE, 0, NEU, "while NEUTRAL ends"),
+                                               (big, MOVIE, MOVIE, 1, 1, "while a card is formatted")):
+        e = mk(state=0, sysmode=mode, mode_in=mode_in, fmt=X.fmt_ok(big))
+        e.option(asked, now)
+        r = e.call("og_commit", X.opts[t])
+        case("stills-detour: %s: remembered, no detour" % what, r == 1 and not asks(e) and stage(e) == 0 and not wrote(e.calls) and e.data()["want"] == t + 1 | PEND)
+    for c in X.rfr_n:
+        for busy in (1, 0):
+            e = mk(state=0, sysmode=MOVIE, fmt=X.fmt_ok(big), sony={"B_COND": 0, c + "_COND": 1, c + "_AVAIL": 1, "FORMAT": busy})
+            r = e.call("og_commit", X.opts[big])
+            case("stills-detour: Sony's greying item %s greyed, %s" % (c, "File Format too: refused" if busy else "File Format not: remembered, no detour"),
+                 (r, e.data()["want"]) == ((0, 0) if busy else (1, big + 1 | PEND)) and not asks(e) and stage(e) == 0 and not wrote(e.calls))
+    e = mk(state=0, sysmode=MOVIE, fmt=X.fmt_bad(big))
+    case("stills-detour: a File Format against it: refused, nothing asked for", e.call("og_commit", X.opts[big]) == 0 and not asks(e) and stage(e) == 0)
+    # Mode interruption before out, during out, before back
+    for to in [m for m in X.modes if m != MOVIE and m != 1]:
+        e, _ = chosen(0, big)
+        e.request(to, 0).drain()
+        a = asks(e) == [NEU] and stage(e) == 0 and e.levels() == ALL(big if to == STILLS else 0)
+        e, _ = chosen(0, big)
+        e.on_ask = lambda e=e, to=to: e.request(to, 0)
+        e.run_one()
+        b = asks(e) == [NEU] and stage(e) == 0 and e.queue == [(to, 0)]
+        e.on_ask = None
+        e.drain()
+        b = b and e.levels()[L5] == big and asks(e) == [NEU]
+        e, _ = chosen(0, big)
+        e.run_one()
+        e.request(to, 0).drain()
+        c = stage(e) == 0 and asks(e) == [NEU, 0] and e.levels() == ALL(big)
+        case("stills-detour: mode %d asked for before out, during out, before back: detour ends cleanly" % to,
+             a and b and c and not e.opened and e.only_sites_changed())
+    e, _ = chosen(0, big)
+    e.on_ask = lambda: e.request(MOVIE, 0)
+    e.run_one()
+    e.on_ask = None
+    a = asks(e) == [NEU] and e.levels() == ALL(big) and stage(e) == 2
+    e.drain()
+    case("stills-detour: Sony asks for NONE during out: not asked twice, recorder opens on %s" % names[big],
+         a and asks(e) == [NEU] and e.opened == [("mode step", big, True)] and stage(e) == 0)
+    for s in (0, big):
+        e = mk(state=s, sysmode=MOVIE, fmt=X.fmt_ok(big), dmm=X.has_dmm and X.tall[s])
+        e.request(MOVIE, NEU).run_one()
+        a = e.levels() == ALL(s) and not asks(e)
+        e.request(MOVIE, 0).run_one()
+        case("stills-detour: Sony's own NEUTRAL with %s in place: untouched" % names[s],
+             a and not wrote(e.calls) and not asks(e) and e.opened == [("mode step", s, True)])
+    for t2 in range(n):
+        if t2 == big:
+            continue
+        for when in (1, 2):
+            e, _ = chosen(0, big)
+            for _ in range(when - 1):
+                e.run_one()
+            e.set(fmt=X.fmt_ok(t2 or big))
+            r = e.call("og_commit", X.opts[t2])
+            e.drain()
+            case("stills-detour: %s then %s (%s): last choice in place, recorder only opens on what fits"
+                 % (names[big], names[t2], "before out" if when == 1 else "before back"),
+                 r == 1 and e.levels() == ALL(t2) and e.data()["want"] == t2 + 1 and all(o[2] for o in e.opened)
+                 and e.opened[-1][1] == t2 and stage(e) == 0 and e.options() == (0, 0) and e.only_sites_changed())
+    e, _ = chosen(0, big)
+    e.run_one()
+    e.set(fmt=X.fmt_bad(big))
+    e.drain()
+    case("stills-detour: File Format changed against %s before back: recorder opens at Off" % names[big],
+         e.opened == [("mode step", 0, True)] and e.levels() == ALL(0))
+    e, _ = chosen(0, big, fail={"other": 1})
+    e.mu.mem_write(BUSY, struct.pack("<I", 1))
+    e.drain()
+    case("stills-detour: lock held by another thread: both steps run, NONE asked, recorder opens at Off, choice waits",
+         asks(e) == [NEU, 0] and [o[:3] for o in e.opened] == [("mode step", 0, True)] and e.options() == (0, 0) and e.data()["want"] == big + 1 | PEND)
+    if X.has_dmm:
+        e, r = chosen(0, big, dmm=False, units="live", fail={"held": 1})
+        e.drain()
+        case("stills-detour: DMM not put and still held during NEUTRAL: refuses cleanly with E_DMM, returns to movie at Off",
+             r == 1 and asks(e) == [NEU, 0] and e.levels() == ALL(0) and [o[:3] for o in e.opened] == [("mode step", 0, True)]
+             and e.data()["why"] == E_DMM and stage(e) == 0 and e.options() == (0, 0) and e.released())
+    F = X.F
+    keys = [k for k in F.order if F.val[0][k] != F.val[big][k]]
+    for level, area, what in ((L5, None, "level 5"), (L16, A_CP, "level 16"), (L19, A_LM, "libmpr.so")):
+        key = next(k for k in keys if F.level[k] == level and (area is None or k[0] == area))
+        at = X.recs[key[0]] + key[1] if REC_AREAS(key[0]) else key[1]
+        for always in (0, 1):
+            e, _ = chosen(0, big, fail={"lm_write": at, "lm_persist": always} if key[0] == A_LM else {"cp_write_at": at, "cp_persist": always})
+            e.run_one()
+            a = e.data()["why"] == (E_UNDO if always else E_WRITE) and asks(e) == [NEU, 0] and (e.levels()[L19] in (0, None) if always else e.levels() == ALL(big))
+            e.run_one()
+            b = e.options() == (0, 0) and stage(e) == 0 and not e.queue and len(e.opened) == 1 and e.released()
+            c = e.data()["want"] == big + 1 and (e.levels()[L19] in (0, None) if always else e.opened[0][:3] == ("mode step", big, True))
+            case("stills-detour: write of %s failing %s: NONE still asked, camera returns to movie cleanly"
+                 % (what, "every time" if always else "once"), a and b and c)
+
+
+def stills_detour_walk(X, mk, case, names, n, part, runs=16, events=36):
+    """Randomized sequence test for opt-in STILLS_DETOUR on stills-entry bodies."""
+    import random
+    bad, opened, sizes = [], 0, 0
+    for seed in range(part * runs, (part + 1) * runs):
+        rnd = random.Random(seed)
+        e = mk(state=0, sysmode=MOVIE, fmt=X.fmt_ok(X.big), dmm=X.has_dmm)
+        done = []
+        for _ in range(events):
+            do = rnd.choice(("choose", "choose", "one", "one", "drain", "mode", "look", "format"))
+            done.append(do)
+            asked, now = struct.unpack("<I", e.mu.mem_read(SYSVAR, 4))[0], e.mode_in
+            if do == "choose":
+                t = rnd.randrange(n)
+                still = not e.queue and e.options() == (0, 0) and asked == now == MOVIE
+                if e.call("og_commit", X.opts[t]) and still:
+                    e.drain()
+                    if e.levels() != ALL(t):
+                        bad.append((seed, "a choice in quiet movie is not in place", done[-6:]))
+            elif do == "one" and e.queue:
+                e.run_one()
+            elif do == "drain":
+                e.drain()
+            elif do == "mode":
+                to = rnd.choice([m for m in X.modes if m > 1])
+                if to == STILLS or to == MOVIE and e.settings["exposure"].startswith("STILL_"):
+                    e.set(exposure="STILL_P" if to == STILLS else "MOVIE_P")
+                e.request(to, 0)
+            elif do == "look":
+                e.call("og_get")
+            elif do == "format" and e.mode_in == MOVIE and not e.queue:
+                e.set(fmt=X.fmt_ok(rnd.randrange(n)))
+                e.step("format")
+            if not e.queue and e.options() != (0, 0):
+                bad.append((seed, "NEUTRAL stays", done[-6:]))
+        e.drain()
+        opened += len(e.opened)
+        sizes += sum(1 for o in e.opened if o[1])
+        if not all(o[2] for o in e.opened) or e.options() != (0, 0) or not e.only_sites_changed() or not e.released():
+            bad.append((seed, "the recorder, or the end", done[-6:]))
+    case("stills-detour: %d random walks, %d events each: recorder opened %d times (%d on a size), always whole and fitting; never left in NEUTRAL%s"
          % (runs, events, opened, sizes, "".join(" [NOT: %s]" % (b,) for b in bad[:4])), not bad and sizes > runs // 2)
 
 
