@@ -55,6 +55,25 @@ SENSOR = {
                   normal=(406, 3356), tall=(94, 3976), other={0x2820: ((786, 2360), (3146, 2360)), 0x28C0: ((786, 2360), (3146, 2360))}, fifty={0x830: ((304, 2840), (3060, 2856))}),
     "zve10m2": dict(sony=None, tables=(0x140E364, 0x1410454, 0x140E038, 0x16A7F88, 0x1655C8C), code=1, size=(6240, 4168), modes={m: ((134, 3304), (2782, 3328)) for m in (0x830, 0x880, 0x890, 0x8C0, 0x8D0)},
                     normal=(406, 3356), tall=(94, 3976), other={0x2820: ((786, 2360), (3146, 2360)), 0x28C0: ((786, 2360), (3146, 2360))}),
+    "fx3": dict(tables=(0x1237940, 0x1239A30, 0x1237624, 0x146D029, 0x141A8AE), size=(4240, 2832),
+                modes={m: ((0, 2128), (2112, 2128)) for m in (0x820, 0x2820, 0x8C0, 0x28C0)},
+                normal=(212, 2408), tall=(0, 2848), shift8=(0, 2832), other={0x880: ((0, 2128), (2112, 2128)), 0x2880: ((0, 2128), (2112, 2128))}),
+    "fx3a": dict(tables=(0x1237940, 0x1239A30, 0x1237624, 0x146D029, 0x141A8AE), size=(4240, 2832),
+                 modes={m: ((0, 2128), (2112, 2128)) for m in (0x820, 0x2820, 0x8C0, 0x28C0)},
+                 normal=(212, 2408), tall=(0, 2848), shift8=(0, 2832), other={0x880: ((0, 2128), (2112, 2128)), 0x2880: ((0, 2128), (2112, 2128))}),
+    "fx6": dict(tables=(0x1462540, 0x1464630, 0x1462224, 0x16DEE5E, 0x167EB24), size=(4240, 2832),
+                modes={m: ((0, 2128), (2112, 2128)) for m in (0x820, 0x2820, 0x880, 0x2880, 0x8C0, 0x28C0)},
+                normal=(212, 2408), tall=(0, 2848), other={0x840: ((0, 2128), (2112, 2128))}),
+}
+
+OG60_A7R5 = dict(code=20, flag=0xD5847C, mode=0x820, normal=(248, 2168),
+                 windows=((0, 0, 1600, 2112), (1568, 0, 1600, 2112), (10, 0, 1584, 2124), (1569, 3, 1592, 2132),
+                          (1, 0, 1600, 2112), (2, 1, 1592, 2124), (3, 2, 1592, 2112)))
+
+DDXBASE_ONLY_CALLS = {
+    "fx3": dict(unit=0x6B7090, origin=0x6B70F4, lengths=0x6B70AC, fast=0x24CC04, copy=0x6B6FFA),
+    "fx3a": dict(unit=0x6B7090, origin=0x6B70F4, lengths=0x6B70AC, fast=0x24CC04, copy=0x6B6FFA),
+    "fx6": dict(unit=0x6C09B8, origin=0x6C0A1C, lengths=0x6C09D4, fast=0x25D43C, copy=0x6C0922),
 }
 
 
@@ -115,15 +134,16 @@ class Camera:
         self.log, self.origin, self.sent, self.where = [], None, None, None
         self.calls, away = {}, set()
         lo = b["load"]
+        away = set()
         for i in MD.disasm(self.d[lo - BASE:lo - BASE + 0x2C0], lo):        # every call of the loader, but the copying routine's: noted, not made
             if i.mnemonic in ("bl", "blx") and i.op_str.startswith("#"):
                 self.calls[i.address] = int(i.op_str[1:], 16)
-            elif i.mnemonic == "b.w" and not lo <= int(i.op_str[1:], 16) < lo + 0x2C0 and int(i.op_str[1:], 16) != b["at"]:
+            elif i.mnemonic == "b.w" and not lo <= int(i.op_str[1:], 16) < lo + 0x2C0 and ("at" not in b or int(i.op_str[1:], 16) != b["at"]):
                 away.add(int(i.op_str[1:], 16))                             # its last act where there is no list to send
             if i.mnemonic == "pop" and "pc" in i.op_str and i.address > lo + 0x180:
                 break
-        self.where_is = LOADER_CALLS[name]
-        self.copy_at = [a for a, t in self.calls.items() if t == b["copy"] or t == b["at"]]
+        self.where_is = LOADER_CALLS[name] if name in LOADER_CALLS else DDXBASE_ONLY_CALLS[name]
+        self.copy_at = [a for a, t in self.calls.items() if ("copy" in b and (t == b["copy"] or t == b["at"])) or t == self.where_is.get("copy")]
         u.hook_add(UC_HOOK_CODE, self.step, begin=lo, end=lo + 0x2C0)
         for t in away:
             u.hook_add(UC_HOOK_CODE, self.left, begin=t, end=t)
@@ -233,7 +253,7 @@ class Camera:
         fp = sp + 0x80
         u.mem_write(fp + 0xC, struct.pack("<I", sw))
         kept = {4: 0x44444444, 5: rect, 6: keyp, 7: fp, 8: hw, 9: sw, 10: 0xAAAAAAAA, 11: desc}
-        for r, v in {0: cache, 1: hw, 2: desc, 3: rect if "OLDER" in red.get("kind", ()) else 0x33333333, 12: 0xCCCCCCCC, **kept}.items():
+        for r, v in {0: cache, 1: hw, 2: desc, 3: rect if ("OLDER" in red.get("kind", ()) or "SHIFT8" in red.get("kind", ())) else 0x33333333, 12: 0xCCCCCCCC, **kept}.items():
             u.reg_write(R[r], v)
         u.reg_write(SP, sp)
         u.reg_write(LR, 0x1111)
@@ -438,11 +458,147 @@ def steps_of(name, tables, which=("ddxbase", "ddxcopy")):
     return [w for k in which for part in ("cave", "commit") for w in read_words(tables, "%s_%s_%s_v1" % (k, name, part))]
 
 
+def run_ddxbase_only(name, firmware, tables):
+    """Verify ddxbase-only bodies (fx3, fx3a, fx6): redirect to 0x8000 on OG, +8 shift on fx3/fx3a 2832, stock & un-named modes untouched."""
+    t0, s = time.time(), SENSOR[name]
+    words = [w for part in ("cave", "commit") for w in read_words(tables, "ddxbase_%s_%s_v1" % (name, part))]
+    cam, stock = Camera(name, firmware, words), Camera(name, firmware)
+    n = 0
+    full_px = {(100, 100), (200, 2600), (2300, 100), (2400, 2600)}
+    own_px = {(100, 100), (2300, 100)}
+    full_e, own_e = [pack(full_px)] * 2, [pack(own_px)] * 2
+    for mode, halves in s["modes"].items():
+        for unit, (x0, w) in enumerate(halves):
+            # Stock height: identical to untouched firmware
+            store = [(mode, 1 + unit, 0, (x0, s["normal"][0], w, s["normal"][1]), *own_e), (0x8000, 0x10, 2, (0, 0, 0, 0), *full_e)]
+            for c in (stock, cam):
+                c.store(store)
+            a, b_ = stock.load(mode, 1 + unit, unit, (x0, s["normal"][0], w, s["normal"][1])), cam.load(mode, 1 + unit, unit, (x0, s["normal"][0], w, s["normal"][1]))
+            need(a == b_, "%s mode %#x stock changed" % (name, mode))
+            n += 1
+            # Open Gate tall height: redirected to 0x8000 (origin y == tall[0]) and exact pixels copied
+            cam.store(store)
+            r = cam.load(mode, 1 + unit, unit, (x0, s["tall"][0], w, s["tall"][1]))
+            need(r["origin"] == (x0 // 4, s["tall"][0]), "%s mode %#x OG origin %s" % (name, mode, r["origin"]))
+            want = {(x - x0, y - s["tall"][0]) for x, y in full_px if x0 <= x < x0 + w and s["tall"][0] <= y < s["tall"][0] + s["tall"][1]}
+            need(all(set(lst) == want for lst in got(r, unit)), "%s mode %#x unit %d OG pixels mismatch" % (name, mode, unit))
+            n += 1
+            # Missing BASE list: falls back cleanly to stock
+            cam.store(store[:1])
+            stock.store(store[:1])
+            a, b_ = stock.load(mode, 1 + unit, unit, (x0, s["tall"][0], w, s["tall"][1])), cam.load(mode, 1 + unit, unit, (x0, s["tall"][0], w, s["tall"][1]))
+            need(a == b_, "%s mode %#x missing BASE not safe" % (name, mode))
+            n += 1
+            # FX3 / FX3A 4.2K 3:2 (rect_h=2832 vs 0xb20=2848): +8 vertical origin shift
+            if "shift8" in s:
+                cam.store(store)
+                r = cam.load(mode, 1 + unit, unit, (x0, 0, w, s["shift8"][1]))
+                need(r["origin"] == (x0 // 4, 8), "%s mode %#x shift8 origin %s (want y=8)" % (name, mode, r["origin"]))
+                want8 = {(x - x0, y - 8) for x, y in full_px if x0 <= x < x0 + w and 8 <= y < 8 + s["shift8"][1]}
+                need(all(set(lst) == want8 for lst in got(r, unit)), "%s mode %#x unit %d shift8 pixels mismatch" % (name, mode, unit))
+                n += 1
+    # Un-named modes stay untouched
+    for mode, halves in s["other"].items():
+        for unit, (x0, w) in enumerate(halves):
+            store = [(mode, 1 + unit, 0, (x0, s["normal"][0], w, s["normal"][1]), *own_e), (0x8000, 0x10, 2, (0, 0, 0, 0), *full_e)]
+            for c in (stock, cam):
+                c.store(store)
+            a, b_ = stock.load(mode, 1 + unit, unit, (x0, s["tall"][0], w, s["tall"][1])), cam.load(mode, 1 + unit, unit, (x0, s["tall"][0], w, s["tall"][1]))
+            need(a == b_, "%s other mode %#x changed" % (name, mode))
+            n += 1
+    print("%-8s ddxbase-only: %d checks, 0 failed (%.0f s)" % (name, n, time.time() - t0), flush=True)
+
+
+def rule20(px):
+    """Sony's A7R V 0x351bec code=20 (3x3 Bayer H-bin, V-skip: x_idx=3, y_idx=4)."""
+    out = set()
+    for x, y in px:
+        if y % 3:
+            continue
+        oy = y // 3
+        if x & 1:
+            if x < 3:
+                continue
+            ox = ((x - 3) // 6) * 2 + 1
+        else:
+            ox = (x // 6) * 2
+        out.add((ox, oy))
+    return out
+
+
+def og60_a7r5(cam, stock, rng):
+    """Verify A7R V 4.00 50p/60p (0x820) 3x3 against Sony's 0x351bec code=20, and confirm stock 0x820 & 0x2820 stay untouched."""
+    n, s = 0, cam.s
+    flag, mode = OG60_A7R5["flag"], OG60_A7R5["mode"]
+    # 1. With 0xd5847c = 0x0202 (og60_a7r5_v6 active): verify every window against Sony's real 0x351bec code=20
+    cam.u.mem_write(flag, struct.pack("<H", 0x0202))
+    stock.u.mem_write(flag, struct.pack("<H", 0x0202))
+    for k, (x0, y0, w, h) in enumerate(OG60_A7R5["windows"]):
+        unit = 0 if k % 2 == 0 else 1
+        # Hard cases: include X=15->ox=5, X=16->ox=4 boundary, odd/even Y%3=0, edge pixels, and dense clusters
+        px_a = {(15, y0 * 3), (16, y0 * 3), (1, y0 * 3), (3, y0 * 3), (4, y0 * 3), (0, y0 * 3), (x0 * 3 + 2, y0 * 3 + 3),
+                (x0 * 3 + 3, y0 * 3 + 6), (x0 * 3 + 4, y0 * 3 + 6), (x0 * 3 + 5, y0 * 3 + 9)}
+        for _ in range(120):
+            px_a.add((rng.randrange(0, s["size"][0]), rng.randrange(0, s["size"][1])))
+        for y in range(max(0, y0 * 3 - 6), min(s["size"][1], y0 * 3 + 24)):
+            for x in range(max(0, x0 * 3 - 12), min(s["size"][0], x0 * 3 + 48)):
+                if rng.random() < 0.25:
+                    px_a.add((x, y))
+        for y in (max(0, (y0 + h) * 3 - 12), (y0 + h) * 3 - 3, (y0 + h) * 3):
+            if y < s["size"][1]:
+                for x in range(x0 * 3, min(s["size"][0], x0 * 3 + 36)):
+                    px_a.add((x, y))
+        px_b = sprinkle(rng, s, 400) if k % 3 else set()
+        lists = (px_a, px_b)
+        full = [pack(p) for p in lists]
+        small = [pack({(x, y) for x, y in rule20(p) if x0 <= x < x0 + w and 248 <= y < 248 + 2168}) for p in lists]
+        for flip in (0, 0x60) if k < 2 else (0,):
+            cam.store([(mode, 1 + unit | flip, 0, (x0, 248, w, 2168), *small), (0x8000, 0x10 | flip, 2, (0, 0, 0, 0), *full)])
+            r = cam.load(mode, 1 + unit | flip, unit, (x0, y0, w, h))
+            for a, p, e in zip(got(r, unit), lists, full):
+                want = {(x - x0, y - y0) for x, y in rule20(p) if x0 <= x < x0 + w and y0 <= y < y0 + h}
+                sony = cam.right(e, OG60_A7R5["code"], x0, y0, w, h)
+                need(set(sony) == want and len(sony) == len(want), "og60 rule20 != Sony 0x351bec code=20")
+                need(len(a) == len(set(a)) and set(a) == want, "og60 %s flip=%#x: %d too many, %d missing (of %d): %s" % (
+                    (x0, y0, w, h), flip, len(set(a) - want), len(want - set(a)), len(want), sorted(set(a) ^ want)[:6]))
+                n += 1
+        # Missing BASE with og60 active: falls back cleanly
+        cam.store([(mode, 1 + unit, 0, (x0, 248, w, 2168), *small)])
+        stock.store([(mode, 1 + unit, 0, (x0, 248, w, 2168), *small)])
+        need(cam.load(mode, 1 + unit, unit, (x0, y0, w, h)) == stock.load(mode, 1 + unit, unit, (x0, y0, w, h)), "og60 missing BASE changed")
+        n += 1
+    # 0x2820 must stay stock even when 0xd5847c == 0x0202
+    full = [pack(sprinkle(rng, s, 200)), pack(sprinkle(rng, s, 200))]
+    own = [pack({(10, 10)}), pack({(20, 20)})]
+    for c in (stock, cam):
+        c.store([(0x2820, 1, 0, (0, 248, 1920, 2168), *own), (0x8000, 0x10, 2, (0, 0, 0, 0), *full)])
+    need(cam.load(0x2820, 1, 0, (0, 0, 1600, 2112)) == stock.load(0x2820, 1, 0, (0, 0, 1600, 2112)), "0x2820 changed with og60 flag")
+    n += 1
+    # Short window (<= 1900) must stay stock even when 0xd5847c == 0x0202
+    for c in (stock, cam):
+        c.store([(mode, 1, 0, (0, 248, 1600, 1080), *own), (0x8000, 0x10, 2, (0, 0, 0, 0), *full)])
+    need(cam.load(mode, 1, 0, (0, 0, 1600, 1080)) == stock.load(mode, 1, 0, (0, 0, 1600, 1080)), "short 0x820 changed with og60 flag")
+    n += 1
+    # 2. Restore stock 0xd5847c = 0x0101 (no og60): 0x820 (2160/2168/2112/3188) must stay identical to stock
+    cam.u.mem_write(flag, struct.pack("<H", 0x0101))
+    stock.u.mem_write(flag, struct.pack("<H", 0x0101))
+    for win in ((468, 248, 1920, 2168), (0, 0, 1600, 2112), (468, 0, 1920, 3188)):
+        for c in (stock, cam):
+            c.store([(mode, 1, 0, (win[0], 248, win[2], 2168), *own), (0x8000, 0x10, 2, (0, 0, 0, 0), *full)])
+        need(cam.load(mode, 1, 0, win) == stock.load(mode, 1, 0, win), "stock 0x820 changed at %s" % (win,))
+        n += 1
+    return n
+
+
 def run(name, firmware, tables, quick):
+    if "copy" not in BODIES[name]:
+        return run_ddxbase_only(name, firmware, tables)
     t0, rng = time.time(), random.Random(0xDD + len(name))
     cam, stock = Camera(name, firmware, steps_of(name, tables)), Camera(name, firmware)
     a, b, c = open_gate(cam, rng, quick), the_rest(cam, stock, rng, quick), too_large(cam, rng)
-    print("%-8s open gate %d, everything else %d, too large a list %d: %d checks, 0 failed (%.0f s)" % (name, a, b, c, a + b + c, time.time() - t0), flush=True)
+    d = og60_a7r5(cam, stock, rng) if name == "a7r5" else 0
+    extra = ", og60 3x3 %d" % d if name == "a7r5" else ""
+    print("%-8s open gate %d, everything else %d, too large a list %d%s: %d checks, 0 failed (%.0f s)" % (name, a, b, c, extra, a + b + c + d, time.time() - t0), flush=True)
     # what the contributed step alone does, and that the new one alone does nothing
     only = Camera(name, firmware, steps_of(name, tables, ("ddxbase",)))
     try:

@@ -84,3 +84,11 @@ python -B emu_hotpixel.py --firmware <extracted updates> --tables tab --broken -
 ```
 
 `tab/` is not in the repository. The words are in the item's camera files (`catalogue/cameras/*/*/open-gate-menu.json`).
+
+## Added source support (not yet wired into camera JSONs)
+
+**Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+
+- **FX3 7.02, FX3A 2.02 (`SHIFT8`), FX6 6.02 (`FX6`):** `redirect.S` and `build_hotpixel.py` now build `ddxbase`-only tables for these three bodies (`0xacaf40` / `0x79655c`, 176 bytes on FX3 and FX3A with the `+8` row origin shift for `4224x2816` `rect_h=2832`; `0xad8400` / `0x79bfa4`, 164 bytes on FX6).
+- **A7R V 4.00 `50p`/`60p` (`0x820`, `A7R5_OG60`):** extends `redirect.S` and `hotpixel.c` so unmasked mode `0x820` is redirected when `*(u16 *)0xd5847c == 0x0202` and `rect_h > 1900`, tagging `[sp, #0x20]` with `0x820` (or `0` for `2x2` `0x880`/`0x8c0`). `hotpixel.c` converts `0x820` using Sony's `0x351bec` `code=20` rule (`3x3` Bayer H-bin, V-skip: `x_idx=3`, `y_idx=4`), verified in Unicorn against Sony's converter while keeping stock `0x820` (`0xd5847c == 0x0101`), `0x2820`, and short windows unchanged. Caveat: the live camera runtime selector for `code=20` has not yet been confirmed on hardware with a lens-cap capture.
+- The published `catalogue/cameras/{ILME-FX3/7.02,ILME-FX3A/2.02,ILME-FX6/6.02,ILCE-7RM5/4.00}/open-gate-menu.json` files and `platform.json` inputs are left untouched here because regenerating those camera JSONs requires maintainer-only size tables (`zafrec_*`, `e95quiet_*`, `nodist_*`) that are not stored in this repository.

@@ -34,14 +34,21 @@ FLAGS = ["-target", "thumb-freestanding-eabi", "-mcpu=cortex_a9", "-Os", "-ffree
 # copy: Sony's copying routine; load: the function that calls it; at: the free place for the routine; desc, cache: which words of load's stack hold them;
 # redirect: Maximapple's step (theirs: as it was contributed for this body), with the rows of the camera's normal picture
 BODIES = {
-    "a7r5": dict(model="ILCE-7RM5", fw="4.00", build="a7r5_400", form="BIN2", copy=0x75943A, load=0x89C886, places=0xD1274C, at=0xBEFD00, desc=7, cache=6, stub=(0x89CA08, 0x89CA16),
-                 redirect=dict(at=0xBEFF40, call=0x89D30C, lookup=0x89D442, next=0x89D312, rows=2692, theirs=True)),
+    "a7r5": dict(model="ILCE-7RM5", fw="4.00", build="a7r5_400", form="BIN2", copy=0x75943A, load=0x89C886, places=0xD1274C, at=0xBEF900, desc=7, cache=6, stub=(0x89CA08, 0x89CA16),
+                 kind=["A7R5_OG60"],
+                 redirect=dict(at=0xBEFEE0, call=0x89D30C, lookup=0x89D442, next=0x89D312, rows=2692, kind=["A7R5_OG60"])),
     "a7cr": dict(model="ILCE-7CR", fw="2.01", build="a7cr_201", form="BIN2", copy=0x78D00A, load=0x8DF334, places=0xD56484, at=0xC2FD00, desc=7, cache=6,
                  redirect=dict(at=0xC2FF40, call=0x8DFE3C, lookup=0x8DFFA2, next=0x8DFE42, rows=2692)),
     "a6700": dict(model="ILCE-6700", fw="2.00", build="a6700_200", form="SHIFT", copy=0x77A7E6, load=0x8C3AD8, places=0xD35958, at=0xC12D80, desc=7, cache=6,
                   redirect=dict(at=0xC12F40, call=0x8C45E0, lookup=0x8C4746, next=0x8C45E6, rows=3348, kind=["APSC"], theirs=True)),
     "zve10m2": dict(model="ZV-E10M2", fw="1.02", build="zve10m2_102", form="SHIFT", copy=0x74F096, load=0x31A548, places=0xCC5F3C, at=0xBC3D00, desc=5, cache=6,
                     redirect=dict(at=0xBC3F40, call=0x8649C4, lookup=0x864C44, next=0x8649C8, rows=3348, kind=["APSC", "OLDER"], theirs=True)),
+    "fx3": dict(model="ILME-FX3", fw="7.02", build="fx3_702", load=0x795B4C,
+                redirect=dict(at=0xACAF40, call=0x79655C, lookup=0x796690, next=0x796560, rows=2408, kind=["SHIFT8"])),
+    "fx3a": dict(model="ILME-FX3A", fw="2.02", build="fx3a_202", load=0x795B4C,
+                 redirect=dict(at=0xACAF40, call=0x79655C, lookup=0x796690, next=0x796560, rows=2408, kind=["SHIFT8"])),
+    "fx6": dict(model="ILME-FX6", fw="6.02", build="fx6_602", load=0x79B56A,
+                redirect=dict(at=0xAD8400, call=0x79BFA4, lookup=0x79C0DA, next=0x79BFAA, rows=2408, kind=["FX6"])),
 }
 
 # the emulator's: which of the loader's calls asks for the unit's number, sets the origin, sends the lengths, and sends a list as it is
@@ -140,40 +147,43 @@ def build(name, firmware, out):
     need(files, "no cpapp-b.bin in %s" % b["build"])
     d = files[0].read_bytes()
     at = lambda a, n: d[a - BASE:a - BASE + n]
-    # Sony's functions are where the table above says, and are the ones this was written for
-    copy = [(i.mnemonic, i.op_str) for i in MD.disasm(at(b["copy"], 0x96), b["copy"])]
-    need(copy[:4] == [("push", "{r4, r5, r6, r7, lr}"), ("add", "r7, sp, #0xc"), ("push.w", "{r8, sb, fp}"), ("ldr", "r6, [r0, #4]")] and copy[-1] == ("pop", "{r4, r5, r6, r7, pc}")
-         and ("movw", "r6, #%#x" % (b["places"] & 0xFFFF)) in copy and ("movt", "r6, #%#x" % (b["places"] >> 16)) in copy, "the copying routine")
     load = [(i.mnemonic, i.op_str) for i in MD.disasm(at(b["load"], 12), b["load"])]
     need(load[:4] == [("push", "{r4, r5, r6, r7, lr}"), ("add", "r7, sp, #0xc"), ("push.w", "{r8, sb, sl, fp}"), ("sub", "sp, #0x2c")], "the calling function")
-    need(struct.unpack("<9I", at(b["places"], 36)) == PLACES, "the hardware's table")
-    calls = [a for a in range(BASE, BASE + len(d) - 4, 2) if d[a - BASE + 1] & 0xF8 == 0xF0 and at(a, 4) == branch(a, b["copy"], True)]
-    need(len(calls) == 1 and b["load"] < calls[0] < b["load"] + 0x240, "the call: %s" % [hex(x) for x in calls])
-    call = calls[0]
-    steps = []
-    # the copying routine and its call
-    syms, defs = {"sony_copy": b["copy"]}, [b["form"], "PLACE_TABLE=%#xu" % b["places"], "CACHE=%d" % b["cache"], "DESC=%d" % b["desc"], "FRAME=%#x" % FRAME]
-    if "stub" in b:                                     # the call is not at a multiple of 4: the word before it leads to the routine, which makes the call itself
-        site, syms["sony_back"] = b["stub"]
-        defs.append("STUB")
-        need(call % 4 and syms["sony_back"] == call + 4 and [(i.mnemonic, i.op_str) for i in MD.disasm(at(site, call - site), site)]
-             == [("ldr", "r2, [r0, #4]"), ("ldr", "r3, [r0, #0xc]"), ("mov", "r0, sl"), ("stm.w", "sp, {r5, r8, sb, fp}")], "the words before the call")
-        new = branch(site, b["at"], False)
-    else:
-        site, new = call, branch(call, b["at"], True)
-    need(site % 4 == 0, "the call's word")
-    text, sym = link(["hotpixel.S", "hotpixel.c"], defs, b["at"], syms, "entry")
-    stores = hold(text, b["at"], {(b["copy"], False), (syms.get("sony_back"), False)}, "hotpixel")
-    need(not any(at(b["at"] - 16, 16 + len(text) + 16)), "the free place is not empty")
-    steps.append(("ddxcopy_%s_cave_v1" % name, "the copying routine, in a free place.", cut(text, b["at"]), [(b["at"] - 16, bytes(16)), (b["copy"], at(b["copy"], 16)), (b["places"], at(b["places"], 16)), (site - 16, at(site - 16, 16))]))
-    steps.append(("ddxcopy_%s_commit_v1" % name, "the word that leads to it.", [(site, at(site, 4), new)], [(site - 16, at(site - 16, 16)), (site + 4, at(site + 4, 16))]))
+    steps, text, end_copy = [], b"", 0
+    if "copy" in b:
+        # Sony's functions are where the table above says, and are the ones this was written for
+        copy = [(i.mnemonic, i.op_str) for i in MD.disasm(at(b["copy"], 0x96), b["copy"])]
+        need(copy[:4] == [("push", "{r4, r5, r6, r7, lr}"), ("add", "r7, sp, #0xc"), ("push.w", "{r8, sb, fp}"), ("ldr", "r6, [r0, #4]")] and copy[-1] == ("pop", "{r4, r5, r6, r7, pc}")
+             and ("movw", "r6, #%#x" % (b["places"] & 0xFFFF)) in copy and ("movt", "r6, #%#x" % (b["places"] >> 16)) in copy, "the copying routine")
+        need(struct.unpack("<9I", at(b["places"], 36)) == PLACES, "the hardware's table")
+        calls = [a for a in range(BASE, BASE + len(d) - 4, 2) if d[a - BASE + 1] & 0xF8 == 0xF0 and at(a, 4) == branch(a, b["copy"], True)]
+        need(len(calls) == 1 and b["load"] < calls[0] < b["load"] + 0x240, "the call: %s" % [hex(x) for x in calls])
+        call = calls[0]
+        # the copying routine and its call
+        syms, defs = {"sony_copy": b["copy"]}, [b["form"], "PLACE_TABLE=%#xu" % b["places"], "CACHE=%d" % b["cache"], "DESC=%d" % b["desc"], "FRAME=%#x" % FRAME, *b.get("kind", ())]
+        if "stub" in b:                                 # the call is not at a multiple of 4: the word before it leads to the routine, which makes the call itself
+            site, syms["sony_back"] = b["stub"]
+            defs.append("STUB")
+            need(call % 4 and syms["sony_back"] == call + 4 and [(i.mnemonic, i.op_str) for i in MD.disasm(at(site, call - site), site)]
+                 == [("ldr", "r2, [r0, #4]"), ("ldr", "r3, [r0, #0xc]"), ("mov", "r0, sl"), ("stm.w", "sp, {r5, r8, sb, fp}")], "the words before the call")
+            new = branch(site, b["at"], False)
+        else:
+            site, new = call, branch(call, b["at"], True)
+        need(site % 4 == 0, "the call's word")
+        text, sym = link(["hotpixel.S", "hotpixel.c"], defs, b["at"], syms, "entry")
+        stores = hold(text, b["at"], {(b["copy"], False), (syms.get("sony_back"), False)}, "hotpixel")
+        need(not any(at(b["at"] - 16, 16 + len(text) + 16)), "the free place is not empty")
+        end_copy = b["at"] + len(text)
+        steps.append(("ddxcopy_%s_cave_v1" % name, "the copying routine, in a free place.", cut(text, b["at"]), [(b["at"] - 16, bytes(16)), (b["copy"], at(b["copy"], 16)), (b["places"], at(b["places"], 16)), (site - 16, at(site - 16, 16))]))
+        steps.append(("ddxcopy_%s_commit_v1" % name, "the word that leads to it.", [(site, at(site, 4), new)], [(site - 16, at(site - 16, 16)), (site + 4, at(site + 4, 16))]))
     red = b.get("redirect")
     if red:
         body = redirect(b)
         hold(body, red["at"], {(red["lookup"], True), (b["load"], True), (red["next"], False)}, "redirect")
         need(not any(at(red["at"] - 16, 16 + len(body) + 16)), "the free place is not empty")
-        need(b["at"] + len(text) <= red["at"], "the two routines overlap")
-        was = branch(red["call"], b["load"], True) if "OLDER" in red.get("kind", ()) else b"\x2b\x46" + branch(red["call"] + 2, b["load"], True)
+        need(end_copy <= red["at"], "the two routines overlap")
+        kinds = red.get("kind", ())
+        was = branch(red["call"], b["load"], True) if ("OLDER" in kinds or "SHIFT8" in kinds) else b"\x2b\x46" + branch(red["call"] + 2, b["load"], True)
         need(at(red["call"], len(was)) == was and red["next"] == red["call"] + len(was), "the call of the redirecting step")
         steps.append(("ddxbase_%s_cave_v1" % name, "Maximapple's routine that asks for the lists of the whole sensor.", cut(body, red["at"]), [(red["at"] - 16, bytes(16)), (red["call"] - 16, at(red["call"] - 16, 16))]))
         steps.append(("ddxbase_%s_commit_v1" % name, "the word that leads to it.", [(red["call"], at(red["call"], 4), branch(red["call"], red["at"], False))],
@@ -182,9 +192,12 @@ def build(name, firmware, out):
     o.mkdir(parents=True, exist_ok=True)
     for step, what, sites, guards in steps:
         (o / ("expected_words_%s.h" % step)).write_text(words(step, b, what, sites, guards), encoding="ascii", newline="\n")
-    print("%-8s %s: %d bytes at %#x (%s), way in %#x; stores: %s%s" % (name, b["form"], len(text), b["at"], ", ".join("%s %#x" % (k, sym[k]) for k in ("entry", "hotpixel")), site, "; ".join(sorted(set(stores))),
-                                                                  "; redirect at %#x, %d bytes" % (red["at"], len(body)) if red else ""))
-    return text
+    if "copy" in b:
+        print("%-8s %s: %d bytes at %#x (%s), way in %#x; stores: %s%s" % (name, b["form"], len(text), b["at"], ", ".join("%s %#x" % (k, sym[k]) for k in ("entry", "hotpixel")), site, "; ".join(sorted(set(stores))),
+                                                                      "; redirect at %#x, %d bytes" % (red["at"], len(body)) if red else ""))
+    else:
+        print("%-8s ddxbase-only: redirect at %#x, %d bytes, way in %#x" % (name, red["at"], len(body), red["call"]))
+    return text if "copy" in b else body
 
 
 def contributed(folder):

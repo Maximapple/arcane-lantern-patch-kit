@@ -59,6 +59,76 @@ u32 hotpixel(const u32 *unit, u32 *where, const u32 *src, const u32 *f)
     struct out o = { start, (volatile u32 *)(p->at + p->room), 0 };
 
     *where = p->name + used;
+#if defined(BIN2) && defined(A7R5_OG60)
+    /* Sony's code 20 (x_idx=3, y_idx=4: 3x3 Bayer H-bin, V-skip) for A7R V 0x820 under og60_a7r5_v6.
+     * redirect.S writes 0x820 into desc[8] (sp+0x20) for that mode and 0 for 2x2 (0x880/0x8c0). */
+    if (((const u32 *)f[DESC])[8] == 0x820u) {
+        const u32 y_start = top * 3, y_end = (top + rows) * 3;
+        u32 cur_row = 0xffffffffu;
+        u32 prev_col = 0xffffffffu, prev_bits = 0, cur_col = 0xffffffffu, cur_bits = 0;
+        for (; ROW(*src) < y_end; src++) {
+            const u32 e = *src, y = ROW(e);
+            u32 oy, base_x, b;
+            if (y < y_start || y % 3)
+                continue;
+            oy = y / 3;
+            if (oy != cur_row) {
+                if (prev_col != 0xffffffffu) { put(&o, cur_row, prev_col, prev_bits); prev_col = 0xffffffffu; prev_bits = 0; }
+                if (cur_col != 0xffffffffu) { put(&o, cur_row, cur_col, cur_bits); cur_col = 0xffffffffu; cur_bits = 0; }
+                cur_row = oy;
+            }
+            base_x = COL(e) * 4;
+            for (b = 0; b < 4; b++) {
+                u32 x, ox, s, col, bit;
+                if (!(e & (1u << b)))
+                    continue;
+                x = base_x + b;
+                if (b & 1) {
+                    if (x < 3)
+                        continue;
+                    ox = ((x - 3) / 6) * 2 + 1;
+                } else {
+                    ox = (x / 6) * 2;
+                }
+                if (ox < past)
+                    continue;
+                s = ox - past;
+                col = s >> 2;
+                if (col - left >= wide)
+                    continue;
+                bit = 1u << (s & 3);
+                if (col == cur_col) {
+                    cur_bits |= bit;
+                } else if (col == prev_col) {
+                    prev_bits |= bit;
+                } else if (cur_col == 0xffffffffu) {
+                    cur_col = col;
+                    cur_bits = bit;
+                } else if (col < cur_col) {
+                    if (prev_col != 0xffffffffu)
+                        put(&o, oy, prev_col, prev_bits);
+                    prev_col = col;
+                    prev_bits = bit;
+                } else {
+                    if (prev_col != 0xffffffffu)
+                        put(&o, oy, prev_col, prev_bits);
+                    prev_col = cur_col;
+                    prev_bits = cur_bits;
+                    cur_col = col;
+                    cur_bits = bit;
+                }
+            }
+        }
+        if (prev_col != 0xffffffffu)
+            put(&o, cur_row, prev_col, prev_bits);
+        if (cur_col != 0xffffffffu)
+            put(&o, cur_row, cur_col, cur_bits);
+        flush(&o);
+        if ((o.at - start) & 1)
+            *o.at++ = LAST;
+        return (o.at - start) * 4;
+    }
+#endif
 #ifdef BIN2
     for (;;) {
         const u32 four = ROW(*src) >> 2, *q[5];         /* four rows of the sensor: 0 and 2 make one row of the picture, 1 and 3 the next */
