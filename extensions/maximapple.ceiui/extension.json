@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.ceiui",
+  "name": "Cine EI UI Enhancements (Main 1 + Wheel Right)",
+  "version": "1.0.0",
+  "category": "display",
+  "summary": "Adds Main 1 Base ISO/EI dashboard tiles and Control Wheel Right shortcut cave in appFw.so for ZV-E1 2.02. Conflicts with button-hooked shutterangle3 at 0x1f7c718.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "ZV-E1 2.02 Cine EI UI cave (0x17d5000) and Main 1 dashboard tile updates (ceiui_zv_v1)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Converted tbl1/tbl2 to tail-only non-pointer writes (+0x10) and ptr1/ptr2 to ASLR-safe ptr records."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "All guards, cave (0x17d5000..0x17d50d8), tail-only tbl1/tbl2 (+0x10), slot1/slot2, ASLR-safe ptr1/ptr2, and hook (0x1f7c718) verified against stock ZV-E1 2.02 appFw.so (sha256 88146fa5f584...); source ceiui_zv_v1 passed 23/23 Unicorn ARM64 emulation checks. Not yet run on a camera."
+    }
+  ]
+}

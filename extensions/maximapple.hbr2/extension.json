@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.hbr2",
+  "name": "High Bitrate v2 (4K Long-GOP 240-450M)",
+  "version": "1.0.0",
+  "category": "recording",
+  "summary": "Raises 33 high-tier 4K Long-GOP profiles (incl. 50p/60p) to HEVC 240/380M and AVC 300/450M Level 6.1 in av-cam.bin RAM (Core API 4) across 15 BIONZ XR bodies.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Per-camera av-cam.bin bitrate and Level 6.1 table expansion (240/380M HEVC, 300/450M AVC)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Verified descriptor-to-profile resolution across 15 BIONZ XR bodies (both 0x88 and 0x90 descriptor strides)."
+    }
+  ],
+  "class": "data",
+  "when": [
+    "session"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 65410548fce4..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 09d37ff3bfae..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 d31bdf03e736..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 90343f5f2edc..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 f14f6f89f6ee..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 d70ea2d700bc..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 640740f3bbd7..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 27b7ab03f0b7..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 a0b15e2573ef..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 93fc40d6e8f1..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 35a17d2db013..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 0cb7e03a59b4..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 0cb7e03a59b4..., stride 0x90). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 e5c82df3a5f4..., stride 0x88). Matches stock 16:9 level bytes. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "test",
+      "evidence": "All 33 high-tier 4K Long-GOP profiles (6 HEVC 380M, 11 HEVC 240M, 6 AVC 450M, 10 AVC 300M) and 3x16B guards verified byte-for-byte against stock av-cam.bin (sha256 36b49addab28..., stride 0x88). Matches stock 16:9 level bytes. Not yet run on a camera."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ILME-FX6",
+  "firmware": "6.02",
+  "version_txt": "49186_18.2026091001",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "pb42k_guard",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1a2b88",
+          "bytes": "20150054e80200543f400b71401c0054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xdd500",
+          "old": "507809010000000001010000d0090000",
+          "new": "3f044071a80000545f00287168000054"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xdd510",
+          "old": "00000000000000006878090100000000",
+          "new": "3f8016719d15031400008052c0035fd6"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x1a2b84",
+          "old": "3f801671",
+          "new": "5feafc17"
+        }
+      ]
+    }
+  ]
+}

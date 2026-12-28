@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schemas/alext-manifest.schema.json",
+  "format": "alext/1",
+  "id": "maximapple.distcomp",
+  "name": "Lens Distortion Comp. Unlock (Volatile CP + ZV-E1 UI)",
+  "version": "1.1.0",
+  "category": "sensor",
+  "summary": "Patches 3 volatile Thumb-2 ldrb instructions in cpapp-b.bin RAM (Core API 4, 16 bodies) without writing NVRAM, plus optional appFw.so menu UI unlock on ZV-E1 2.02.",
+  "authors": [
+    {
+      "name": "Maximapple"
+    }
+  ],
+  "licence": "GPL-3.0-only",
+  "based_on": [
+    {
+      "what": "Volatile Thumb-2 replacement for NVRAM-saved backup byte +0xb7 in cpapp-b.bin and ZV-E1 2.02 appFw.so UI unlock (distcomp_ui_zv_v1)",
+      "by": "Maximapple",
+      "licence": "GPL-3.0-only",
+      "changes": "Never writes the NVRAM-saved backup block; patches only the 3 volatile Thumb-2 load instructions across 16 BIONZ XR bodies. Optional distcomp_ui module converts the 5 RELRO pointers and kept pointer to ASLR-safe op:ptr records on ZV-E1 2.02."
+    }
+  ],
+  "class": "code",
+  "when": [
+    "session",
+    "wake"
+  ],
+  "routes": [
+    "card",
+    "ram"
+  ],
+  "options": [
+    {
+      "id": "ui",
+      "label": "Menu UI unlock (appFw.so)",
+      "help": "Also applies the volatile appFw.so Lens Distortion Comp. menu UI unlock on supported bodies (currently ZV-E1 2.02 only; 5 RELRO op:ptr swaps, kept pointer 0x555e398, code word 0x329ab94). Zero NVRAM writes.",
+      "type": "switch",
+      "default": false
+    }
+  ],
+  "targets": [
+    {
+      "model": "ILCE-1",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1_4.00.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 5c8528f46f5a...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-1M2",
+      "firmware": "4.00",
+      "file": "targets/ILCE-1M2_4.00.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (4 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 96b41427958c...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-6700",
+      "firmware": "2.00",
+      "file": "targets/ILCE-6700_2.00.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 61b7fe5c0ce2...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CM2",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CM2_2.01.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 f5a477588698...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7CR",
+      "firmware": "2.01",
+      "file": "targets/ILCE-7CR_2.01.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 216060324796...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7M4",
+      "firmware": "6.02",
+      "file": "targets/ILCE-7M4_6.02.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (6 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 7b9b137d696e...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7RM5",
+      "firmware": "4.00",
+      "file": "targets/ILCE-7RM5_4.00.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (6 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 3269bf624263...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-7SM3",
+      "firmware": "5.01",
+      "file": "targets/ILCE-7SM3_5.01.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 63122fceaeed...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILCE-9M3",
+      "firmware": "4.00",
+      "file": "targets/ILCE-9M3_4.00.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (4 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 5da0e9124aa9...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX2",
+      "firmware": "1.01",
+      "file": "targets/ILME-FX2_1.01.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (4 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 eba723db6571...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX30",
+      "firmware": "6.01",
+      "file": "targets/ILME-FX30_6.01.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (6 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 2877ba56332e...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3",
+      "firmware": "7.02",
+      "file": "targets/ILME-FX3_7.02.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 c90d00d80787...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX3A",
+      "firmware": "2.02",
+      "file": "targets/ILME-FX3A_2.02.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 7dd27e9d1b2e...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ILME-FX6",
+      "firmware": "6.02",
+      "file": "targets/ILME-FX6_6.02.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (4 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 b432af7212a4...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E10M2",
+      "firmware": "1.02",
+      "file": "targets/ZV-E10M2_1.02.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (4 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 99a1d5ac2f1c...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    },
+    {
+      "model": "ZV-E1",
+      "firmware": "2.02",
+      "file": "targets/ZV-E1_2.02.json",
+      "status": "emulated",
+      "evidence": "3 volatile Thumb-2 ldrb->mov.w #0x11 sites (5 aligned words, 6x16B guards) verified against stock cpapp-b.bin (sha256 8e1ee4c48ee1...) and Unicorn Thumb-2 emulated (30 cases, zero NVRAM +0xb7 reads/writes). Optional distcomp_ui appFw.so module (option ui, 11+2+3 guards, kept ptr 0x555e398, 5 ASLR-safe RELRO op:ptr swaps, code word 0x329ab94) also Unicorn ARM64 emulated (15 cases). Requires Core API 4 platform.json coprocessor windows. Not yet run on a camera."
+    }
+  ]
+}
