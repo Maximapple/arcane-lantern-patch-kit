@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../schemas/alext-target.schema.json",
+  "model": "ZV-E1",
+  "firmware": "2.02",
+  "version_txt": "32000_08.2025101101",
+  "core_api_min": 1,
+  "modules": [
+    {
+      "name": "cardspeed_off",
+      "kind": "app-code",
+      "ops": [
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0x0",
+          "bytes": "7f454c46020101030000000000000000"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf1f78",
+          "bytes": "5f1c0072800000541f00016be0279f1ac0035fd61f00016be0879f1ac0035fd6ff030ad1001c005304040151fd7bbca9841c00539f640071fd030091f35301a9f55b02a9f71b00f97f0000b989010054008080525f00003974008052600000b9f55b42a9e003142af35341a9f71b40f9fd7bc4a8ff030a91c0035fd6f50301aaa1030991f30303aaf60302aa7b0efe97f403002ac000003400808052df02003974018052600200b9eeffff17a03e40b9a3030191023b80d2e10315aa1f040071e00303aaa10300545805fe971708fe97f503002a40008052b7a3089101028052a0b3083980628452b53702b9b5060051a053047920008052bfb70839a0570479a09b42b9bfbb0839a03302b9e00317aabfbf083910fdff97bf160071680a0054000e00d000d00f9100487538610000102088208b00001fd63c05fe97bf0efe97e4ffff17a19b42b902008052000a8052acffff971f1c00726100005400008152"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf20dc",
+          "bytes": "20008052c00200392000805201038052bfb70839a0b3083980628452bfbb0839a0530479e0018052bfbf0839a0570479c0024039b43302b9a03702b9600240b9bf3f02b9a03b02b9e00317aae9fcff97abffff17a19b42b922008052000f80528fffff971f1c0072c1fcff5400008252e3ffff17a19b42b9220080520032805287ffff97a13b45793f100071e1179f1a1f00016a6100005400008452"
+        },
+        {
+          "op": "guard",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf217c",
+          "bytes": "df020039d9ffff17a19b42b922008052004b80527affff97a13b45793f100071e1179f1a1f00016ac1feff5400008852f3ffff17a19b42b922008052c0a880526fffff971f1c0072c1fdff5400009052ebffff172200805280518152a19b42b9f8ffff1700808052df02003974008052600200b9bdffff17"
+        },
+        {
+          "op": "write",
+          "if": {
+            "option": "scope",
+            "is": "all"
+          },
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf20d8",
+          "old": "600200b9",
+          "new": "1f2003d5"
+        },
+        {
+          "op": "write",
+          "space": "app",
+          "file": "libmpr.so",
+          "addr": "0xf2178",
+          "old": "600200b9",
+          "new": "1f2003d5"
+        }
+      ]
+    }
+  ]
+}
