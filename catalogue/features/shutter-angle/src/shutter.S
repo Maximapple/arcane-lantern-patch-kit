@@ -943,6 +943,13 @@ hook_live\n:
         ldrb    w0, [x29, #L_MARK]
         cmp     w0, #MARK
         b.ne    1f
+#ifdef LIVE_W19
+        .if     \n == 3
+        movz    w19, #LIVE_W19_3
+        .else
+        movz    w19, #LIVE_W19
+        .endif
+#endif
         movz    w0, #(TEXT_ONE_PART & 0xffff)
         b       sony_live\n\()_go_on
 1:      ldrb    w0, [x29, #L_BETWEEN]

@@ -124,6 +124,10 @@ MORE = {
         "snap": {"flexible": 0x2C, "on": 0x3C, "speed": 0x48, "flag": 0x84, "one": 0x9C, "half": 0xAC, "two": 0xBC}, "out": 0x324, "part": 0x90,
         "count": 0x2D0, "drawn": 0x770, "none": 0x1C5, "one_part": 0x0204E5F0, "belt_one_part": 0x0204E5F0, "kept": 4, "number": 4, "kind": 0x200, "asks": 2,
     },
+    "ILCE-9M3/4.00": {
+        "formatter": 0x247E29C, "belt": 0x2485508, "update": 0x197C7A4, "view": 0x197C58C, "belts": (0x57F, 0x581, 0x13B), "belt_kind": 0x68,
+        "snap": {"flag": 0xF0, "one": 0x130, "half": 0x150, "two": 0x170}, "out": 0x33C, "part": 0x94, "count": 0x2E4, "drawn": 0x790,
+    },
 }
 
 
@@ -659,10 +663,11 @@ class Camera:
         if number not in self.lives:
             code = {i.address: i for i in B.MD.disasm(self.p.app.read(hook - 0x400, 0x480), hook - 0x400)}
             start = max(a for a, i in code.items() if a < hook and i.mnemonic == "sub" and i.op_str.startswith("sp, sp, #0x3"))
-            wide = next(a for a, i in code.items() if a > start and i.mnemonic == "ldr" and i.op_str == "x19, [x0, #0x1c8]")
+            wide = next(a for a, i in code.items() if a > start and i.mnemonic == "ldr" and i.op_str in ("x19, [x0, #0x1c8]", "x26, [x0, #0x1c8]"))
             get = max(a for a, i in code.items() if start < a < wide and i.mnemonic == "bl")
             way = [int(code[a].op_str.split("#")[1][:-1], 16) for a in range(get + 4, wide, 4)]
-            size_at = next(int(i.op_str.split("#")[1][:-1], 16) for a, i in code.items() if a > wide and i.op_str.startswith("w1, [x20, #"))
+            size_ins = next((i for a, i in code.items() if a > wide and i.op_str.startswith("w1, [x20, #")), None)
+            size_at = int(size_ins.op_str.split("#")[1][:-1], 16) if size_ins else None
             self.lives[number] = start, way, size_at
             self.instead(int(code[get].op_str[1:], 16), lambda: self.back(self.home))
             if not self.formatter_told:
@@ -670,10 +675,12 @@ class Camera:
                 self.instead(self.more["formatter"], lambda: self.model and self.mu.reg_write(X[3], self.model))
         start, way, size_at = self.lives[number]
         o, self.home, drawn = self.room(0x12000), self.room(0x4200), self.room(0x500, 0xEE)
-        self.w64(self.home + 0x1C8, drawn)
+        for off in range(0x1C8, 0x1F0, 8):
+            self.w64(self.home + off, drawn if off == 0x1C8 else self.room(0x500))
         for f in way:                                                       # from object to object: here all the same one
             self.w64(self.home + f, self.home)
-        self.w32(o + size_at, size)
+        if size_at is not None:
+            self.w32(o + size_at, size)
         self.model = self.snap(**k)
         try:
             self.call(start, o)

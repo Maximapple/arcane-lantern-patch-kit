@@ -2,9 +2,9 @@
 
 Copyright (C) 2026 Arcane Lantern — https://github.com/ArcaneLantern. GPL-3.0-only, see [LICENSE](../../../LICENSE) and [NOTICE](../../../NOTICE).
 
-Shows and sets the shutter as an angle in movie mode, on eight cameras: A7 IV, A7C II, A7CR, A7R V, A7S III, A6700, ZV-E1 and ZV-E10 II.
+Shows and sets the shutter as an angle in movie mode, on nine cameras: A7 IV, A7C II, A7CR, A7R V, A7S III, A9 III, A6700, ZV-E1 and ZV-E10 II.
 It is Maximapple's `shutterangle3`, which ran on two ZV-E1s over USB in December 2026, with changes of ours. **In this form it has run on one
-camera, an A6700, in a try in RAM; on the other seven it is emulated only.**
+camera, an A6700, in a try in RAM; on the other eight it is emulated only (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`).**
 
 **How to use it:** In movie mode with the shutter set by hand (M or S), press C1 (Custom Button 1): the shutter box shows an angle, 180° at first, and the shutter wheel goes through 19 angles from 360° to 5.6°. C1 again brings the speed back. The camera uses its own shutter speed nearest to the angle: 180° is 1/50 at 24p and 25p. So a click can change only the number. When you change the frame rate, the angle stays and the speed follows. If something else changes the speed, such as a phone, the box shows the speed: one click of the wheel brings the angle back. Keep Variable Shutter off. C1's own function is not there in these modes. After a battery change, press C1 again.
 
@@ -65,6 +65,12 @@ the A7C II, in another part of the table. Its state is 32 bytes in the zero rest
 The A6700's program is of an older form than the others'. Its settings lie closer together, Sony's list of speeds is packed in another way, and the text is
 put together by other code. `src/shutter.S` has a form for it (`#ifdef A6700`).
 
+On the A9 III 4.00, the 91-entry shutter table in `appFw.so` matches the A7R V's (including global-shutter speeds up to 1/80000 when the camera's speed limit
+exposes them; at 240 fps S&Q, 5.6° maps to 1/16000 when allowed). In the three live view widgets the shutter-width calculation finishes in the hooked block, so
+`#ifdef LIVE_W19` sets Sony's own bulb box width (`0x28` in `live1`/`live2`, `0x30` in `live3`) before jumping to `sony_live*_go_on`. Because there is no
+`open-gate-menu` body file for `ILCE-9M3/4.00`, `src/build_shutter.py` reads Sony's setting tables (`names`, `types`, `ranges`, `records`) from `places.toml`
+through the same `steps.Steps._names()` parser.
+
 | Camera | The routine | Its state | Sony's instructions |
 |---|---|---|---|
 | A7 IV 6.02 | `0x16d3000`, 2,860 bytes | `0x8f5ffe0` | 19 |
@@ -72,6 +78,7 @@ put together by other code. `src/shutter.S` has a form for it (`#ifdef A6700`).
 | A7CR 2.01 | `0x161b000`, 2,816 bytes | `0x98a1f00` | 18 |
 | A7R V 4.00 | `0x1697000`, 2,860 bytes | `0x8e83f00` | 19 |
 | A7S III 5.01 | `0x1696000`, 2,840 bytes | `0x8ecdf00` | 19 |
+| A9 III 4.00 | `0x17aa000`, 2,828 bytes | `0x9573f00` | 18 |
 | A6700 2.00 | `0x1730000`, 2,696 bytes | `0x148e8f00` | 15 |
 | ZV-E1 2.02 | `0x17d2000`, 2,832 bytes | `0x9691f00` | 18 |
 | ZV-E10 II 1.02 | `0x15cd000`, 2,816 bytes | `0xb7b9f00` | 18 |
@@ -136,7 +143,7 @@ Nobody has tried any form with 59.94p and faster, in S&Q, with half-stop steps, 
 format and the rates, the stepping, the text, the view, the live view widgets, the touch belt and the keys. The untouched program runs beside it, and where the
 angle is not in charge both must do the same. What must come out is worked out in the script, not read from the routine. The coprocessor, which sets the
 shutter, is played: it steps through the list and answers late. 216,717 checks in ten groups on the A7C II, A7CR, ZV-E1 and ZV-E10 II, 219,871 on the A7 IV, A7R V
-and A7S III, and 201,648 on the A6700, none failed.
+and A7S III, 216,752 on the A9 III, and 201,648 on the A6700, none failed.
 
 The builder and the emulation were tested too. 53 wrong forms, among them the wrong settings and functions of points 8 and 9, a way left out, one that
 nothing calls, and a belt's call taken for the menu's, were all noticed. The emulation alone cannot notice a wrong function for a new rate, because it calls the function the places name: that is what
@@ -160,7 +167,7 @@ looked at, set what is set already or is set again right after, give back a regi
 
 ## Status
 
-- **Run on one camera in this form, an A6700, in a try in RAM** (issue 41). On the other seven it is emulated only.
+- **Run on one camera in this form, an A6700, in a try in RAM** (issue 41). On the other eight (including A9 III 4.00) it is emulated only (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`).
 - The card with every feature of a body on it passes the loader's own interpreter (`loader/tests/test_records.py`). The whole emulation of the start-up loader
   has a record per body in `catalogue/cameras/<MODEL>/<FW>/runs/`; a body without one for this version is `test`.
 

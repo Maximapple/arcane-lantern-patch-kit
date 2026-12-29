@@ -344,8 +344,34 @@ def settings(body, folder):
         if str(d) not in sys.path:
             sys.path.insert(0, str(d))
     import ogmenu
-    b = ogmenu.load_body(OPEN_GATE / "bodies" / (body.replace("/", "-") + ".toml"))
-    return ogmenu.sony(b, ogmenu.Files(b, folder))
+    og_body = OPEN_GATE / "bodies" / (body.replace("/", "-") + ".toml")
+    if og_body.exists():
+        b = ogmenu.load_body(og_body)
+        return ogmenu.sony(b, ogmenu.Files(b, folder))
+    import steps
+    s = tomllib.loads((HERE / "places.toml").read_text(encoding="utf-8"))[body]["settings_tables"]
+    app_obj = App(folder)
+    (tv, to, tf, _, _), (dv, do, df, _, _) = app_obj.load[0], app_obj.load[-1]
+
+    class _AppFiles:
+        app = app_obj.data
+        seg0_end, seg1_va = tv + tf, dv
+
+        def _off(self, va):
+            return va - tv + to if tv <= va < tv + tf else va - dv + do
+
+        def u32(self, va):
+            return struct.unpack_from("<I", self.app, self._off(va))[0]
+
+        def at(self, va, n):
+            o = self._off(va)
+            return self.app[o:o + n]
+
+    files = _AppFiles()
+    st = steps.Steps.__new__(steps.Steps)
+    st.f, st.rv, st.s, st.words = files, ogmenu.rela(files.app), s, None
+    st._names()
+    return st
 
 
 def by_name(app, p, st):
