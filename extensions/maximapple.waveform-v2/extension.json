@@ -3,7 +3,7 @@
   "format": "alext/1",
   "id": "maximapple.waveform-v2",
   "name": "Live Exposure Waveform V2 (CP Staging, RAM-Only)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "display",
   "summary": "RAM-only Waveform V2 CP staging and AP/CP guards across 14/16 BIONZ XR bodies (7 with PIC AP overlay sources, plus 7 opt-in CP-only cross-ports).",
   "authors": [
@@ -91,10 +91,16 @@
       "sha256": "26ff5e7afe5692f7ca94fc2099fb4a1e276fb9b1c5e7b8d9f1e9e18b5d196056"
     },
     {
+      "name": "wfm2-cp-tramp-a7rv",
+      "file": "resources/wfm2_cp_tramp_a7rv.bin",
+      "type": "bin",
+      "sha256": "5465d0ec85a28808f129a9eb8d0498523acfe5d53f5459cbb6128977d70596e0"
+    },
+    {
       "name": "wfm2-cp-ram-a7rv",
       "file": "resources/wfm2_cp_ram_a7rv.bin",
       "type": "bin",
-      "sha256": "76b9e3c5f0b9f3eaf703ef4dc0fd3c7da6566078cda698c3e752537961abe478"
+      "sha256": "ff1a54fb194023cd195b1e0ba93c0fc069ec5e9ab007306b0ed6fb66413b9aea"
     },
     {
       "name": "wfm2-cp-mmu-stub-a7cii",
@@ -284,7 +290,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Relocated .text RX (XN=0) payload at 0x00bef3c0..0x00befef0 (a7rv-open-gate-test@74f6734); 0 B overlap with hdmi32 and hdmi32_pro (incl. 16 B guard & DMA line). Conflicts with maximapple.ddxbase: 0xbef3c0..0xbefef0 overlaps ddxcopy_a7r5 (0xbefd00..0xbeff04)."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. Relocated to opt-in CP trampoline 408/1,328 B @ 0x00bef3c0..0x00bef558 (+16 B guard @ 0x00bef558..0x00bef568, +920 B spare) + 2,872 B payload @ 0x00cc0000..0x00cc0b38 (RW 0x126000, unlock flag 0x1267f0); 10/10 Unicorn ARMv7-A Thumb-2 PASS. 0 B overlap (guards + writes) across all 39 extensions on ILCE-7RM5 4.00 (incl. maximapple.ddxbase 1.1.1, hdmi32/hdmi32_pro, and lcd-display-cal). Hooks remain guarded in static alext/1."
     },
     {
       "model": "ILCE-7CM2",

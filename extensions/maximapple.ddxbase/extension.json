@@ -3,7 +3,7 @@
   "format": "alext/1",
   "id": "maximapple.ddxbase",
   "name": "Open-Gate Dead/Hot-Pixel Fix (ddxbase)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "sensor",
   "summary": "Redirects open-gate movie defect-pixel lookup to the full-sensor BASE DDX table inside cpapp-b.bin RAM (Core API 4) across all 16 BIONZ XR bodies.",
   "authors": [
@@ -24,7 +24,7 @@
       "by": "Arcane Lantern",
       "url": "https://github.com/ArcaneLantern",
       "licence": "GPL-3.0-only",
-      "changes": "Integrated alongside ddxbase on ILCE-7RM5 (0xbef900..0xbefde4 + 0xbefee0..0xbeffd4 with 50p/60p 0x820 code=20 3x3, native XN=0), ILCE-7CR (relocated to 0xc2f900, native XN=0), ZV-E10M2 (relocated to 0xbc3900, native XN=0), and ILCE-6700 (0xc12d80, native XN=0). On ILCE-6700 only, 0xc12d80..0xc12ef4 shares the tight tail cave with hdmi32_pro, lcd-display-cal, desqueeze-af, and waveform-v2; on ILCE-7RM5 only, 0xbefef0..0xbeff00 overlaps unarmed experimental waveform-v2's guard."
+      "changes": "Bundled ddxcopy on ILCE-7RM5 (50p/60p 0x820 code=20 3x3, native XN=0), ILCE-7CR (0xc2f900), ZV-E10M2 (0xbc3900), and ILCE-6700 (0xc12d80, shares tail with hdmi32_pro/lcd-display-cal/desqueeze-af/waveform-v2). ILCE-7RM5 4.00 has 0 B overlap vs waveform-v2 1.1.1."
     }
   ],
   "class": "code",
@@ -45,7 +45,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-1_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. a7r5-family ABI, thresh=0x12fc (4860), XN=0 cave 0xb11e80..0xb11f24 (164 B), commit 0x7d6ca0 (4g/42w; sha256 5c8528f46f5a8aa4); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Note: paired BIN2 ddxcopy_a1 (412 B) + NORMAL_ROWS=2460 ddxbase_a1 (156 B) are NOT bundled here because ILCE-1 4.00's sole XN=0 .text tail cave (0xb11d7f..0xb12000, 641 B) is shared with hdmi32 (64 B + 16 B guard) and lcd-display-cal (132 B), and redirecting 2x2-binned open gate without ddxcopy_a1 misplaces hot-pixel coordinates. Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. a7r5-family ABI, thresh=0x12fc (4860), XN=0 cave 0xb11e80..0xb11f24 (164 B), commit 0x7d6ca0 (4g/42w; sha256 5c8528f46f5a8aa4); Unicorn Thumb-2 6/6 PASS, putback SHA-256 exact. Explicit mutual exclusion (v1.1.1): paired BIN2 ddxcopy_a1 (496 B compiled with ziglang 0.13.0 -Os/-Oz) + NORMAL_ROWS=2460 redirect.S (156 B) = 652 B alone, exceeding the 640 B aligned XN=0 tail cave (0xb11d80..0xb12000; 896 B incl. hdmi32 64 B, lcd-display-cal 132 B, and 3x16 B inner guards); 16 B guards are NOT weakened. Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-1M2",
@@ -87,7 +87,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-7RM5_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ddxbase_a7r5 (0xbefee0..0xbeffd4, 244 B, 62w, 4g; 50p/60p 0x820 code=20 3x3 when 0xd5847c==0x0202 and rect_h>1900, stock 0x820/0x2820 untouched) + ddxcopy_a7r5 (native .text XN=0 cave 0xbef900..0xbefde4, 1252 B, hook 0x89ca08, 314w, 6g); all 376 cpapp-b.bin write sites and 10 guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py a7r5 1258/1258 PASS (0 failed). Body-specific coexistence note: on ILCE-7RM5 only, 0xbefef0..0xbeff00 overlaps unarmed experimental maximapple.waveform-v2's guard (disjoint from lcd-display-cal 0xbef168..0xbef1ec and hdmi32 0xbef1f0..0xbef344). Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. ddxbase_a7r5 (0xbefee0..0xbeffd4, 244 B, 62w, 4g; 50p/60p 0x820 code=20 3x3 when 0xd5847c==0x0202 and rect_h>1900, stock 0x820/0x2820 untouched) + ddxcopy_a7r5 (native .text XN=0 cave 0xbef900..0xbefde4, 1252 B, hook 0x89ca08, 314w, 6g); all 376 cpapp-b.bin write sites and 10 guards verified byte-for-byte against stock cpapp-b.bin; emu_hotpixel.py a7r5 1258/1258 PASS (0 failed). 0 B overlap (guards + writes) against maximapple.waveform-v2 1.1.1 (trampoline 0xbef3c0..0xbef568, payload 0xcc0000..0xcc0b38), lcd-display-cal (0xbef168..0xbef1ec), and hdmi32/hdmi32_pro (0xbef1f0..0xbef344). Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILCE-7SM3",
@@ -101,7 +101,7 @@
       "firmware": "4.00",
       "file": "targets/ILCE-9M3_4.00.json",
       "status": "emulated",
-      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. fx2-family ABI, thresh=0x0d30 (3376), XN=0 cave 0xccb980..0xccb9f4 (116 B), commit 0x9604c4 (4g/30w; sha256 5da0e9124aa927f2); Unicorn Thumb-2 5/5 PASS, putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
+      "evidence": "OFFLINE-EMULATED ONLY \u2014 not yet tested on physical hardware. fx2-family ABI, thresh=0x0d30 (3376), XN=0 cave 0xccb980..0xccb9f4 (116 B), commit 0x9604c4 (4g/30w; sha256 5da0e9124aa927f2); Unicorn Thumb-2 5/5 PASS + v1.1.1 11/11 branch/register/stack audit PASS (no -0x20 B shift; bl 0x960830, bl 0x398f1c, b.w 0x9604ca exact), putback SHA-256 exact. Requires Core API 4 platform.json coprocessor windows."
     },
     {
       "model": "ILME-FX2",
