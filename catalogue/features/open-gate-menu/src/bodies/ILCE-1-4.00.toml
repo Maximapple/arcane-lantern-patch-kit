@@ -138,20 +138,26 @@ screen = "lcdratio32_a1_v1"             # S16: the 4:3 panels show the 3:2 pictu
 # 29.97p (M19 v3 / J19 v2) and 25p (PAL) have not run on a camera yet.
 # H19 (ogfile2560r60_a1_v1, 60p/50p) is omitted: it leaves XAVC HS 4K 4:2:2 10-bit unpatched (does not record properly with open gate
 # applied), and menu.c gates File Format and frame rate rather than Record Setting (4:2:0 vs 4:2:2).
-# No ddxbase, clipinfo, or zafrec step exists in the A1 USB kit yet.
+# No ddxbase step exists in the A1 USB kit yet.
+# clipinfo_a1_{cave,commit}_v1 (libmpr.so, 224 of 892 free bytes at 0x2e40a4) and zafrec_a1_v1 (ZafSgcTable 0xc21e54, 3 words)
+# are verified offline in Unicorn against the extracted ILCE-1 4.00 firmware.
 # Status of this menu module: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
 [families.ntsc]
 mode = 0x8c0
 more = [0x820, 0x2820, 0x28c0]          # all four modes in ogsq_a1_v5's rec_modes
+order = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2", "clipinfo_a1_cave_v1", "clipinfo_a1_commit_v1", "outsz2560_a1_v1", "zafrec_a1_v1", "ogsq_a1_v5"]
+hooks = [["clipinfo_a1_cave_v1", "clipinfo_a1_commit_v1"]]
 states = [
   { name = "Off" },
-  { name = "4K 3:2", label = "4K 3:2 (24/30p)", l5 = "ogsq_a1_v5", l16 = "outsz2560_a1_v1", l19 = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P", "30P"], "XAVC S-I 4K" = ["24P", "30P"] } },
+  { name = "4K 3:2", label = "4K 3:2 (24/30p)", l5 = "ogsq_a1_v5", l16 = ["outsz2560_a1_v1", "zafrec_a1_v1"], l19 = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2", "clipinfo_a1_cave_v1", "clipinfo_a1_commit_v1"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P", "30P"], "XAVC S-I 4K" = ["24P", "30P"] } },
 ]
 
 [families.pal]
 mode = 0x820
 more = [0x8c0, 0x2820, 0x28c0]
+order = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2", "clipinfo_a1_cave_v1", "clipinfo_a1_commit_v1", "outsz2560_a1_v1", "zafrec_a1_v1", "ogsq_a1_v5"]
+hooks = [["clipinfo_a1_cave_v1", "clipinfo_a1_commit_v1"]]
 states = [
   { name = "Off" },
-  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_a1_v5", l16 = "outsz2560_a1_v1", l19 = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2"], takes = { "XAVC S 4K" = ["25P"], "XAVC S-I 4K" = ["25P"] } },
+  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_a1_v5", l16 = ["outsz2560_a1_v1", "zafrec_a1_v1"], l19 = ["ogfile2560_hs_s_a1_v3", "ogfilesi2560_a1_v2", "clipinfo_a1_cave_v1", "clipinfo_a1_commit_v1"], takes = { "XAVC S 4K" = ["25P"], "XAVC S-I 4K" = ["25P"] } },
 ]

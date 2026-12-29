@@ -318,7 +318,7 @@ the coprocessor's program tell it: the picture's controller, and after it the on
 gate had changed the first one's table only, so the second gave the receiver the stock number of lines again. Himpq changed seven words of that table on their A6700,
 set to PAL, and the picture stayed right through repeated changes, at both sizes.
 
-`zafrec` does that on all 13 bodies. Sony's own pairs of records follow one rule, and by it the second record follows from the first one of each size. On the
+`zafrec` does that on all 15 bodies. Sony's own pairs of records follow one rule, and by it the second record follows from the first one of each size. On the
 A6700, with its USB kit's window, that gives exactly Himpq's seven words; the item's taller window has its own by the same rule. Sony's own two routines, taken from each body's program and run in an emulator, then give the receiver
 the same numbers both times; without the step they differ in every 3:2 size. **Himpq's A6700 has run it, and from this
 menu the FX3 of issue 22,** with no pink picture. It was in place on two more A6700s and an FX30 (issues 41, 43 and 44), whose testers name no such picture. Please tell us what your
@@ -672,7 +672,7 @@ grlessa's FX30 it cured the pages (issue 40): the delay is gone, the item is as 
 the first press. On turbojosh22's it "responds right away, like Sony's own items" (issue 44). So the reads were what made it slow there. No A6700 has tried the half minute yet. `loader/DESIGN.md` sections
 33.2 and 47.1 have the details.
 
-A1 4.00 and A1 II 4.00 menu modules are **OFFLINE-EMULATED ONLY — not yet tested on physical hardware** (4K 3:2 at 24/30p NTSC and 25p PAL; H19 50p/60p omitted pending 4:2:2 10-bit coverage; `zafrec`, `clipinfo` and `ddxbase` are not yet ported to these menu modules).
+A1 4.00 and A1 II 4.00 menu modules are **OFFLINE-EMULATED ONLY — not yet tested on physical hardware** (4K 3:2 at 24/30p NTSC and 25p PAL; H19 50p/60p omitted pending 4:2:2 10-bit coverage; `clipinfo` and `zafrec` are included and offline-emulated on both bodies; `ddxbase` is not yet ported to these menu modules).
 
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 
