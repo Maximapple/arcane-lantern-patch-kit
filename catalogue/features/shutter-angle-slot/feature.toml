@@ -1,0 +1,19 @@
+id = "shutter-angle-slot"
+name = "Shutter Angle (loader slot)"
+version = "1.0.0"
+category = "recording"
+summary = "Standalone pure pointer-hook shutter angle (360 to 5.6 deg, default 180 deg) for ILCE-9M3 4.00 using the loader's code and data slots (does not collide with shutter-angle)."
+use = "In Movie or S&Q manual-Tv modes (S/M or Flexible Exposure), shutter angle starts enabled at 180 degrees. Turn the shutter dial or button to step through the 19 angles (360 to 5.6 degrees); Monitor Preview shows the active angle. Stills and auto-Tv modes stay stock."
+class = "code"
+when = ["session"]
+routes = ["card", "ram"]
+
+[format]
+name = "alcat/1"
+build = "376f944dc9aa76e2fe57eb9ad677fbb3"
+
+[credit]
+by = "Arcane Lantern"
+url = "https://github.com/ArcaneLantern"
+licence = "GPL-3.0-only"
+terms = "NOTICE, section 7: keep this credit and link, mark your changes, never present this work as your own, never use our names to promote a derivative"
