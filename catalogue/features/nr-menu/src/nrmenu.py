@@ -510,6 +510,11 @@ def module_header(body, files, image, sym):
     else:
         need(ptr[0]["va"] != H["ptr"][0]["va"], "the hook is the Open Gate menu's own")
         need(hk["old"] == m["appfw"]["page_vis_old"], "the hook's function is not Sony's \"always\"")
+        leaf = (hk["record"] + hk["at"]) - (0x70 + lay["shift"])
+        need(files.at(leaf + 0x28, 2) == b"\x01\x01", "the hook leaf at %#x is not enabled in both Stills and Movie (+0x28/+0x29)" % leaf)
+        col_at = leaf + lay.get("leaf_cols_at", 0x2C) + lay.get("col_bytes", 2) * m["appfw"]["column"]
+        col_v = files.at(col_at, 1)[0] if lay.get("col_bytes", 2) == 1 else struct.unpack("<H", files.at(col_at, 2))[0]
+        need(col_v == 1, "the hook leaf at %#x is not enabled for this product column (%d)" % (leaf, m["appfw"]["column"]))
         # of Movie Settings' record what this module goes by: its number, title and flags. The columns after them say on which products
         # Sony shows the page; they are the Open Gate module's own last guard
         pg = m["appfw"]["page"]

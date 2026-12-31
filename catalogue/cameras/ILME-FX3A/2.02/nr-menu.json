@@ -19,7 +19,7 @@
   "build": "8ae525af5a794cc946568e49f0952ef6"
  },
  "inputs": {
-  "design": "nrsw_fx3a_v5",
+  "design": "nrsw_fx3a_v6",
   "design_build": null,
   "from": "catalogue/features/nr-menu/src/nrmenu.py: nr.c with ILME-FX3A-2.02.toml and the Open Gate menu's body file",
   "core_api_min": 3,
@@ -39,7 +39,7 @@
   ],
   "modules": [
    {
-    "name": "nrsw_fx3a_v5",
+    "name": "nrsw_fx3a_v6",
     "kind": "app-code",
     "ops": [
      {
@@ -81,14 +81,14 @@
       "op": "guard",
       "space": "app",
       "file": "appFw.so",
-      "addr": "0x43d55f8",
-      "len": 16
+      "addr": "0x43abad8",
+      "len": 8
      },
      {
       "op": "guard",
       "space": "app",
       "file": "appFw.so",
-      "addr": "0x43d5608",
+      "addr": "0x43abae8",
       "len": 16
      },
      {
@@ -156,7 +156,7 @@
       "op": "ptr",
       "space": "app",
       "file": "appFw.so",
-      "addr": "0x43d5618",
+      "addr": "0x43abaf8",
       "old": {
        "file": "appFw.so",
        "off": "0x1e34b14"
@@ -209,7 +209,7 @@
   ],
   "modules": [
    {
-    "name": "nrsw_fx3a_v5",
+    "name": "nrsw_fx3a_v6",
     "kind": "app-code",
     "ops": [
      {
@@ -251,15 +251,15 @@
       "op": "guard",
       "space": "app",
       "file": "appFw.so",
-      "addr": "0x43d55f8",
-      "bytes": "de6a1c025c761c02c229000287020000"
+      "addr": "0x43abad8",
+      "bytes": "010101010d000000"
      },
      {
       "op": "guard",
       "space": "app",
       "file": "appFw.so",
-      "addr": "0x43d5608",
-      "bytes": "87020000010000008503000000000000"
+      "addr": "0x43abae8",
+      "bytes": "92400002990300003c17000000000000"
      },
      {
       "op": "write",
@@ -331,7 +331,7 @@
       "op": "ptr",
       "space": "app",
       "file": "appFw.so",
-      "addr": "0x43d5618",
+      "addr": "0x43abaf8",
       "old": {
        "file": "appFw.so",
        "off": "0x1e34b14"
