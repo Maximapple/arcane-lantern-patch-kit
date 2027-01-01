@@ -71,7 +71,14 @@ FEATURE = "catalogue/features/nr-menu/src/nrmenu.py"
 def load_body(path):
     """The body file here, with the Open Gate menu's body file for the same camera under "menu" (its item replaced by ours)."""
     b = catalib.load_toml(path)
-    m = ogmenu.load_body(OG / "bodies" / Path(path).name)
+    og_path = OG / "bodies" / Path(path).name
+    if og_path.exists():
+        m = ogmenu.load_body(og_path)
+    else:
+        need("menu" in b, "%s: no Open Gate body file and no inline [menu]" % path)
+        m = dict(b["menu"])
+        m.setdefault("model", b["model"])
+        m.setdefault("firmware", b["firmware"])
     need((b["model"], b["firmware"]) == (m["model"], m["firmware"]), "the two body files are not of one camera")
     b["menu"] = m
     if "page" in b:                                      # the items go to another page of Sony's than the Open Gate item, with its own hook
@@ -265,7 +272,7 @@ def menu_of(body, files):
     titles, counts = items(body)
     if not sub:
         # the key events: those of Movie Settings' own items, which stand for "no key" there (the Open Gate item's are its custom key's)
-        kids = [files_ptr(files, a["page"] + 0x78 + sh + 16 * k) for k in range(8)]
+        kids = [files_ptr(files, a["page"] + lay.get("page_kids_at", 0x70 + sh) + 8 + 16 * k) for k in range(8)]
         ev = {files.at(k + 0x18, 8) for k in kids}
         need(len(ev) == 1 and len(set(struct.unpack("<II", next(iter(ev))))) == 1, "Movie Settings' first items have no one pair of empty key events")
         d[0x18:0x20] = next(iter(ev))
@@ -350,7 +357,7 @@ def menu_of(body, files):
     need(konst_at <= 0x2000, "the items do not fit two data pages")
     out = ["#define HAVE_TAKEOVER %d" % take, "#define HAVE_SUBPAGE %d" % sub, "#define PAGE_VA 0x%xUL" % a["page"], "#define PAGE_COUNT0 %dU" % a["page_count0"],
            "#define PAGE_COUNT_OFF 0x%xUL" % a["page_count_off"], "#define PAGE_MAX %dU" % most, "#define KONST_AT 0x%xUL" % konst_at,
-           "#define PAGE_KIDS_AT 0x%xUL" % (0x10 if sub else 0x70 + sh), "#define KIDS_AT 0x%xUL" % kids_at,
+           "#define PAGE_KIDS_AT 0x%xUL" % (0x10 if sub else lay.get("page_kids_at", 0x70 + sh)), "#define KIDS_AT 0x%xUL" % kids_at,
            "#define IMAGE_AT 0x%xUL" % IMAGE_AT, "#define IMAGE_LEN 0x%xUL" % len(im.b), "#define NFIX %du" % len(im.fix), "#define NINS %du" % (len(ins) // 16)]
     if sub:
         c, kid = a["cache"], lambda i: (files.u32(a["kids0"] + 24 * i), files_ptr(files, a["kids0"] + 24 * i + 8))
@@ -361,7 +368,7 @@ def menu_of(body, files):
                 "#define RC_VA 0x%xUL" % c["row"], "#define LEAF_NO0 %dU" % leaf_no[0]]
     else:
         out += ["#define PAGE_VIS_AT 0x%xUL        /* the page's own visibility function, called once before the items are added */" % (a["page"] + 0x20)]
-        need(not any(files.at(a["page"] + 0x70 + sh + 16 * a["page_count0"], 16 * (most - a["page_count0"]))), "Movie Settings' next child slots are not free")
+        need(not any(files.at(a["page"] + lay.get("page_kids_at", 0x70 + sh) + 16 * a["page_count0"], 16 * (most - a["page_count0"]))), "Movie Settings' next child slots are not free")
     return out, im, ins, opts, konst_at
 
 

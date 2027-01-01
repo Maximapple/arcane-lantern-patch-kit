@@ -638,7 +638,16 @@ LAYOUTS = {"a7iv": {"row_bytes": 0x80, "columns": 20, "row_ptrs": (), "text_at":
            "fx6": {"row_bytes": 0x88, "columns": 7, "col_bytes": 1, "row_ptrs": (0x30, 0x70), "cond_at": 0x30, "inhibit_at": 0x70,
                    "text_at": 0x04, "help_at": 0x0C, "cols_at": 0x24, "alias": False, "fn_zero": (0x30, 0x70), "value_at": 0x38,
                    "leaf_columns": 7, "leaf_cols_at": 0x34, "leaf_count_at": 0x3C, "dmmap": False, "shift": None, "subpage": True,
-                   "rows_at": 0x40, "desc_len": 0xE0, "leaf_relocated": (0x40, 0x68, 0x70, 0x78, 0x80, 0x88, 0x90, 0xC8)}}
+                   "rows_at": 0x40, "desc_len": 0xE0, "leaf_relocated": (0x40, 0x68, 0x70, 0x78, 0x80, 0x88, 0x90, 0xC8)},
+           "a1": {"row_bytes": 0xB0, "columns": 17, "row_ptrs": (0x50, 0x90), "cond_at": 0x50, "inhibit_at": 0x90,
+                  "text_at": 0x04, "help_at": 0x0C, "cols_at": 0x1C, "alias": False,
+                  "fn_zero": (0x50, 0x68, 0x90, 0x98), "value_at": 0x58, "leaf_columns": 17, "leaf_count_at": 0x50,
+                  "dmmap": False, "shift": 0, "page_count_offs": (0x5C,), "page_kids_at": 0x68,
+                  "page_guards": ((0x00, 16), (0x10, 16), (0x3A, 16), (0x4A, 18))},
+           "a1m2": {"row_bytes": 0xB8, "columns": 19, "row_ptrs": (0x58, 0x98), "cond_at": 0x58, "inhibit_at": 0x98,
+                    "text_at": 0x04, "help_at": 0x0C, "cols_at": 0x1C, "alias": False,
+                    "fn_zero": (0x58, 0x70, 0x98, 0xA0), "value_at": 0x60, "leaf_columns": 19, "leaf_count_at": 0x54,
+                    "dmmap": False, "shift": 0}}
 
 
 def item_images(body, files, n):
@@ -1036,7 +1045,7 @@ def pool(body, F, files, tables, title="Open Gate"):
             "#define ROWS_OFF 0x%xUL" % it["rows_off"], "#define DESCLEN %dU" % it["desc_len"]]
     if not sub:
         out += ["#define LEAF_ROWS_AT 0x%xUL" % (0x58 + lay["shift"]), "#define LEAF_FN_AT 0x%xUL" % (0x70 + lay["shift"]),
-                "#define PAGE_KIDS_AT 0x%xUL" % (0x70 + lay["shift"])]
+                "#define PAGE_KIDS_AT 0x%xUL" % lay.get("page_kids_at", 0x70 + lay["shift"])]
         need(it["desc_len"] == 0xC0 + lay["shift"], "the descriptor's length is not that of the %s layout" % a["layout"])
     else:
         # the FX6's branch: the sub-page record {id, title, count, 0, children}, its full child list copied into the data page with the
@@ -1233,8 +1242,9 @@ def module_header(body, files, image, sym):
     pva = page + 0x20
     need(e.relative(pva) == a["page_vis_old"], "the page's visibility function is not the one the body file names")
     need(files.u32(page + a["page_count_off"]) == a["page_count0"], "the page's child count is not the body file's")
-    need(a["page_count_off"] in (0x60 + sh, 0x64 + sh), "the page's child count is at +0x60 or +0x64 (with the layout's shift)")
-    need(not any(files.at(page + 0x70 + sh + 16 * a["page_count0"], 16)), "the page's next child slot is not free")
+    need(a["page_count_off"] in lay.get("page_count_offs", (0x60 + sh, 0x64 + sh)),
+         "the page's child count is not at the layout's offset")
+    need(not any(files.at(page + lay.get("page_kids_at", 0x70 + sh) + 16 * a["page_count0"], 16)), "the page's next child slot is not free")
     for x in s0 + ds:
         need(not rel & set(range(x["off"], x["off"] + len(x["stock"]))), "a guard or site is relocated: %#x" % x["off"])
     return {"lib": "appFw.so", "s0": s0, "ds": ds, "trees": [], "block": image,

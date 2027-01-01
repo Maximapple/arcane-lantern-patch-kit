@@ -1,0 +1,190 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+# Copyright (C) 2026 Maximapple (contributor; see NOTICE)
+#
+# The Noise Reduction and Roll Lock menu's places in the A1 4.00 (ILCE-1).
+# Layout "a1" has no Open Gate body file in this branch yet, so the verified
+# menu places are embedded under [menu.*].
+# Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+
+model = "ILCE-1"
+firmware = "4.00"
+magic = 0x3141524e                      # "NRA1"
+design = "nrsw_a1_v1"
+note = "OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+
+[switch.temporal]                       # cmp r2, #3 -> movs r2, #1
+at = 0x42a4c8
+old = "032a"
+new = "0122"
+
+[switch.luminance]                      # cmp r1, #2 -> movs r1, #1
+at = 0x338ee4
+old = "0229"
+new = "0121"
+
+[switch.color]                          # ldrb r2, [r1, r2] -> movs r2, #0
+at = 0x339108
+old = "8a5c"
+new = "0022"
+
+[switch.high_iso]                       # ldrh r1, [r2, r1] -> uxtb r1, r1
+at = 0xa1edea
+old = "515a"
+new = "c9b2"
+
+[roll.gate]                             # beq -> nop: the roll filter always takes Sony's hold path
+at = 0x9af0fe
+old = "5ed0"
+new = "00bf"
+
+[roll.xy_a]                             # ldrh r2, [r2] -> movs r2, #0
+at = 0x9afbec
+old = "1288"
+new = "0022"
+
+[roll.xy_b]                             # ldrh r0, [r0] -> movs r0, #0
+at = 0x9afbf8
+old = "0088"
+new = "0020"
+
+[roll.angle_1]                          # ldrsh.w r0, [r0] -> mov.w r0, #0 (first half)
+at = 0x9afc06
+old = "b0f9"
+new = "4ff0"
+
+[roll.angle_2]                          # the same
+at = 0x9afc14
+old = "b0f9"
+new = "4ff0"
+
+[item]
+data_index = 0x708
+option0 = 5610
+on_text = 0x200a024
+off_text = 0x200a00f
+
+[hook]                                  # File Format leaf 0x4f58460: Stills=1, Movie=1, col[4]=1
+record = 0x4f584b0
+at = 0x20
+old = 0x19142c0
+
+[mode_change]
+sub = 0x2438c34
+outer = 0x2438c84
+
+[menu.appfw]
+data_delta = 0x10000
+dlsym = 0x1362720
+system_mode = 0x2438c0c
+file_format = 0x724ee58
+page = 0x4f2a6b8
+page_menu_id = 35
+page_count0 = 36
+page_count_off = 0x5c
+page_vis_old = 0x19142c0
+row_template = 0x4f6da78
+off_text = 0x200a00f
+column = 4
+layout = "a1"
+
+[menu.appfw.dialog]
+site = 0x17cc0b0
+target_old = 0x17cbf7c
+target_new = 0x17cc028
+
+[menu.appfw.containers]
+leaf = 0x6a41758
+opt = 0x6a41668
+om = 0x6a41728
+dg = 0x6a416f8
+
+[menu.appfw.inserters]
+leaf = 0x19429d8
+opt = 0x1942c2c
+om = 0x194357c
+dg = 0x19437d0
+
+[menu.appfw.custom_key]
+base = 0x36ff488
+hdr = 0x37546d8
+count = 0x37546e0
+g0 = 0x36ff498
+g0_name = 0x200606e
+ev_on = 0x21600d1
+ev_off = 0x21600d2
+ev_old = 228
+event_map = 0x6a417e8
+tabs = 6
+item_bytes = 0xf4
+ref_slot = 2
+ref_index = 0x3da
+ref_columns = [1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0]
+g0_slots = 22
+hdr_id = 0x38
+count_min = 4
+count_max = 8
+
+[menu.appfw.item]
+data_index = 0x700
+menu_id = 0x700
+option0 = 5600
+group = 0
+screen = 0x2d2
+key_screen = 0xc1
+modal = 0x0101
+no_setting = 0x308a
+guide = 0x405d
+desc_b8 = [0x405d, 0x968]
+desc_off = 0x400
+rows_off = 0x500
+desc_len = 0xc0
+
+[menu.appfw.rec_frame_rate]
+formats = [5, 6, 7, 8, 9, 10, 11]
+items = [[0x18add48, 0x19042ec], [0x18ade28, 0x1904164], [0x18adf08, 0x1903f6c], [0x18adfe8, 0x1903d74],
+         [0x18ae0c8, 0x1903bec], [0x18ae1a8, 0x1903a64], [0x18ae288, 0x19038a4]]
+
+[menu.appfw.ntsc_pal]
+place = 0x7219288
+ntsc = [107, 4401, 4401]
+pal = [107, 4402, 4402]
+
+[menu.appfw.settings]
+names = 0x4d2c3c0
+types = 0x3a5bf80
+ranges = 0x3a8e640
+records = 0x4c65f08
+record_bytes = 48
+kept = 8
+
+[menu.appfw.steps]
+mode = 0x5021600
+format = 0x502b068
+rec = 0x502b108
+crop = 0x50262e8
+mode_to = 0xf5c0
+mode_new = 0x2c4a0d0
+raw_out = 0x15de668
+rec_new = 0x2c20ee8
+rec_bytes = 0x330
+rec_made = 0x2c21148
+
+[menu.libobj]
+inst = 0x170b18
+mktext = 0x120148
+impl = 0x2d2168
+
+[menu.coprocessor]
+imager = 0x13399e0
+ctrl_drvparam = 0x684
+rec = 0x15c
+lo = 0x108000
+hi = 0x10000000
+buffer_phys = [0x400000000, 0x500000000]
+
+[menu.avcam]
+phys = 0x401000000
+
+[menu.libmpr]
+symbol = "_ZN3mpr4EditEPv"

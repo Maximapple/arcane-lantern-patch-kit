@@ -1,0 +1,166 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+# Copyright (C) 2026 Maximapple (contributor; see NOTICE)
+#
+# The Noise Reduction menu's places in the A1 II 4.00 (ILCE-1M2).
+# Layout "a1m2" has no Open Gate body file in this branch yet, so the verified
+# menu places are embedded under [menu.*]. No [roll]: A1 II uses the newer
+# stabilizer layout.
+# Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+
+model = "ILCE-1M2"
+firmware = "4.00"
+magic = 0x3241524e                      # "NRA2"
+design = "nrsw_a1m2_v1"
+note = "OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+
+[switch.temporal]                       # cmp r2, #3 -> movs r2, #1
+at = 0x508f04
+old = "032a"
+new = "0122"
+
+[switch.luminance]                      # cbz r1 -> movs r1, #1
+at = 0x3ba144
+old = "41b1"
+new = "0121"
+
+[switch.color]                          # ldrb r2, [r1, r2] -> movs r2, #0
+at = 0x3ba4cc
+old = "8a5c"
+new = "0022"
+
+[switch.high_iso]                       # ldrh r1, [r2, r1] -> uxtb r1, r1
+at = 0x533f98
+old = "515a"
+new = "c9b2"
+
+[item]
+data_index = 0x708
+option0 = 5610
+on_text = 0x200a024
+off_text = 0x200a00f
+
+[hook]                                  # File Format leaf 0x557bad8: Stills=1, Movie=1, col[3]=1
+record = 0x557bb28
+at = 0x20
+old = 0x1abbe54
+
+[mode_change]
+sub = 0x268eb64
+outer = 0x268ebb4
+
+[menu.appfw]
+data_delta = 0x10000
+dlsym = 0x155fe80
+system_mode = 0x268eb3c
+file_format = 0x7938f80
+page = 0x554a2f0
+page_menu_id = 35
+page_count0 = 36
+page_count_off = 0x60
+page_vis_old = 0x1abbe54
+row_template = 0x5592118
+off_text = 0x200a00f
+column = 3
+layout = "a1m2"
+
+[menu.appfw.dialog]
+site = 0x196432c
+target_old = 0x19641f8
+target_new = 0x19642a4
+
+[menu.appfw.containers]
+leaf = 0x70e42f8
+opt = 0x70e4208
+om = 0x70e42c8
+dg = 0x70e4298
+
+[menu.appfw.inserters]
+leaf = 0x1aec148
+opt = 0x1aec39c
+om = 0x1aeccec
+dg = 0x1aecf40
+
+[menu.appfw.custom_key]
+base = 0x3a6a490
+hdr = 0x3acd4b8
+count = 0x3acd4c0
+g0 = 0x3a6a4a0
+g0_name = 0x200606e
+ev_on = 0x21600df
+ev_off = 0x21600e0
+ev_old = 232
+event_map = 0x70e4388
+tabs = 6
+item_bytes = 0x110
+ref_slot = 2
+ref_index = 0x400
+ref_columns = [1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0]
+g0_slots = 24
+hdr_id = 0x38
+count_min = 4
+count_max = 8
+
+[menu.appfw.item]
+data_index = 0x700
+menu_id = 0x700
+option0 = 5600
+group = 0
+screen = 0x2e0
+key_screen = 0xce
+modal = 0x0101
+no_setting = 0x3294
+guide = 0x4322
+desc_b8 = [0x4322, 0x9dd]
+desc_off = 0x400
+rows_off = 0x500
+desc_len = 0xc0
+
+[menu.appfw.rec_frame_rate]
+formats = [5, 6, 7, 8, 9, 10, 11]
+items = [[0x1a527f8, 0x1aab97c], [0x1a528d8, 0x1aab7f4], [0x1a529b8, 0x1aab5fc], [0x1a52a98, 0x1aab404],
+         [0x1a52b78, 0x1aab27c], [0x1a52c58, 0x1aab0f4], [0x1a52d38, 0x1aaaf34]]
+
+[menu.appfw.ntsc_pal]
+place = 0x7901fb0
+ntsc = [115, 4526, 4526]
+pal = [115, 4527, 4527]
+
+[menu.appfw.settings]
+names = 0x53341b0
+types = 0x3df3178
+ranges = 0x3e26d78
+records = 0x5265688
+record_bytes = 48
+kept = 8
+
+[menu.appfw.steps]
+mode = 0x5652be0
+format = 0x565d4e8
+rec = 0x565d588
+crop = 0x5658448
+mode_to = 0xf590
+mode_new = 0x2ef4ad0
+raw_out = 0x17649a8
+rec_new = 0x2ecbfa4
+rec_bytes = 0x470
+rec_made = 0x2ecc21c
+
+[menu.libobj]
+inst = 0x1716d8
+mktext = 0x120cfc
+impl = 0x2d3170
+
+[menu.coprocessor]
+imager = 0x1790350
+ctrl_drvparam = 0x6cc
+rec = 0x170
+lo = 0x108000
+hi = 0x10000000
+buffer_phys = [0x400000000, 0x500000000]
+
+[menu.avcam]
+phys = 0x401000000
+
+[menu.libmpr]
+symbol = "_ZN3mpr4EditEPv"

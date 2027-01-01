@@ -944,7 +944,7 @@ def roll_cases(X, case, choose):
 def menu_cases(X, case, part, parts):
     a, lay = X.a, X.lay
     pg, cat, c0 = a["page"], a["page"] + a["page_count_off"], a["page_count0"]
-    kat = pg + (0x10 if X.sub else 0x70 + (lay["shift"] or 0))
+    kat = pg + (0x10 if X.sub else lay.get("page_kids_at", 0x70 + (lay["shift"] or 0)))
     leaves = [struct.unpack_from("<Q", X.im.b, X.num("KIDS_AT") - N.IMAGE_AT + (24 if X.sub else 16) * i)[0] for i in range(X.nitem)]
     descs = [v for at, kind, v in X.im.fix if at >= X.num("KIDS_AT") and kind == 0]
     names = list(X.titles) + ["Custom"] + ([] if X.body["item"].get("on_text") else ["On"])
@@ -981,7 +981,7 @@ def menu_cases(X, case, part, parts):
 
 def menu_added(X, case, cam, kids, stock, record, leaves, descs, names):
     a, pg = X.a, X.a["page"]
-    cat, c0, kat = pg + a["page_count_off"], a["page_count0"], pg + (0x10 if X.sub else 0x70 + (X.lay["shift"] or 0))
+    cat, c0, kat = pg + a["page_count_off"], a["page_count0"], pg + (0x10 if X.sub else X.lay.get("page_kids_at", 0x70 + (X.lay["shift"] or 0)))
     for extra in (0, 1, 3):
         e = cam(sysmode=2)
         if extra and not X.sub:                              # the Open Gate menu's item (and others) already there
