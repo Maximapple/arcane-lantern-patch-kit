@@ -551,10 +551,10 @@ those two steps into a state:
   looks after every write of every case that no branch is in place without the whole routine (a control with the order
   turned round is caught).
 
-**The A7R V, A7CR, A6700 and ZV-E10 II have a second step with it (`ddxcopy`),** because `ddxbase` alone corrects the wrong pixels there:
+**The A7R V, A7CR, A6700, ZV-E10 II and A1 have a second step with it (`ddxcopy`),** because `ddxbase` alone corrects the wrong pixels there:
 
-- On the two 61-megapixel bodies 4K joins 2 x 2 pixels of the sensor to one. The lists name the single ones, so the places are wrong all over the picture.
-- On the other two the picture begins at column 134, and the hardware counts that edge in fours. Every correction lands 2 pixels too far to the right.
+- On the two 61-megapixel bodies and the A1 (sensor mode `0x14`, `code=4`), 4K joins 2 x 2 pixels of the sensor to one. The lists name the single ones, so the places are wrong all over the picture.
+- On the A6700 and ZV-E10 II the picture begins at column 134, and the hardware counts that edge in fours. Every correction lands 2 pixels too far to the right.
 
 This came out when the contributed steps (a7rv-open-gate-test pull request 7, a6700-open-gate-test 26, zve10ii-open-gate-test 12) were run in the cameras'
 own programs. Maximapple had met the second fault on the FX30 and cured it in that kit's step. `ddxcopy` is Arcane Lantern's, written after it: it moves
@@ -566,7 +566,9 @@ source, its emulator and what they showed are in [src/hotpixel](src/hotpixel/REA
 | FX30 | testers' FX30s (that kit's issues 46 and 49) |
 | ZV-E1 | its author's camera, 25p: the very bright pixels of a dark clip went from 92 to 0 (that kit's pull request 49) |
 | A7S III | a tester's camera, one body, 3840 x 2560, applied from the Mac kit: "the pixel fix seems to work", with a clip (that kit's issue 31, interlandim) |
-| FX2, A7 IV, A7C II, A7R V, A7CR, A6700, ZV-E10 II | emulated only |
+| FX2, A7 IV, A7C II, A7R V, A7CR, A6700, ZV-E10 II, A1 | emulated only |
+
+On the A1 4.00 (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`), `ddxbase` (`NORMAL_ROWS=2460`, modes `0x820`/`0x2820`/`0x8c0`/`0x28c0`, 156 bytes at `0xb11f4c`, hook `0x7d6ca0`) and a compact Thumb-2 `BIN2` + `STUB` `ddxcopy` (`hotpixel_a1.S`, 412 bytes at `0xb11d90`, hook `0x7d63f0`) share the sole 641-byte zero code cave `0xb11d7f..0xb12000` with 16-byte zero guards; 8K modes (`0x280`/`0x2c0`) are left untouched.
 
 On the A7R V it serves 24p, 25p and 30p. It leaves the mode of 60p and 50p alone, so there such pixels can still show.
 
@@ -672,7 +674,7 @@ grlessa's FX30 it cured the pages (issue 40): the delay is gone, the item is as 
 the first press. On turbojosh22's it "responds right away, like Sony's own items" (issue 44). So the reads were what made it slow there. No A6700 has tried the half minute yet. `loader/DESIGN.md` sections
 33.2 and 47.1 have the details.
 
-A1 4.00 and A1 II 4.00 menu modules are **OFFLINE-EMULATED ONLY — not yet tested on physical hardware** (4K 3:2 at 24/30p NTSC and 25p PAL; H19 50p/60p omitted pending 4:2:2 10-bit coverage; `clipinfo` and `zafrec` are included and offline-emulated on both bodies; `ddxbase` is not yet ported to these menu modules).
+A1 4.00 and A1 II 4.00 menu modules are **OFFLINE-EMULATED ONLY — not yet tested on physical hardware** (4K 3:2 at 24/30p NTSC and 25p PAL; H19 50p/60p omitted pending 4:2:2 10-bit coverage; `focus32`, `clipinfo`, `zafrec` v2, and `ddxbase` + `ddxcopy` are included and offline-emulated on both bodies).
 
 **Status:** by the run records of each camera (`catalogue.py matrix`). A body without a run record is `test`.
 

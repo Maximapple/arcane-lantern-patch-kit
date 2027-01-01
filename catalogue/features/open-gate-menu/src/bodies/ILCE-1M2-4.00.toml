@@ -138,7 +138,9 @@ screen = "lcdfill_a1m2_v1"              # S16: the 3:2 rear screen filled with t
 # XAVC S-I 4K on an A1 II (issue 4 of that kit). 29.97p (M19 v3 / J19 v2) and 25p (PAL) have not run on a camera yet.
 # H19 (ogfile2560r60_a1m2_v1, 60p/50p) is omitted: it leaves XAVC HS 4K 4:2:2 10-bit unpatched (does not record properly with open gate
 # applied), and menu.c gates File Format and frame rate rather than Record Setting (4:2:0 vs 4:2:2).
-# No ddxbase step exists in the A1 II USB kit yet.
+# No ddxbase step exists in the A1 II USB kit yet; ddxbase_a1m2 and BIN2 ddxcopy_a1m2 (src/hotpixel/, hotpixel.S + hotpixel.c) are built
+# and offline-emulated here sharing the 3,889-byte zero cave at 0xcc80cf..0xcc9000 with focus32_a1m2 (16-byte zero guards on all boundaries:
+# ddxcopy_a1m2 496 B at 0xcc8800, focus32_a1m2 76 B at 0xcc8c00, ddxbase_a1m2 156 B at 0xcc8f40).
 # clipinfo_a1m2_{cave,commit}_v1 (libmpr.so, 224 of 2028 free bytes at 0x2e9814), zafrec_a1m2_v2 (ZafSgcTable 0xe18e14 / 0xe190c4, full stacked-sensor
 # rule from focus_rows.py), and focus32_a1m2_{cave,commit}_v1 (76 bytes at 0xcc8c00) are verified offline in Unicorn against the extracted
 # ILCE-1M2 4.00 firmware.
@@ -146,19 +148,19 @@ screen = "lcdfill_a1m2_v1"              # S16: the 3:2 rear screen filled with t
 [families.ntsc]
 mode = 0x8c0
 more = [0x820, 0x2820, 0x28c0]          # all four modes in ogsq_a1m2_v5's rec_modes
-order = ["focus32_a1m2_cave_v1", "ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1", "outsz2560_a1m2_v1", "zafrec_a1m2_v2", "ogsq_a1m2_v5", "focus32_a1m2_commit_v1"]
-hooks = [["focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], ["clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"]]
+order = ["focus32_a1m2_cave_v1", "ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1", "outsz2560_a1m2_v1", "ddxcopy_a1m2_cave_v1", "ddxcopy_a1m2_commit_v1", "ddxbase_a1m2_cave_v1", "ddxbase_a1m2_commit_v1", "zafrec_a1m2_v2", "ogsq_a1m2_v5", "focus32_a1m2_commit_v1"]
+hooks = [["focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], ["clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"], ["ddxcopy_a1m2_cave_v1", "ddxcopy_a1m2_commit_v1"], ["ddxbase_a1m2_cave_v1", "ddxbase_a1m2_commit_v1"]]
 states = [
   { name = "Off" },
-  { name = "4K 3:2", label = "4K 3:2 (24/30p)", l5 = "ogsq_a1m2_v5", l16 = ["outsz2560_a1m2_v1", "zafrec_a1m2_v2", "focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], l19 = ["ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P", "30P"], "XAVC S-I 4K" = ["24P", "30P"] } },
+  { name = "4K 3:2", label = "4K 3:2 (24/30p)", l5 = "ogsq_a1m2_v5", l16 = ["outsz2560_a1m2_v1", "ddxcopy_a1m2_cave_v1", "ddxcopy_a1m2_commit_v1", "ddxbase_a1m2_cave_v1", "ddxbase_a1m2_commit_v1", "zafrec_a1m2_v2", "focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], l19 = ["ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"], takes = { "XAVC HS 4K" = ["24P"], "XAVC S 4K" = ["24P", "30P"], "XAVC S-I 4K" = ["24P", "30P"] } },
 ]
 
 [families.pal]
 mode = 0x820
 more = [0x8c0, 0x2820, 0x28c0]
-order = ["focus32_a1m2_cave_v1", "ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1", "outsz2560_a1m2_v1", "zafrec_a1m2_v2", "ogsq_a1m2_v5", "focus32_a1m2_commit_v1"]
-hooks = [["focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], ["clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"]]
+order = ["focus32_a1m2_cave_v1", "ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1", "outsz2560_a1m2_v1", "ddxcopy_a1m2_cave_v1", "ddxcopy_a1m2_commit_v1", "ddxbase_a1m2_cave_v1", "ddxbase_a1m2_commit_v1", "zafrec_a1m2_v2", "ogsq_a1m2_v5", "focus32_a1m2_commit_v1"]
+hooks = [["focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], ["clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"], ["ddxcopy_a1m2_cave_v1", "ddxcopy_a1m2_commit_v1"], ["ddxbase_a1m2_cave_v1", "ddxbase_a1m2_commit_v1"]]
 states = [
   { name = "Off" },
-  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_a1m2_v5", l16 = ["outsz2560_a1m2_v1", "zafrec_a1m2_v2", "focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], l19 = ["ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"], takes = { "XAVC S 4K" = ["25P"], "XAVC S-I 4K" = ["25P"] } },
+  { name = "4K 3:2", label = "4K 3:2 (25p)", l5 = "ogsq_a1m2_v5", l16 = ["outsz2560_a1m2_v1", "ddxcopy_a1m2_cave_v1", "ddxcopy_a1m2_commit_v1", "ddxbase_a1m2_cave_v1", "ddxbase_a1m2_commit_v1", "zafrec_a1m2_v2", "focus32_a1m2_cave_v1", "focus32_a1m2_commit_v1"], l19 = ["ogfile2560_hs_s_a1m2_v3", "ogfilesi2560_a1m2_v2", "clipinfo_a1m2_cave_v1", "clipinfo_a1m2_commit_v1"], takes = { "XAVC S 4K" = ["25P"], "XAVC S-I 4K" = ["25P"] } },
 ]

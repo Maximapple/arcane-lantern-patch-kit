@@ -13,6 +13,8 @@
  * bodies' places it assembles to exactly those (build_hotpixel.py --contributed).
  *   APSC   the five drive modes of the APS-C bodies: 0x820, 0x880, 0x8c0 and their twins with 0x10
  *   OLDER  the ZV-E10 II, whose code around the call is of an older kind
+ *   A1     ILCE-1 / ILCE-1M2: 4K open-gate modes 0x820 and 0x8c0 (and 0x2000 twins)
+ *   A1M2   ILCE-1M2: caller passes switches at [r7, #0xc] (not r9) and lookup reads halfword [r5, #4]
  */
     .syntax unified
     .thumb
@@ -25,6 +27,12 @@ redirect:
 #endif
     ldr.w   r12, [r6]                       /* the read-out's number; 0x2000 marks its cropped twin */
     bic     r12, r12, #0x2000
+#ifdef A1
+    cmp.w   r12, #0x820
+    beq     1f
+    cmp.w   r12, #0x8c0
+    bne     9f
+#else
 #ifdef APSC
     bic     r12, r12, #0x10
     cmp.w   r12, #0x820
@@ -34,6 +42,7 @@ redirect:
     beq     1f
     cmp.w   r12, #0x8c0
     bne     9f
+#endif
 1:  ldr.w   r12, [r2]                       /* the camera has no list for it: nothing to correct */
     movw    lr, #0xffff
     cmp     r12, lr
@@ -61,14 +70,14 @@ redirect:
     ldrb    r0, [r6, #4]
     and     r0, r0, #0x60
     orr     r0, r0, #0x10
-#ifdef OLDER
+#if defined(OLDER) || defined(A1M2)
     strh.w  r0, [sp, #0x24]
 #else
     strb.w  r0, [sp, #0x24]
 #endif
     mov     r0, sp
     add     r1, sp, #0x20
-#ifdef OLDER
+#if defined(OLDER) || defined(A1M2)
     ldr     r2, [r7, #0xc]
 #else
     mov     r2, r9

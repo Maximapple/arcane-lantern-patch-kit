@@ -42,6 +42,11 @@ BODIES = {
                   redirect=dict(at=0xC12F40, call=0x8C45E0, lookup=0x8C4746, next=0x8C45E6, rows=3348, kind=["APSC"], theirs=True)),
     "zve10m2": dict(model="ZV-E10M2", fw="1.02", build="zve10m2_102", form="SHIFT", copy=0x74F096, load=0x31A548, places=0xCC5F3C, at=0xBC3D00, desc=5, cache=6,
                     redirect=dict(at=0xBC3F40, call=0x8649C4, lookup=0x864C44, next=0x8649C8, rows=3348, kind=["APSC", "OLDER"], theirs=True)),
+    "a1": dict(model="ILCE-1", fw="4.00", build="a1_400", form="BIN2", copy=0x6E49FA, load=0x7D626E, places=0xBFB7F0, at=0xB11D90, desc=7, cache=6, stub=(0x7D63F0, 0x7D63FE),
+               asm="hotpixel_a1.S",
+               redirect=dict(at=0xB11F54, call=0x7D6CA0, lookup=0x7D6DD6, next=0x7D6CA6, rows=2460, kind=["A1"])),
+    "a1m2": dict(model="ILCE-1M2", fw="4.00", build="a1m2_400", form="BIN2", copy=0x7E409E, load=0x391A40, places=0xDF3940, at=0xCC8800, desc=5, cache=6,
+                 redirect=dict(at=0xCC8F40, call=0x950870, lookup=0x950AF2, next=0x950876, rows=2460, kind=["A1", "A1M2"])),
 }
 
 # the emulator's: which of the loader's calls asks for the unit's number, sets the origin, sends the lengths, and sends a list as it is
@@ -50,6 +55,8 @@ LOADER_CALLS = {
     "a7cr": dict(unit=0x78D0A0, origin=0x78D104, lengths=0x78D0BC, fast=0x26AE18),
     "a6700": dict(unit=0x77A87C, origin=0x77A8E0, lengths=0x77A898, fast=0x2684C0),
     "zve10m2": dict(unit=0x74F12C, origin=0x74F190, lengths=0x74F148, fast=0x255F44),
+    "a1": dict(unit=0x6E4A90, origin=0x6E4AF4, lengths=0x6E4AAC, fast=0x252410),
+    "a1m2": dict(unit=0x7E4134, origin=0x7E4198, lengths=0x7E4150, fast=0x271B20),
 }
 
 
@@ -162,7 +169,11 @@ def build(name, firmware, out):
     else:
         site, new = call, branch(call, b["at"], True)
     need(site % 4 == 0, "the call's word")
-    text, sym = link(["hotpixel.S", "hotpixel.c"], defs, b["at"], syms, "entry")
+    if "asm" in b:
+        syms["place_table"] = b["places"]
+        text, sym = link([b["asm"]], defs, b["at"], syms, "entry")
+    else:
+        text, sym = link(["hotpixel.S", "hotpixel.c"], defs, b["at"], syms, "entry")
     stores = hold(text, b["at"], {(b["copy"], False), (syms.get("sony_back"), False)}, "hotpixel")
     need(not any(at(b["at"] - 16, 16 + len(text) + 16)), "the free place is not empty")
     steps.append(("ddxcopy_%s_cave_v1" % name, "the copying routine, in a free place.", cut(text, b["at"]), [(b["at"] - 16, bytes(16)), (b["copy"], at(b["copy"], 16)), (b["places"], at(b["places"], 16)), (site - 16, at(site - 16, 16))]))

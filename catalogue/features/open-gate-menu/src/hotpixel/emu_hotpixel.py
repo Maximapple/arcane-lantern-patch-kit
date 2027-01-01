@@ -55,6 +55,12 @@ SENSOR = {
                   normal=(406, 3356), tall=(94, 3976), other={0x2820: ((786, 2360), (3146, 2360)), 0x28C0: ((786, 2360), (3146, 2360))}, fifty={0x830: ((304, 2840), (3060, 2856))}),
     "zve10m2": dict(sony=None, tables=(0x140E364, 0x1410454, 0x140E038, 0x16A7F88, 0x1655C8C), code=1, size=(6240, 4168), modes={m: ((134, 3304), (2782, 3328)) for m in (0x830, 0x880, 0x890, 0x8C0, 0x8D0)},
                     normal=(406, 3356), tall=(94, 3976), other={0x2820: ((786, 2360), (3146, 2360)), 0x28C0: ((786, 2360), (3146, 2360))}),
+    "a1": dict(sony=(0x317A24, 0x316C08, 0x317910), tables=(0x12F5FAC, 0x12F809C, 0x12F5C8C, 0x1562D37, 0x150F788), code=4, size=(8640, 5824),
+               modes={m: ((10, 2208), (2176, 2176)) for m in (0x820, 0x2820, 0x8C0, 0x28C0)},
+               normal=(222, 2460), tall=(2, 2906), other={0x880: ((10, 2208), (2176, 2176)), 0x280: ((0, 4320), (4320, 4320)), 0x2C0: ((0, 4320), (4320, 4320))}),
+    "a1m2": dict(sony=(0x395C78, 0x394A38, 0x395B58), tables=(0x1744AA8, 0x1746B98, 0x174477C, 0x19EBD88, 0x1992710), code=4, size=(8640, 5824),
+                 modes={m: ((10, 2208), (2176, 2176)) for m in (0x820, 0x2820, 0x8C0, 0x28C0)},
+                 normal=(222, 2460), tall=(2, 2906), other={0x880: ((10, 2208), (2176, 2176)), 0x280: ((0, 4320), (4320, 4320)), 0x2C0: ((0, 4320), (4320, 4320))}),
 }
 
 
@@ -232,7 +238,7 @@ class Camera:
         u.mem_write(sp - 0x400, b"\xff" * 0x400)                            # and other functions run before the loader: the worst they can leave there
         fp = sp + 0x80
         u.mem_write(fp + 0xC, struct.pack("<I", sw))
-        kept = {4: 0x44444444, 5: rect, 6: keyp, 7: fp, 8: hw, 9: sw, 10: 0xAAAAAAAA, 11: desc}
+        kept = {4: 0x44444444, 5: rect, 6: keyp, 7: fp, 8: hw, 9: 0x99999999 if "A1M2" in red.get("kind", ()) else sw, 10: 0xAAAAAAAA, 11: desc}
         for r, v in {0: cache, 1: hw, 2: desc, 3: rect if "OLDER" in red.get("kind", ()) else 0x33333333, 12: 0xCCCCCCCC, **kept}.items():
             u.reg_write(R[r], v)
         u.reg_write(SP, sp)

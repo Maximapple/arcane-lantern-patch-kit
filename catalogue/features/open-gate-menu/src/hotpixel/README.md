@@ -84,3 +84,14 @@ python -B emu_hotpixel.py --firmware <extracted updates> --tables tab --broken -
 ```
 
 `tab/` is not in the repository. The words are in the item's camera files (`catalogue/cameras/*/*/open-gate-menu.json`).
+
+## ILCE-1 4.00 and ILCE-1M2 4.00
+
+**Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+
+The A1 and A1 II 4K open gate designs (`ogsq_a1_v5`, `ogsq_a1m2_v5`; modes `0x820`, `0x2820`, `0x8c0`, `0x28c0`) read the sensor with `2 x 2` binning (Sony converter `code=4`, verified against `cpapp-b.bin`: A1 `0x317a24` / `0x316c08` / `0x317910`, A1 II `0x395c78` / `0x394a38` / `0x395b58`), so `ddxbase` alone misses pixels (`408` missing, `332` too many in `emu_hotpixel.py`). Their height threshold is `NORMAL_ROWS=2460` (stock 4K heights are `2430`/`2446`/`2460`; open gate heights are `2880`/`2892`/`2906`), not the 8K `4860` height.
+
+- **ILCE-1 4.00:** Shares the sole 641-byte zero cave at `0xb11d7f..0xb12000` with `focus32_a1`, with 16-byte zero guards on all boundaries: `ddxcopy_a1` (`hotpixel_a1.S`, compact `BIN2` + `STUB`, **364 bytes** at `0xb11d90..0xb11efc`, hook at `0x7d63f0`), `focus32_a1` (56 bytes at `0xb11f0c..0xb11f44`), and `ddxbase_a1` (`redirect.S`, `A1`, 156 bytes at `0xb11f54..0xb11ff0`, hook at `0x7d6ca0`). `emu_hotpixel.py a1`: **1,340 checks, 0 failed** (`--broken`: `ddxcopy` 139/140 noticed, `ddxbase` 45/50 noticed).
+- **ILCE-1M2 4.00:** Shares the 3,889-byte zero cave at `0xcc80cf..0xcc9000` with `focus32_a1m2`, with 16-byte zero guards on all boundaries: `ddxcopy_a1m2` (`hotpixel.S` + `hotpixel.c`, `BIN2`, 496 bytes at `0xcc8800..0xcc89f0`, hook at `0x391c34`), `focus32_a1m2` (76 bytes at `0xcc8c00..0xcc8c4c`), and `ddxbase_a1m2` (`redirect.S`, `A1` + `A1M2`, 156 bytes at `0xcc8f40..0xcc8fdc`, hook at `0x950870`). Under `A1M2`, `redirect.S` keeps `mov r3, r5` (matching `0x950870`) while using `strh.w r0, [sp, #0x24]` and `ldr r2, [r7, #0xc]` (verified with `r9` poisoned to `0x99999999` in `emu_hotpixel.py`). `emu_hotpixel.py a1m2`: **1,340 checks, 0 failed** (`--broken`: `ddxcopy` 171/177 noticed, `ddxbase` 45/50 noticed).
+
+Neither body's hot-pixel steps overlap `ogsq`, `outsz2560`, `zafrec`, `focus32`, or the rear-screen step.
