@@ -61,15 +61,38 @@ BODIES = {
                       steps={"zafrec_fx30_v2": (0x820, 0x880, 0x890, 0x8C0, 0x8D0), "zafrec50_fx30_v2": (0x830,)}),
     "ZV-E10M2": dict(fw="1.02", build="zve10m2_102", modes=(0xD5BB48, 31), crop=0xD5BBC4, line=0xE554C2, row=0xE55028, steps={"zafrec_zve10m2_v2": (0x830, 0x880, 0x890, 0x8C0, 0x8D0)}),
     "ILME-FX6": dict(fw="6.02", build="fx6_602", modes=(0xE009FC, 40), crop=0xE00A9C, line=0xE9BDE2, row=0xE9B7F2, steps={"zafrec_fx6_v3": (0x8C0,)}),
+    "ILCE-1": dict(fw="4.00", build="a1_400", modes=(0xCA6B8C, 44), crop=0xCA6C3C, line=0xDA6A88, row=0xDA6368, packed=True, steps={"zafrec_a1_v2": (0x820, 0x2820, 0x8C0, 0x28C0)}),
+    "ILCE-1M2": dict(fw="4.00", build="a1m2_400", modes=(0xE9EB40, 44), crop=0xE9EBF0, line=0xFA10EA, row=0xFA09CA, packed=True, steps={"zafrec_a1m2_v2": (0x820, 0x2820, 0x8C0, 0x28C0)}),
 }
-# Sony's modes whose focus rows are several lines each (the APS-C sensor's) or that have no picture of their own: the rule is not about them, and no size uses them
-OTHER_KIND = {"ILCE-6700": (0x7E0, 0x7E2, 0xE010, 0x5002), "ILME-FX30": (0x7E0, 0x7E2, 0xE010, 0x5002), "ZV-E10M2": (0x7E0, 0x7E2, 0xE010, 0x5002)}
+# Sony's modes whose focus rows are several lines each (the APS-C sensor's and the A1 / A1 II quad-line and APS-C modes) or that have no picture of their own:
+# the rule is not about them, and no size uses them
+OTHER_KIND = {
+    "ILCE-6700": (0x7E0, 0x7E2, 0xE010, 0x5002),
+    "ILME-FX30": (0x7E0, 0x7E2, 0xE010, 0x5002),
+    "ZV-E10M2": (0x7E0, 0x7E2, 0xE010, 0x5002),
+    "ILCE-1": (0xB20, 0xBC0, 0xAE0, 0xAA0, 0xAA1, 0xA031, 0xA032, 0xA231, 0xA232),
+    "ILCE-1M2": (0xB20, 0xBC0, 0xAE0, 0xAA0, 0xAA1, 0xA031, 0xA032, 0xA231, 0xA232),
+}
 SIZE = 0x270                                    # of a record, or a little less than it is (the FX2's and the ZV-E10 II's are longer); what we change ends at 0x1e8
 
 
-def rule(kind, blank, lead, rows, tail, first):
+def rule(kind, blank, lead, rows, tail, first, packed=False):
     """{place in the record: halfword}, everything that follows from the focus stream. kind 0: the lines as the sensor sends them; 1: the two halves of
-    each row one after the other, without the blank and leading lines."""
+    each row one after the other, without the blank and leading lines. packed: the 50 MP stacked sensor's 2-line-per-row modes (w[10] + w[11] == 0)."""
+    if packed:
+        raw = 2 * (lead + rows)
+        tot = lead + rows if kind == 0 else 2 * rows
+        n = rows if kind == 0 else 2 * rows
+        top = lead if kind == 0 else 0
+        r = {0x06: tot, 0x0A: top, 0x0E: n, 0x12: top, 0x16: n, 0x34: first, 0x38: rows, 0x3C: first, 0x40: rows,
+             0xA4: blank + raw + tail, 0xC8: blank, 0x114: blank + raw, 0x124: 0x3FFE, 0x128: 0x3FFE, 0x12C: blank,
+             0x178: 0x3FFE, 0x17C: 0, 0x1C0: top, 0x1CC: top, 0x1DC: tot + 1}
+        r.update({o: blank + raw - 1 for o in (0x120, 0x130, 0x142, 0x168)})
+        r.update({o: raw - 1 for o in (0x170, 0x180, 0x188, 0x18C)})
+        r.update({o: tot - 1 for o in (0x1C2, 0x1CE, 0x1E4)})
+        if kind == 1:
+            r.update({0x50: first, 0x54: rows, 0x58: first, 0x5C: rows, 0x1D6: n - 1})
+        return r
     n, begin, top = (rows, blank + lead, lead) if kind == 0 else (2 * rows, 0, 0)
     r = {0x06: n + top, 0x0E: n, 0x16: n, 0x34: first, 0x38: rows, 0x3C: first, 0x40: rows, 0xA4: begin + n + (tail if kind == 0 else 0), 0x114: n + begin, 0x1DC: n + top + 1}
     r.update({o: n + begin - 1 for o in (0x120, 0x130, 0x142, 0x168)})
@@ -81,8 +104,11 @@ def rule(kind, blank, lead, rows, tail, first):
     return r
 
 
-def in_picture(blank, lead, rows, tail):
+def in_picture(blank, lead, rows, tail, packed=False):
     """The same for a picture record. Its block at 0x1d8 has the layout of a focus record's first words."""
+    if packed:
+        raw = 2 * (lead + rows)
+        return {0x1DE: lead + rows, 0x1E2: lead, 0x1E6: rows, 0x1EA: lead, 0x1EE: rows, 0x208: rows, 0x210: rows, 0x218: rows, PICTURE + 4 * LEAD: blank + raw + tail, PICTURE + 4 * AUX: blank}
     return {0x1DE: lead + rows, 0x1E2: lead, 0x1E6: rows, 0x1EA: lead, 0x1EE: rows, 0x208: rows, 0x210: rows, 0x218: rows, PICTURE + 4 * LEAD: blank + lead + rows + tail, PICTURE + 4 * AUX: blank + lead}
 
 
@@ -105,9 +131,18 @@ class Program:
     def half(self, name, i, n, d=None):
         return struct.unpack_from("<%dH" % n, d or self.d, self.b[name] + 2 * n * i - BASE)
 
+    def is_packed(self, i, d=None):
+        """True on the 50 MP stacked sensor's 2-line-per-row modes, where row[10] + row[11] is 0 and row[13] = 2 * (8 + rows)."""
+        w = self.half("row", i, 19, d)
+        return bool(self.b.get("packed") and w[10] + w[11] == 0 and w[13] > 0)
+
     def stream(self, i, d=None):
         """(blank lines, lines before the rows, focus rows, lines after them) of the i-th mode."""
         w = self.half("row", i, 19, d)
+        if self.b.get("packed") and w[10] + w[11] == 0 and w[13] > 0:
+            lead = 8
+            need(w[13] % 2 == 0 and w[13] >= 16, "packed focus row count %d" % w[13])
+            return w[9], lead, w[13] // 2 - lead, w[15]
         return w[9], w[10] + w[11], w[13], w[15]
 
     def first(self, i):
@@ -142,8 +177,8 @@ class Program:
 
     def broken(self, i, d=None):
         """What of the records for the i-th mode does not follow the rule, in Sony's own program or in an image: [(record, place, value, by the rule)]."""
-        m, row, first = self.ids[i], self.stream(i, d), self.first_from_line(i, d) if d else self.first(i)
-        recs = [(z, rule(kind, *row, first)) for kind, z in enumerate(self.focus[m])] + [(z, in_picture(*row)) for z in self.picture.get(m, ())]
+        m, row, first, pk = self.ids[i], self.stream(i, d), self.first_from_line(i, d) if d else self.first(i), self.is_packed(i, d)
+        recs = [(z, rule(kind, *row, first, packed=pk)) for kind, z in enumerate(self.focus[m])] + [(z, in_picture(*row, packed=pk)) for z in self.picture.get(m, ())]
         return [(z, o, h, v & 0xFFFF) for z, r in recs for o, v in r.items() for h in struct.unpack_from("<H", d or self.d, z + o - BASE) if h != v & 0xFFFF]
 
 
@@ -158,6 +193,8 @@ def records(p, sizes):
             continue
         need(not p.broken(i), "mode %#x: Sony's own record does not follow the rule" % mode)
         blank, lead, rows, tail = p.stream(i, sizes)
+        pk = p.is_packed(i, sizes)
+        stream_lines = 2 * (lead + rows) if pk else lead + rows
         first, begin = p.first_from_line(i, sizes), blank + lead
         need(p.first_from_line(i, p.d) == p.first(i), "mode %#x: Sony's first row and its line" % mode)
         need(p.before(first, rows) == {lead}, "mode %#x: the sensor step has %d lines before the focus rows, Sony's own modes that begin with row %d have %s" % (mode, lead, first, sorted(p.before(first, rows))))
@@ -169,21 +206,21 @@ def records(p, sizes):
         # they begin one line earlier now
         for z in p.picture[mode]:
             w = p.words17(z + PICTURE, sizes)
-            need(w[LEAD] == begin + rows + tail, "mode %#x: the picture's record says %d lines, the sensor sends %d" % (mode, w[LEAD], begin + rows + tail))
-            for o, v in in_picture(blank, lead, rows, tail).items():
+            need(w[LEAD] == blank + stream_lines + tail, "mode %#x: the picture's record says %d lines, the sensor sends %d" % (mode, w[LEAD], blank + stream_lines + tail))
+            for o, v in in_picture(blank, lead, rows, tail, packed=pk).items():
                 put(z + o, v)
         now = p.words17(p.picture[mode][0] + PICTURE, new)
         need(all(p.words17(z + PICTURE, new) == now for z in p.picture[mode]), "mode %#x: two picture records with different lines" % mode)
         for kind, z in enumerate(p.focus[mode]):
             w = list(now)
-            if kind:                                        # both halves of each row one after the other: the picture's lines come after 2 * rows of them
+            if kind and not pk:                             # both halves of each row one after the other: the picture's lines come after 2 * rows of them
                 w[LEAD] = 2 * rows
                 w[LINES] += 2 * rows - now[LEAD]
                 w[AUX] = (now[AUX] >> 16) + 2 * rows - now[LEAD] << 16
             for j, v in enumerate(w):
                 put(z + FOCUS + 4 * j, v)
                 put(z + FOCUS + 4 * j + 2, v >> 16)
-            for o, v in rule(kind, blank, lead, rows, tail, first).items():
+            for o, v in rule(kind, blank, lead, rows, tail, first, packed=pk).items():
                 put(z + o, v)
         # a focus record is written from its first changed word to its last, one piece: a transfer to the coprocessor is what takes time, not its length.
         # Not so where a sensor step writes words of it itself, and in the picture's records, which the sensor steps write whole: there only what changes

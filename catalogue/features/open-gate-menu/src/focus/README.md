@@ -88,6 +88,8 @@ It is asked at three places: the function that gives the number, the one that ma
 | FX30 6.01 | `0xb79c00` | 76 | `0x8f7fac` | `0x8f7ea2` | `0x8f7f86` | `0x1b0ef98` |
 | ZV-E1 2.02 | `0xc0fe00` | 72 | `0x97eeec` | `0x97ede4` | `0x97eecc` | `0x2011cb8` |
 | ZV-E10 II 1.02 | `0xbc3c00` | 76 | `0x931f6a` | `0x931df8` | `0x931f4a` | `0x1c138b0` |
+| A1 4.00 | `0xb11f0c` | 56 | `0x8aa134` | `0x8aa0b4` | - | `0x1b18720` |
+| A1 II 4.00 | `0xcc8c00` | 76 | `0xa202a6` | `0xa20134` | `0xa20286` | `0x1f15138` |
 
 **The free place** lies between the end of the program's code and the end of its last memory page. The program's own start-up code holds a list of its sections, and that list says where the code ends. Everything behind it, up to the page's end, is zero and belongs to nothing (`free_place()`).
 
@@ -158,6 +160,12 @@ python -B emu_rows.py --firmware DIR --tables FOLDER...  # the tables of the siz
 - Maximapple: the first row and the count (issue 58). The steps here are Arcane Lantern's own, made after that finding from each camera's own files.
 - Himpq: the table itself and its line numbers (a6700-open-gate-test, pull request 32).
 - salt-fx30: the first report, and the measurement that shows it on a camera (issue 58). christian-ofigueiredo: a focus frame in the added strips that did nothing (fx30-open-gate-test, issue 5).
+
+## ILCE-1 4.00 and ILCE-1M2 4.00
+
+**Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.**
+
+The 50 MP stacked sensor's 4K open gate (`ogsq_a1_v5` / `ogsq_a1m2_v5`, modes `0x820`, `0x2820`, `0x8c0`, `0x28c0`) sends two sensor lines per focus row (`w[10] + w[11] == 0`, `w[13] = 2 * (8 + rows)`), moving from 49 rows starting at row 5 to 59 rows starting at row 0. `focus_rows.py` handles these packed modes (`packed=True`) to generate `zafrec_a1_v2` (record `0xc21e54`) and `zafrec_a1m2_v2` (records `0xe18e14` and `0xe190c4`). `focus32_a1` (56 bytes at `0xb11f0c`, `tight=True`, no `area` site) and `focus32_a1m2` (76 bytes at `0xcc8c00`, `AREA=2`) return 3:2 in Movie while leaving stills untouched.
 - Lukasedv: the report from an A7CR that led to the four lines (issue 57).
 - cheilladalv-commits measured the cure on an A7C II (issue 58), and cristinivideo-rgb used it on an FX2 (fx2-open-gate-test, issue 29).
 - Arcane Lantern: the rule, the shape number, the four lines, the routine, the builders and the checks.
