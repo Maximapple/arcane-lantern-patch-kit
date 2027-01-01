@@ -92,7 +92,7 @@ SETTINGS = {
 }
 # the numbers of shutter.S that are the same on all cameras but the A6700, which has its own in places.toml
 USUAL = {"SECOND_WORD": 8, "FORMAT_ROW": 0x28, "DCI_SQ_RATE": 0x30, "KEY_NONE": 0x20000001, "TEXT_ONE_PART": 0x0200a0c2, "TEXT_BELT": 0x0200a0b3,
-         "VIEW_KIND": 0x208}
+         "VIEW_KIND": 0x208, "V_HIGH": 0x294, "U_SHOWN": 0x2a4}
 DCI_RATE = "setting_sq_frame_rate_xavc_s_i_dci_4k"
 ROWS = ("xavc_hs_8k", "xavc_hs_4k", "xavc_s_4k", "xavc_s_hd", "xavc_s_i_4k", "xavc_s_i_hd", "xavc_s_i_dci_4k")       # the File Formats in the order of their rates
 # the numbers the routine compares values with, each by the end of Sony's name for the value; a word stands for one of `numbers`

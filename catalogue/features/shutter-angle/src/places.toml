@@ -884,3 +884,209 @@ sony_belt_end = 0x248559c
 ["ILCE-9M3/4.00".calls]
 call_key = [0x1f619b8]
 call_layer = [0x197d4dc, 0x197d6c8]
+
+["ILCE-1/4.00"]
+design = "shutterangle_a1_v1"
+room = [0x135b000, 0x135bc00]
+state = 0x8bf2f00
+magic = 0x31474e41
+
+["ILCE-1/4.00".settings_tables]
+data_delta = 0x10000
+names = 0x4d2c3c0
+types = 0x3a5bf80
+ranges = 0x3a8e640
+records = 0x4c65ef0
+record_bytes = 48
+kept = 8
+
+["ILCE-1/4.00".numbers]
+NOTIFY = 0x37c
+MOVIE_S = 15
+MOVIE_M = 16
+SQ_S = 20
+SQ_M = 21
+MOVIE_FLEXIBLE = 27
+SQ_FLEXIBLE = 28
+DCI_FORMAT = 11
+OWN_FORMAT = 12
+RATE_2400 = 7
+RATE_OWN = 8
+PARTS_IN_X21 = 0
+TWO_KEYS = 1
+F_SPEED = 0x40
+F_LAYER = 0x3c
+F_MARK = 0x3f
+F_BETWEEN = 0x49
+F_PARTS = 0x4c
+V_MARK = 0x2bf
+V_BETWEEN = 0x2c9
+V_HIGH = 0x29c
+L_MARK = 0x7f
+L_BETWEEN = 0x89
+U_LAYER = 0x2bc
+U_WIDGET = 0x5c0
+U_SHOWN = 0x2ac
+
+["ILCE-1/4.00".getters]
+sony_exposure_mode = [0x2450e84, 0x7261640]
+sony_flexible_shutter = [0x24427d0, 0x72520b0]
+sony_variable_shutter = [0x2441b50, 0x7251488]
+sony_run_mode = [0x2438c0c, 0x723fa58]
+sony_file_format = [0x243fa30, 0x724ee58]
+sony_file_format_2 = [0x243fa44, 0x724ee60]
+sony_movie_rates = [0x243fa80, 0x724eea8]
+sony_sq_rec_rates = [0x2440048, 0x724f720]
+sony_sq_rate = [0x2440160, 0x724f838]
+sony_shutter = [0x243d208, 0x724ab98]
+sony_step_size = [0x2442898, 0x7252178]
+sony_speed_limit = [0x24664c8, 0x72cdf48]
+
+["ILCE-1/4.00".functions]
+sony_is_sq = 0x28843d0
+sony_speed_list = 0x2889ec4
+sony_notify = 0x2144130
+sony_lock = 0x2933e10
+sony_unlock = 0x2933a1c
+sony_control_lock = 0x2157aac
+sony_control_unlock = 0x2157abc
+sony_msec_now = 0x1362360
+sony_step = 0x22d1ae4
+sony_key = 0x14fac98
+sony_text_part = 0x15976ec
+sony_part_is_text = 0x153ecb4
+sony_clear_parts = 0x151470c
+sony_widget_mode = 0x13617d0
+sony_set_widget_mode = 0x13642b0
+
+["ILCE-1/4.00".ways]
+movie_rate = [0x220d89c]
+format = [0x2294688]
+sq_rate = [0x220fb30, 0x21985a8]
+dci_sq_rate = [0x21986fc]
+rec_rate = [0x220fa74, 0x220c7bc]
+
+["ILCE-1/4.00".joins]
+sony_back_menu = 0x194ded4
+sony_back_remote1 = 0x1830020
+sony_back_remote2 = 0x18300e0
+sony_text = 0x207597c
+sony_text_end = 0x20759d8
+sony_view = 0x157bda4
+sony_view_go_on = 0x157bdfc
+sony_live1 = 0x1e2ea78
+sony_live1_go_on = 0x1e2ea00
+sony_live2 = 0x1e34248
+sony_live2_go_on = 0x1e341d0
+sony_live3 = 0x1e3ae30
+sony_live3_go_on = 0x1e3adb8
+sony_update_draw = 0x157be7c
+sony_update_end = 0x157bf24
+sony_belt = 0x207cad8
+sony_belt_end = 0x207cac8
+
+["ILCE-1/4.00".calls]
+call_key = [0x1b64ba8]
+call_layer = [0x157cb90, 0x157cd7c]
+
+["ILCE-1M2/4.00"]
+design = "shutterangle_a1m2_v1"
+room = [0x1558400, 0x1559000]
+state = 0x932ef00
+magic = 0x31474e41
+
+["ILCE-1M2/4.00".settings_tables]
+data_delta = 0x10000
+names = 0x53341b0
+types = 0x3df3178
+ranges = 0x3e26d78
+records = 0x5265670
+record_bytes = 48
+kept = 8
+
+["ILCE-1M2/4.00".numbers]
+NOTIFY = 0x37f
+MOVIE_S = 15
+MOVIE_M = 16
+SQ_S = 20
+SQ_M = 21
+MOVIE_FLEXIBLE = 27
+SQ_FLEXIBLE = 28
+DCI_FORMAT = 11
+OWN_FORMAT = 12
+RATE_2400 = 7
+RATE_OWN = 8
+PARTS_IN_X21 = 0
+TWO_KEYS = 1
+F_SPEED = 0x40
+F_LAYER = 0x3c
+F_MARK = 0x3f
+F_BETWEEN = 0x49
+F_PARTS = 0x4c
+V_MARK = 0x2b7
+V_BETWEEN = 0x2c1
+L_MARK = 0x7f
+L_BETWEEN = 0x89
+U_LAYER = 0x2b4
+U_WIDGET = 0x5b8
+
+["ILCE-1M2/4.00".getters]
+sony_exposure_mode = [0x26a7b84, 0x794c6e0]
+sony_flexible_shutter = [0x2698a3c, 0x793c380]
+sony_variable_shutter = [0x2697c7c, 0x793b638]
+sony_run_mode = [0x268eb3c, 0x7929990]
+sony_file_format = [0x2695abc, 0x7938f80]
+sony_file_format_2 = [0x2695ad0, 0x7938f88]
+sony_movie_rates = [0x2695b0c, 0x7938fd0]
+sony_sq_rec_rates = [0x26960d4, 0x7939848]
+sony_sq_rate = [0x26961ec, 0x7939960]
+sony_shutter = [0x26931ac, 0x7934b58]
+sony_step_size = [0x2698b2c, 0x793c470]
+sony_speed_limit = [0x26bd5c8, 0x79b9a68]
+
+["ILCE-1M2/4.00".functions]
+sony_is_sq = 0x2b088ac
+sony_speed_list = 0x2b0e41c
+sony_notify = 0x2374dc8
+sony_lock = 0x2bc06b4
+sony_unlock = 0x2bc02c0
+sony_control_lock = 0x238a380
+sony_control_unlock = 0x238a390
+sony_msec_now = 0x155fab0
+sony_step = 0x25949b8
+sony_key = 0x167dfa8
+sony_text_part = 0x171cd50
+sony_part_is_text = 0x16c37b4
+sony_clear_parts = 0x16983f0
+sony_widget_mode = 0x155eef0
+sony_set_widget_mode = 0x1561ad0
+
+["ILCE-1M2/4.00".ways]
+movie_rate = [0x2448b08]
+format = [0x24d1878]
+sq_rate = [0x244ad98, 0x23cdebc]
+dci_sq_rate = [0x23ce010]
+rec_rate = [0x244acdc, 0x24475a4]
+
+["ILCE-1M2/4.00".joins]
+sony_back_menu = 0x1af7ad8
+sony_back_remote1 = 0x19cb9ac
+sony_back_remote2 = 0x19cba6c
+sony_text = 0x225c190
+sony_text_end = 0x225c1ec
+sony_view = 0x17013cc
+sony_view_go_on = 0x1701424
+sony_live1 = 0x200195c
+sony_live1_go_on = 0x20018e4
+sony_live2 = 0x2007134
+sony_live2_go_on = 0x20070bc
+sony_live3 = 0x200dd24
+sony_live3_go_on = 0x200dcac
+sony_update_draw = 0x17014a4
+sony_update_end = 0x170154c
+sony_belt = 0x22634a0
+sony_belt_end = 0x2263490
+
+["ILCE-1M2/4.00".calls]
+call_key = [0x1d22260]
+call_layer = [0x17021a8, 0x1702394]

@@ -2,9 +2,9 @@
 
 Copyright (C) 2026 Arcane Lantern — https://github.com/ArcaneLantern. GPL-3.0-only, see [LICENSE](../../../LICENSE) and [NOTICE](../../../NOTICE).
 
-Shows and sets the shutter as an angle in movie mode, on nine cameras: A7 IV, A7C II, A7CR, A7R V, A7S III, A9 III, A6700, ZV-E1 and ZV-E10 II.
+Shows and sets the shutter as an angle in movie mode, on eleven cameras: A1, A1 II, A7 IV, A7C II, A7CR, A7R V, A7S III, A9 III, A6700, ZV-E1 and ZV-E10 II.
 It is Maximapple's `shutterangle3`, which ran on two ZV-E1s over USB in December 2026, with changes of ours. **In this form it has run on one
-camera, an A6700, in a try in RAM; on the other eight it is emulated only (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`).**
+camera, an A6700, in a try in RAM; on the other ten it is emulated only (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`).**
 
 **How to use it:** In movie mode with the shutter set by hand (M or S), press C1 (Custom Button 1): the shutter box shows an angle, 180° at first, and the shutter wheel goes through 19 angles from 360° to 5.6°. C1 again brings the speed back. The camera uses its own shutter speed nearest to the angle: 180° is 1/50 at 24p and 25p. So a click can change only the number. When you change the frame rate, the angle stays and the speed follows. If something else changes the speed, such as a phone, the box shows the speed: one click of the wheel brings the angle back. Keep Variable Shutter off. C1's own function is not there in these modes. After a battery change, press C1 again.
 
@@ -71,8 +71,15 @@ exposes them; at 240 fps S&Q, 5.6° maps to 1/16000 when allowed). In the three 
 `open-gate-menu` body file for `ILCE-9M3/4.00`, `src/build_shutter.py` reads Sony's setting tables (`names`, `types`, `ranges`, `records`) from `places.toml`
 through the same `steps.Steps._names()` parser.
 
+On the A1 4.00, the shutter view embeds the formatter output 8 bytes later than on the other bodies (`view_at = 0x280` in `emu_shutter.py`), shifting the box
+height and visibility flag in `shutter.S` to `V_HIGH = 0x29c` (default `0x294`) and `U_SHOWN = 0x2ac` (default `0x2a4`). On the A1 II 4.00, two setting getters
+build their offset with AArch64 logical bitmask `orr xd, xzr, #imm` (`mov x1, #0x1ff00` / `#0x1fff0`), so `steps.Steps.gives()` now decodes 64-bit bitmask
+immediates as well as `movz`.
+
 | Camera | The routine | Its state | Sony's instructions |
 |---|---|---|---|
+| A1 4.00 | `0x135b000`, 2,816 bytes | `0x8bf2f00` | 18 |
+| A1 II 4.00 | `0x1558400`, 2,816 bytes | `0x932ef00` | 18 |
 | A7 IV 6.02 | `0x16d3000`, 2,860 bytes | `0x8f5ffe0` | 19 |
 | A7C II 2.01 | `0x161b000`, 2,816 bytes | `0x98a1f00` | 18 |
 | A7CR 2.01 | `0x161b000`, 2,816 bytes | `0x98a1f00` | 18 |
@@ -135,14 +142,14 @@ function, the text's pattern had two parts, and the wheel's steps were left to S
 **The form on this page ran on one camera:** antodellarte's A6700, on PAL, from the loader's card in a try in RAM on 26 December 2026. In their words it "works fine" (issue 41).
 Which angles and frame rates they tried is not in the report.
 
-Nobody has tried any form with 59.94p and faster, in S&Q, with half-stop steps, with the camera on its side, or on the other six cameras.
+Nobody has tried any form with 59.94p and faster, in S&Q, with half-stop steps, with the camera on its side, or on the other eight cameras.
 
 ## Emulation
 
 `src/emu_shutter.py MODEL/FW --firmware DIR` runs the camera's own `appFw.so` with the feature's records on it: the list of speeds, the functions for the mode, the
 format and the rates, the stepping, the text, the view, the live view widgets, the touch belt and the keys. The untouched program runs beside it, and where the
 angle is not in charge both must do the same. What must come out is worked out in the script, not read from the routine. The coprocessor, which sets the
-shutter, is played: it steps through the list and answers late. 216,717 checks in ten groups on the A7C II, A7CR, ZV-E1 and ZV-E10 II, 219,871 on the A7 IV, A7R V
+shutter, is played: it steps through the list and answers late. 216,717 checks in ten groups on the A1, A1 II, A7C II, A7CR, ZV-E1 and ZV-E10 II, 219,871 on the A7 IV, A7R V
 and A7S III, 216,752 on the A9 III, and 201,648 on the A6700, none failed.
 
 The builder and the emulation were tested too. 53 wrong forms, among them the wrong settings and functions of points 8 and 9, a way left out, one that
@@ -167,7 +174,7 @@ looked at, set what is set already or is set again right after, give back a regi
 
 ## Status
 
-- **Run on one camera in this form, an A6700, in a try in RAM** (issue 41). On the other eight (including A9 III 4.00) it is emulated only (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`).
+- **Run on one camera in this form, an A6700, in a try in RAM** (issue 41). On the other ten (including A1 4.00, A1 II 4.00 and A9 III 4.00) it is emulated only (`OFFLINE-EMULATED ONLY — not yet tested on physical hardware`).
 - The card with every feature of a body on it passes the loader's own interpreter (`loader/tests/test_records.py`). The whole emulation of the start-up loader
   has a record per body in `catalogue/cameras/<MODEL>/<FW>/runs/`; a body without one for this version is `test`.
 

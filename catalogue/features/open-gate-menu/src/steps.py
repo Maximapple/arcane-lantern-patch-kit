@@ -122,6 +122,19 @@ class Steps:
                 x[rd] = (pc & ~0xFFF) + (sign((w >> 5 & 0x7FFFF) << 2 | w >> 29 & 3, 21) << 12)
             elif w & 0xFFC00000 == 0xD2800000:                                  # movz, shift 0 or 16
                 x[rd] = (w >> 5 & 0xFFFF) << (16 if w & 0x200000 else 0)
+            elif w & 0xFF8003E0 == 0xB20003E0:                                  # orr xd, xzr, #bitmask (mov immediate)
+                n, immr, imms = w >> 22 & 1, w >> 16 & 0x3F, w >> 10 & 0x3F
+                ln = (n << 6 | ~imms & 0x3F).bit_length() - 1
+                if ln < 1:
+                    return None
+                es, lv = 1 << ln, (1 << ln) - 1
+                s, r = imms & lv, immr & lv
+                el = (1 << s + 1) - 1
+                el = (el >> r | el << es - r) & (1 << es) - 1
+                v = 0
+                for sh in range(0, 64, es):
+                    v |= el << sh
+                x[rd] = v
             elif w & 0xFF800000 == 0x91000000 and rn in x:
                 x[rd] = x[rn] + ((w >> 10 & 0xFFF) << (12 if w & 0x400000 else 0))
             elif w & 0xFFE0FC00 == 0x8B000000 and rn in x and w >> 16 & 31 in x:

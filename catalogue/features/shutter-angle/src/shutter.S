@@ -927,7 +927,7 @@ hook_view:
         b.ne    2f
         number  w1, TEXT_CENTRE
         str     w1, [x19, #0x4c]
-        ldr     w1, [x20, #0x294]               // where the box is: held upright it is wider
+        ldr     w1, [x20, #V_HIGH]               // where the box is: held upright it is wider
         cmp     w1, #480
         b.hs    1f
         movz    w1, #94
@@ -961,7 +961,7 @@ hook_live\n:
 
 // 7. The view's update: a view that shows nothing hides its text widget too
 hook_update:
-        ldrb    w0, [x19, #0x2a4]
+        ldrb    w0, [x19, #U_SHOWN]
         cbz     w0, 1f
         ldrb    w0, [x19, #U_LAYER]
         cbz     w0, 2f

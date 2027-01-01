@@ -87,7 +87,7 @@ MARK = 0x41                                                                     
 # places of Sony's only this script needs, and where its structures keep things
 USUAL = {                                                                               # on all cameras but the A6700, whose program is of an older form
     "none": 0x20000001, "one_part": 0x0200A0C2, "belt_one_part": 0x0200A0B3,            # no key; the text "${v1}" for the text widget, and for the touch belt
-    "kept": 8, "number": 8, "kind": 0x208, "asks": 4,       # from a setting to the person's choice; from a number to its text part's end; what a view shows; words
+    "kept": 8, "number": 8, "kind": 0x208, "asks": 4, "view_at": 0x278, # from a setting to the person's choice; from a number to its text part's end; what a view shows; words
 }                                                                                       # the list of speeds is asked with
 SNAP = {"flexible": 0x40, "on": 0x60, "speed": 0xA0}
 MORE = {
@@ -126,6 +126,14 @@ MORE = {
     },
     "ILCE-9M3/4.00": {
         "formatter": 0x247E29C, "belt": 0x2485508, "update": 0x197C7A4, "view": 0x197C58C, "belts": (0x57F, 0x581, 0x13B), "belt_kind": 0x68,
+        "snap": {"flag": 0xF0, "one": 0x130, "half": 0x150, "two": 0x170}, "out": 0x33C, "part": 0x94, "count": 0x2E4, "drawn": 0x790,
+    },
+    "ILCE-1/4.00": {
+        "formatter": 0x2075890, "belt": 0x207CA34, "update": 0x157BE48, "view": 0x157BC30, "view_at": 0x280, "belts": (0x57D, 0x57F, 0x13C), "belt_kind": 0x68,
+        "snap": {"flag": 0xF0, "one": 0x130, "half": 0x150, "two": 0x170}, "out": 0x33C, "part": 0x94, "count": 0x2E4, "drawn": 0x798,
+    },
+    "ILCE-1M2/4.00": {
+        "formatter": 0x225C0A4, "belt": 0x22633FC, "update": 0x1701470, "view": 0x1701258, "belts": (0x5BE, 0x5C0, 0x143), "belt_kind": 0x68,
         "snap": {"flag": 0xF0, "one": 0x130, "half": 0x150, "two": 0x170}, "out": 0x33C, "part": 0x94, "count": 0x2E4, "drawn": 0x790,
     },
 }
@@ -640,21 +648,23 @@ class Camera:
             self.w64(table + f, self.own_function("view %#x" % f, self.back))
         self.w64(table + 0x190, self.own_function("view held", lambda: self.back(self.held)))
         self.held = held
-        self.call(m["formatter"], 0, o + 0x278, 0, self.snap(**k))
+        va = m["view_at"]
+        d_off = va - 0x278
+        self.call(m["formatter"], 0, o + va, 0, self.snap(**k))
         if not layer:
             self.mu.mem_write(o + n["U_LAYER"], b"\0")
         self.w64(o, table)
         self.w32(o + m["kind"], 5)
-        self.w32(o + 0x290, 40, high)
-        self.mu.mem_write(o + 0x2A4, bytes([shown]))
-        self.w32(o + 0x278 + n["F_LAYER"] - 4, state)
+        self.w32(o + 0x290 + d_off, 40, high)
+        self.mu.mem_write(o + 0x2A4 + d_off, bytes([shown]))
+        self.w32(o + va + n["F_LAYER"] - 4, state)
         self.log.clear()
         self.call(m["update"], o)
         d = o + m["drawn"]
         said = [(x[0], x[1] - o, *x[2:]) if x[0] in ("widget mode", "text widget") else x for x in self.log]
         layers = tuple(self.run(s, s + 4, x0=o) & 0xFFFFFFFF for s in self.places["calls"]["call_layer"])
         return {"widget": said, "pattern": self.u32(d + 0x30), "centre": self.u32(d + 0x4C), "wide": self.u32(d + 0x20),
-                "parts": self.rd(d + 0x58, m["count"] + 4), "made": self.rd(o + 0x278 + n["F_PARTS"], m["count"] + 4), "layer": layers,
+                "parts": self.rd(d + 0x58, m["count"] + 4), "made": self.rd(o + va + n["F_PARTS"], m["count"] + 4), "layer": layers,
                 "rest": self.rd(d, 0x20) + self.rd(d + 0x24, 0xC) + self.rd(d + 0x34, 0x18) + self.rd(d + 0x50, 8)}
 
     def live(self, number, size=0, **k):
