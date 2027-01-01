@@ -24,7 +24,7 @@ page_count_off = 0x5c
 page_vis_old = 0x19142c0
 row_template = 0x4f6da78
 off_text = 0x200a00f
-column = 3
+column = 4
 layout = "a1"
 
 [appfw.dialog]
@@ -94,7 +94,7 @@ pal = [107, 4402, 4402]
 names = 0x4d2c3c0
 types = 0x3a5bf80
 ranges = 0x3a8e640
-records = 0x4c65f08
+records = 0x4c65ef0
 record_bytes = 48
 kept = 8                                # the person's own choice is this many bytes after the value in use
 
