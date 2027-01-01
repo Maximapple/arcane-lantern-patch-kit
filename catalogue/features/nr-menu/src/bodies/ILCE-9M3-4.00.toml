@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Arcane Lantern <https://github.com/ArcaneLantern>
+# Copyright (C) 2026 Maximapple (contributor; see NOTICE)
+#
+# The Noise Reduction and Roll Lock menu's places in the A9 III 4.00 (ILCE-9M3).
+# Layout "a1" has no Open Gate body file in this branch yet, so the verified
+# menu places are embedded under [menu.*].
+# Status: OFFLINE-EMULATED ONLY — not yet tested on physical hardware.
+
+model = "ILCE-9M3"
+firmware = "4.00"
+magic = 0x3339524e                      # "NR93"
+design = "nrsw_a9m3_v1"
+note = "OFFLINE-EMULATED ONLY — not yet tested on physical hardware."
+
+[switch.temporal]                       # cmp r2, #3 -> movs r2, #1
+at = 0x5104ec
+old = "032a"
+new = "0122"
+
+[switch.luminance]                      # cbz r1 -> movs r1, #1
+at = 0x3c15de
+old = "41b1"
+new = "0121"
+
+[switch.color]                          # ldrb r2, [r1, r2] -> movs r2, #0
+at = 0x3c19ba
+old = "8a5c"
+new = "0022"
+
+[switch.high_iso]                       # ldrh r1, [r2, r1] -> uxtb r1, r1
+at = 0x53b1b4
+old = "515a"
+new = "c9b2"
+
+[roll.gate]                             # beq -> nop: the roll filter always takes Sony's hold path
+at = 0xb4d714
+old = "5ed0"
+new = "00bf"
+
+[roll.xy_a]                             # ldrh r2, [r2] -> movs r2, #0
+at = 0xb4e202
+old = "1288"
+new = "0022"
+
+[roll.xy_b]                             # ldrh r0, [r0] -> movs r0, #0
+at = 0xb4e20e
+old = "0088"
+new = "0020"
+
+[roll.angle_1]                          # ldrsh.w r0, [r0] -> mov.w r0, #0 (first half)
+at = 0xb4e21c
+old = "b0f9"
+new = "4ff0"
+
+[roll.angle_2]                          # the same
+at = 0xb4e22a
+old = "b0f9"
+new = "4ff0"
+
+[item]
+data_index = 0x708
+option0 = 5610
+on_text = 0x200a024
+off_text = 0x200a00f
+
+[hook]                                  # File Format leaf 0x538d5b8: Stills=1, Movie=1, col[8]=1
+record = 0x538d608
+at = 0x20
+old = 0x1d1b7b0
+
+[mode_change]
+sub = 0x28490d4
+outer = 0x2849124
+
+[menu.appfw]
+data_delta = 0x10000
+dlsym = 0x17bc4e0
+system_mode = 0x28490ac
+file_format = 0x7b8ecc8
+page = 0x535f760
+page_menu_id = 35
+page_count0 = 36
+page_count_off = 0x5c
+page_vis_old = 0x1d1b7b0
+row_template = 0x53a2bd0
+off_text = 0x200a00f
+column = 8
+layout = "a1"
+
+[menu.appfw.dialog]
+site = 0x1bd0238
+target_old = 0x1bd0104
+target_new = 0x1bd01b0
+
+[menu.appfw.containers]
+leaf = 0x7358ca0
+opt = 0x7358bb0
+om = 0x7358c70
+dg = 0x7358c40
+
+[menu.appfw.inserters]
+leaf = 0x1d4a0ec
+opt = 0x1d4a340
+om = 0x1d4ac90
+dg = 0x1d4aee4
+
+[menu.appfw.custom_key]
+ev_on = 0x20000001
+ev_off = 0x20000001
+
+[menu.appfw.item]
+data_index = 0x700
+menu_id = 0x700
+option0 = 5600
+group = 0
+screen = 0x2d3
+key_screen = 0xc1
+modal = 0x0101
+no_setting = 0x3128
+guide = 0x4103
+desc_b8 = [0x4103, 0x973]
+desc_off = 0x400
+rows_off = 0x500
+desc_len = 0xc0
+
+[menu.appfw.rec_frame_rate]
+formats = [5, 6, 7, 8, 9, 10, 11]
+items = [[0x1cb4d78, 0x1d0b53c], [0x1cb4e58, 0x1d0b3b4], [0x1cb4f38, 0x1d0b1bc], [0x1cb5018, 0x1d0afc4],
+         [0x1cb50f8, 0x1d0ae3c], [0x1cb51d8, 0x1d0acb4], [0x1cb52b8, 0x1d0aaf4]]
+
+[menu.appfw.settings]
+names = 0x4f80ed8
+types = 0x3b53808
+ranges = 0x3b86920
+records = 0x4eb7d00
+record_bytes = 48
+kept = 8
+
+[menu.appfw.steps]
+mode = 0x5457340
+format = 0x5461078
+rec = 0x5461118
+mode_to = 0xf588
+mode_new = 0x306a160
+
+[menu.libobj]
+inst = 0x171668
+mktext = 0x120c98
+impl = 0x2d3180
+
+[menu.coprocessor]
+lo = 0x108000
+hi = 0x10000000
+buffer_phys = [0x400000000, 0x500000000]
+
+[menu.libmpr]
+symbol = "_ZN3mpr4EditEPv"
